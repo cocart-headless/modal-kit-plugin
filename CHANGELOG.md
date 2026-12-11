@@ -18,6 +18,10 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - Settings → Display: the size choice is announced as a choice, the layout sizes are easier to read, and the preview can't take keyboard focus from the settings.
 - On phones, the Pro notes under a button's Action open below the button, where they can be read and dismissed.
 
+### Privacy
+
+- Usage counts store no personal data and set no cookies.
+
 ## 1.0.2 - 2026-11-28
 
 ### Fixed

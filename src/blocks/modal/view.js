@@ -23,7 +23,7 @@ import {
 	setBreakpoint,
 	toggleAutoClose,
 } from '../../runtime/modals';
-import { evaluate } from '../../runtime/rules';
+import { deviceFor, evaluate } from '../../runtime/rules';
 import { browserFor } from '../../runtime/browser';
 import { isWebUrl } from '../../runtime/safe-url';
 import {
@@ -206,13 +206,24 @@ const { state } = store( 'modal-kit', {
 						);
 
 						if (
-							target &&
-							dialog.contains( target ) &&
-							! target.closest( '.modal-kit__close' ) &&
-							target.dataset.modalKitAction !== 'close' &&
-							state.remember !== false
+							! target ||
+							! dialog.contains( target ) ||
+							target.closest( '.modal-kit__close' ) ||
+							target.dataset.modalKitAction === 'close'
 						) {
+							return;
+						}
+
+						if ( state.remember !== false ) {
 							markSeen( config.slug, { cta: true } );
+						}
+
+						// Usage counts: one click per showing.
+						const showing = showings.get( config.slug );
+
+						if ( showing && ! showing.clicked ) {
+							showing.clicked = true;
+							countUsage( 'click', config );
 						}
 					},
 					true
@@ -259,6 +270,15 @@ const { state } = store( 'modal-kit', {
 						config.layout === 'inline' && ! config.triggers?.length
 							? [ { type: 'load', delay: 0 } ]
 							: config.triggers;
+
+					// Usage counts: an automatic trigger waits on this page.
+					if (
+						triggers?.length &&
+						config.targeted !== false &&
+						! config.hidden
+					) {
+						countUsage( 'armed', config );
+					}
 
 					startTriggers( triggers, ( type ) =>
 						openModal( config.slug, { source: type } )
@@ -344,6 +364,62 @@ on( 'open', ( entry, { source } ) => {
 on( 'close', ( entry ) => {
 	if ( state.remember !== false ) {
 		markSeen( entry.config.slug, { at: Date.now() } );
+	}
+} );
+
+// Usage counts: loaded only when the page sends them.
+let usageModule = null;
+const showings = new Map();
+
+/**
+ * Counts one event for a modal. The event is also announced on the
+ * document as `modal-kit:usage`, for an add-on that does the counting
+ * itself (the page then has no endpoint of its own).
+ *
+ * @param {string} type   armed, shown, click or quick_close.
+ * @param {Object} config Modal context.
+ */
+function countUsage( type, config ) {
+	if ( ! ( config.id > 0 ) ) {
+		return;
+	}
+
+	const event = {
+		type,
+		modal: config.id,
+		device: deviceFor( window.innerWidth, state.breakpoint ?? 600 ),
+	};
+
+	document.dispatchEvent(
+		new window.CustomEvent( 'modal-kit:usage', { detail: { ...event } } )
+	);
+
+	if ( ! state.usage ) {
+		return;
+	}
+
+	usageModule ??= import(
+		/* webpackChunkName: "stats" */ '../../runtime/stats'
+	).then( ( stats ) => {
+		stats.start( state.usage );
+		return stats;
+	} );
+
+	usageModule.then( ( stats ) => stats.count( event ) ).catch( () => {} );
+}
+
+on( 'open', ( entry ) => {
+	showings.set( entry.config.slug, { at: Date.now(), clicked: false } );
+	countUsage( 'shown', entry.config );
+} );
+
+// Closed within 3 seconds without a click.
+on( 'close', ( entry ) => {
+	const showing = showings.get( entry.config.slug );
+	showings.delete( entry.config.slug );
+
+	if ( showing && ! showing.clicked && Date.now() - showing.at < 3000 ) {
+		countUsage( 'quick_close', entry.config );
 	}
 } );
 

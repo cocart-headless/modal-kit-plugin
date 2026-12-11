@@ -19,6 +19,8 @@
 defined( 'ABSPATH' ) || exit;
 
 define( 'MODAL_KIT_VERSION', '1.0.2' );
+// The version of the stored data: the upgrade routine runs while a site's is older.
+define( 'MODAL_KIT_DB_VERSION', '1.1.0' );
 define( 'MODAL_KIT_FILE', __FILE__ );
 define( 'MODAL_KIT_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MODAL_KIT_URL', plugin_dir_url( __FILE__ ) );
@@ -26,5 +28,7 @@ define( 'MODAL_KIT_URL', plugin_dir_url( __FILE__ ) );
 require_once MODAL_KIT_PATH . 'includes/autoload.php';
 
 register_activation_hook( __FILE__, array( 'ModalKit\Wizard', 'activate' ) );
+register_activation_hook( __FILE__, array( 'ModalKit\Upgrade\Runner', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'ModalKit\Usage', 'deactivate' ) );
 
 ModalKit\Plugin::instance()->boot();

@@ -1,5 +1,5 @@
 {
-	"$comment": "Site settings, one option per Settings tab. Registered with register_setting (show_in_rest) and read by the settings app through core-data.",
+	"$comment": "Site settings, one option per Settings tab (and, since 1.1.0, one for usage counts: usage). Registered with register_setting (show_in_rest) and read by the settings app through core-data.",
 	"general": {
 		"type": "object",
 		"additionalProperties": false,
@@ -175,6 +175,30 @@
 		},
 		"properties": {
 			"showProTips": { "type": "boolean" }
+		}
+	},
+	"usage": {
+		"type": "object",
+		"additionalProperties": false,
+		"default": {
+			"count": true,
+			"excludeAdmins": false,
+			"months": 13
+		},
+		"properties": {
+			"count": {
+				"description": "Count how modals are used: armed, shown, button clicks, quick closes and device, per modal and day. Nothing personal.",
+				"type": "boolean"
+			},
+			"excludeAdmins": {
+				"description": "Don't count visits by logged-in administrators.",
+				"type": "boolean"
+			},
+			"months": {
+				"description": "Months of daily counts to keep.",
+				"type": "integer",
+				"enum": [ 3, 6, 13, 25 ]
+			}
 		}
 	}
 }

@@ -298,6 +298,8 @@ final class Render {
 			'autoOpenLimit' => (int) $general['autoOpenLimit'],
 			'cooldown'      => (int) $general['cooldown'],
 			'breakpoint'    => (int) Settings::value( 'display', 'breakpoint' ),
+			// Where usage counts go ('' when this page sends none).
+			'usage'         => Usage::endpoint(),
 			'i18n'          => array(
 				'pause'      => __( 'Pause', 'modal-kit' ),
 				'playVideo'  => __( 'Play video', 'modal-kit' ),
