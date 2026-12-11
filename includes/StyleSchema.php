@@ -82,7 +82,7 @@ final class StyleSchema {
 	/**
 	 * A value cleaned for its kind, or null when it isn't one.
 	 *
-	 * @param string $kind  color, length, family, weight, size or shadow.
+	 * @param string $kind  color, length, family, weight, size, ratio or shadow.
 	 * @param mixed  $value Raw value.
 	 * @return string|int|float|null
 	 */
@@ -105,6 +105,15 @@ final class StyleSchema {
 				// 36 or "36px" (Harbor), kept as given so a round trip matches.
 				return preg_match( '/^\d+(?:\.\d+)?(?:px)?$/', $text ) && (float) $text >= 8 && (float) $text <= 120 ? $value : null;
 
+			case 'ratio':
+				// A unitless line height, such as 1.55.
+				if ( ! preg_match( '/^\d(?:\.\d{1,2})?$/', $text ) || (float) $text < 1 || (float) $text > 3 ) {
+					return null;
+				}
+
+				// Whole numbers as integers, so an export matches the JS one (2, not 2.0).
+				return floor( (float) $text ) === (float) $text ? (int) $text : (float) $text;
+
 			case 'shadow':
 				$ok = preg_match( '/^[#a-z0-9 .,()%-]{1,200}$/i', $text ) && ! preg_match( '/\b(?!rgba?\()[a-z-]+\(/i', $text );
 
@@ -121,6 +130,30 @@ final class StyleSchema {
 		}
 
 		return null;
+	}
+
+	/**
+	 * The colours a style can keep following its accent, as the Style
+	 * editor saves them: only known keys, each once, in the schema's order.
+	 *
+	 * @param mixed $value Raw list.
+	 * @return string[]
+	 */
+	public static function follow_accent( $value ) {
+		if ( ! is_array( $value ) ) {
+			return array();
+		}
+
+		$allowed = (array) ( self::schema()['properties']['follow_accent']['items']['enum'] ?? array() );
+
+		return array_values(
+			array_filter(
+				$allowed,
+				static function ( $key ) use ( $value ) {
+					return in_array( $key, $value, true );
+				}
+			)
+		);
 	}
 
 	/**
@@ -192,6 +225,12 @@ final class StyleSchema {
 					$style[ $group ][ $key ] = $value;
 				}
 			}
+		}
+
+		$follow = self::follow_accent( $raw['follow_accent'] ?? null );
+
+		if ( $follow ) {
+			$style['follow_accent'] = $follow;
 		}
 
 		$schema = self::schema();
@@ -302,6 +341,12 @@ final class StyleSchema {
 
 		if ( ! empty( $style['shadow'] ) ) {
 			$ordered['shadow'] = $style['shadow'];
+		}
+
+		$follow = self::follow_accent( $style['follow_accent'] ?? null );
+
+		if ( $follow ) {
+			$ordered['follow_accent'] = $follow;
 		}
 
 		$json = (string) wp_json_encode( $ordered, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );

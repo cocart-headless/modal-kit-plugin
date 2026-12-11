@@ -85,6 +85,34 @@ class StyleLibraryTest extends WP_UnitTestCase {
 		$this->assertNull( StyleSchema::sanitize_value( 'family', 'Inter} .x{' ) );
 	}
 
+	public function test_line_height_and_followed_colours_round_trip() {
+		$this->assertSame( 1.55, StyleSchema::sanitize_value( 'ratio', '1.55' ) );
+		$this->assertSame( 2, StyleSchema::sanitize_value( 'ratio', 2 ) );
+
+		foreach ( array( '0.9', '3.5', '1.555', '1.5em', 'x' ) as $bad ) {
+			$this->assertNull( StyleSchema::sanitize_value( 'ratio', $bad ), $bad );
+		}
+
+		$this->assertSame( array( 'accent-strong', 'full-accent' ), StyleSchema::follow_accent( array( 'full-accent', 'nope', 'accent-strong', 'accent-strong' ) ) );
+		$this->assertSame( array(), StyleSchema::follow_accent( 'tint' ) );
+
+		$raw                        = self::terracotta();
+		$raw['font']['body-size']   = 17;
+		$raw['font']['line-height'] = 2;
+		$raw['follow_accent']       = array( 'tint', 'on-accent' );
+		$style                      = StyleSchema::read( $raw )['style'];
+
+		$this->assertSame( array( 'on-accent', 'tint' ), $style['follow_accent'] );
+
+		$json = StyleSchema::export_json( $style );
+		$this->assertStringContainsString( '"line-height": 2', $json );
+		$this->assertStringNotContainsString( '2.0', $json );
+		$this->assertSame( $style, StyleSchema::read( json_decode( $json, true ) )['style'] );
+
+		// A style without the list exports without it.
+		$this->assertStringNotContainsString( 'follow_accent', StyleSchema::export_json( StyleSchema::read( self::terracotta() )['style'] ) );
+	}
+
 	public function test_import_fills_from_fieldnote_and_ignores_unknown_keys() {
 		$read = StyleSchema::read( self::terracotta() + array( 'script' => 'alert(1)' ) );
 

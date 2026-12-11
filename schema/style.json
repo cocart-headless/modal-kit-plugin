@@ -1,7 +1,7 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
 	"title": "Modal Kit style",
-	"description": "A fixed style's tokens (src/styles/*.json) plus description and version. Read by includes/StyleSchema.php and src/styles/schema.js, so imports are checked the same way in PHP and JS. x-kind says how each value is sanitised; unknown keys are ignored and missing ones come from Fieldnote.",
+	"description": "A fixed style's tokens (src/styles/*.json) plus description and version. Read by includes/StyleSchema.php and src/styles/schema.js, so imports are checked the same way in PHP and JS. x-kind says how each value is sanitised (ratio: a unitless number from 1 to 3; follow: a list of the colour keys in items); unknown keys are ignored and missing ones come from Fieldnote.",
 	"type": "object",
 	"properties": {
 		"slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" },
@@ -34,7 +34,9 @@
 				"mono": { "x-kind": "family" },
 				"head-weight": { "x-kind": "weight" },
 				"head-tracking": { "x-kind": "length" },
-				"head-size": { "x-kind": "size" }
+				"head-size": { "x-kind": "size" },
+				"body-size": { "x-kind": "size" },
+				"line-height": { "x-kind": "ratio" }
 			}
 		},
 		"radius": {
@@ -45,7 +47,13 @@
 				"field": { "x-kind": "length" }
 			}
 		},
-		"shadow": { "x-kind": "shadow" }
+		"shadow": { "x-kind": "shadow" },
+		"follow_accent": {
+			"type": "array",
+			"x-kind": "follow",
+			"items": { "enum": [ "accent-strong", "on-accent", "tint", "full-accent" ] },
+			"description": "Colours the Style editor keeps following the accent. They are stored as plain values too."
+		}
 	},
 	"required": [ "label" ],
 	"x-contrast": [

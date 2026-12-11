@@ -135,7 +135,7 @@ final class StyleLibrary {
 	public static function item( $slug ) {
 		$style  = (array) Styles::get( $slug );
 		$stored = UserStyles::all()[ $slug ] ?? array();
-		$clean  = array_intersect_key( $style, array_flip( array( 'slug', 'label', 'description', 'version', 'color', 'font', 'radius', 'shadow' ) ) );
+		$clean  = array_intersect_key( $style, array_flip( array( 'slug', 'label', 'description', 'version', 'color', 'font', 'radius', 'shadow', 'follow_accent' ) ) );
 
 		return array(
 			'slug'        => $slug,

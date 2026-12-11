@@ -23,7 +23,7 @@ const PATTERNS = {
 /**
  * A value cleaned for its kind, or undefined when it isn't one.
  *
- * @param {string}  kind  color, length, family, weight, size or shadow.
+ * @param {string}  kind  color, length, family, weight, size, ratio or shadow.
  * @param {unknown} value Raw value.
  * @return {string|number|undefined} Clean value.
  */
@@ -55,6 +55,15 @@ export function sanitizeValue( kind, value ) {
 			: undefined;
 	}
 
+	if ( kind === 'ratio' ) {
+		// A unitless line height, such as 1.55.
+		const number = Number( text );
+
+		return /^\d(?:\.\d{1,2})?$/.test( text ) && number >= 1 && number <= 3
+			? number
+			: undefined;
+	}
+
 	if ( kind === 'shadow' ) {
 		// Lengths, colours, commas and "inset"; rgb()/rgba() the only functions.
 		const ok =
@@ -65,6 +74,21 @@ export function sanitizeValue( kind, value ) {
 	}
 
 	return PATTERNS[ kind ]?.test( text ) ? text : undefined;
+}
+
+/**
+ * The colours a style can keep following its accent, as the Style editor
+ * saves them: only known keys, each once.
+ *
+ * @param {unknown} value Raw list.
+ * @return {string[]} Keys.
+ */
+export function followAccent( value ) {
+	const allowed = schema.properties.follow_accent.items.enum;
+
+	return Array.isArray( value )
+		? allowed.filter( ( key ) => value.includes( key ) )
+		: [];
 }
 
 /**
@@ -177,6 +201,12 @@ export function readStyle( raw ) {
 		}
 	}
 
+	const follow = followAccent( raw.follow_accent );
+
+	if ( follow.length ) {
+		style.follow_accent = follow;
+	}
+
 	const known = new Set( [
 		...Object.keys( schema.properties ),
 		...GROUPS.flatMap( ( group ) =>
@@ -280,6 +310,10 @@ export function exportJson( style ) {
 
 	if ( style.shadow ) {
 		ordered.shadow = style.shadow;
+	}
+
+	if ( style.follow_accent?.length ) {
+		ordered.follow_accent = style.follow_accent;
 	}
 
 	return JSON.stringify( ordered, null, 2 ) + '\n';

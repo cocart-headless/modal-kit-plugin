@@ -95,6 +95,47 @@ class StylesTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( '--mk-full-button:#FFFFFF', $css );
 	}
 
+	public function test_body_size_and_line_height_are_optional_tokens_with_a_phone_size() {
+		add_filter(
+			'modal_kit_styles',
+			function ( $styles ) {
+				$styles['harbour-lights'] = $this->harbour_lights();
+
+				$style                        = $this->harbour_lights();
+				$style['font']['body-size']   = '17.5';
+				$style['font']['line-height'] = 1.6;
+				$style['follow_accent']       = array( 'tint', 'unknown', 'accent-strong' );
+				$styles['roomy']              = $style;
+
+				$style                        = $this->harbour_lights();
+				$style['font']['body-size']   = '17px;}body{';
+				$style['font']['line-height'] = '9';
+				$styles['bad-sizes']          = $style;
+
+				return $styles;
+			}
+		);
+		Styles::flush();
+
+		// Without them the rule is as before: the shared 16px and 1.55.
+		$plain = Styles::css( Styles::get( 'harbour-lights' ) );
+		$this->assertStringNotContainsString( '--mk-text-body', $plain );
+		$this->assertStringNotContainsString( '--mk-line-height', $plain );
+		$this->assertStringNotContainsString( 'is-mobile', $plain );
+
+		$roomy = Styles::get( 'roomy' );
+		$css   = Styles::css( $roomy );
+		$this->assertStringContainsString( '--mk-text-body:17.5px', $css );
+		$this->assertStringContainsString( '--mk-line-height:1.6', $css );
+		$this->assertStringEndsWith( '.mk-style-roomy.is-mobile{--mk-text-body:16.5px}', $css );
+		$this->assertSame( array( 'accent-strong', 'tint' ), $roomy['follow_accent'] );
+
+		$bad = Styles::css( Styles::get( 'bad-sizes' ) );
+		$this->assertStringNotContainsString( '--mk-text-body', $bad );
+		$this->assertStringNotContainsString( '--mk-line-height', $bad );
+		$this->assertStringNotContainsString( 'body{', $bad );
+	}
+
 	public function test_unsafe_values_are_dropped() {
 		add_filter(
 			'modal_kit_styles',

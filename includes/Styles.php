@@ -120,7 +120,8 @@ final class Styles {
 		 * src/styles/fieldnote.json: label, color (surface, ink, muted, line,
 		 * field, accent, accent-strong, on-accent, tint, overlay, full-bg,
 		 * full-ink, full-accent), font (head, body, mono, head-weight,
-		 * head-tracking, head-size), radius (panel, button, field) and shadow.
+		 * head-tracking, head-size, body-size, line-height), radius (panel,
+		 * button, field) and shadow.
 		 * Fonts other than the bundled ones are the style's to load.
 		 *
 		 * @param array<string, array<string, mixed>> $styles Styles by slug.
@@ -202,7 +203,7 @@ final class Styles {
 	private static function clean( $style ) {
 		$groups = array(
 			'color'  => array( 'surface', 'ink', 'muted', 'line', 'field', 'accent', 'accent-strong', 'on-accent', 'tint', 'overlay', 'full-bg', 'full-ink', 'full-accent' ),
-			'font'   => array( 'head', 'body', 'mono', 'head-weight', 'head-tracking', 'head-size' ),
+			'font'   => array( 'head', 'body', 'mono', 'head-weight', 'head-tracking', 'head-size', 'body-size', 'line-height' ),
 			'radius' => array( 'panel', 'button', 'field' ),
 		);
 		$clean  = array(
@@ -227,6 +228,22 @@ final class Styles {
 					}
 				}
 			}
+		}
+
+		// Body size and line height: numbers in range, or nothing.
+		foreach ( array(
+			'body-size'   => 'size',
+			'line-height' => 'ratio',
+		) as $key => $kind ) {
+			if ( isset( $clean['font'][ $key ] ) && null === StyleSchema::sanitize_value( $kind, $clean['font'][ $key ] ) ) {
+				unset( $clean['font'][ $key ] );
+			}
+		}
+
+		$follow = StyleSchema::follow_accent( $style['follow_accent'] ?? null );
+
+		if ( $follow ) {
+			$clean['follow_accent'] = $follow;
 		}
 
 		foreach ( array( 'surface', 'ink', 'accent', 'on-accent', 'full-bg', 'full-ink', 'full-accent' ) as $required ) {
@@ -392,6 +409,17 @@ final class Styles {
 			$tokens['text-heading'] = sprintf( 'clamp(%1$dpx, %2$dpx + 1.4vw, %3$spx)', $min, $min - 5, $head_size );
 		}
 
+		// Body text: the shared 16px and 1.55 unless the style sets its own.
+		$body_size = isset( $font['body-size'] ) ? (float) $font['body-size'] : 0;
+
+		if ( $body_size > 0 ) {
+			$tokens['text-body'] = self::px( $body_size );
+		}
+
+		if ( isset( $font['line-height'] ) && '' !== (string) $font['line-height'] ) {
+			$tokens['line-height'] = (string) $font['line-height'];
+		}
+
 		foreach ( $style['radius'] as $key => $value ) {
 			$tokens[ 'radius-' . $key ] = $value;
 		}
@@ -416,7 +444,26 @@ final class Styles {
 			$declarations[] = '--mk-' . $name . ':' . $value;
 		}
 
-		return '.mk-style-' . sanitize_html_class( $style['slug'] ) . '{' . implode( ';', $declarations ) . '}';
+		$class = '.mk-style-' . sanitize_html_class( $style['slug'] );
+		$css   = $class . '{' . implode( ';', $declarations ) . '}';
+		$size  = isset( $style['font']['body-size'] ) ? (float) $style['font']['body-size'] : 0;
+
+		// Phones get the body text a pixel smaller, as the shared size does.
+		if ( $size > 0 ) {
+			$css .= $class . '.is-mobile{--mk-text-body:' . self::px( max( 8, $size - 1 ) ) . '}';
+		}
+
+		return $css;
+	}
+
+	/**
+	 * A size in pixels, without a trailing .0.
+	 *
+	 * @param float $size Size.
+	 * @return string
+	 */
+	private static function px( $size ) {
+		return rtrim( rtrim( number_format( $size, 2, '.', '' ), '0' ), '.' ) . 'px';
 	}
 
 	/**

@@ -100,7 +100,7 @@ $beat-theme: ":not(#mk-id)";
 	color-scheme: var(--mk-scheme, light);
 	font-size: var(--mk-text-body);
 	font-style: normal;
-	line-height: 1.55;
+	line-height: var(--mk-line-height, 1.55);
 	letter-spacing: normal;
 	text-align: start;
 	text-transform: none;

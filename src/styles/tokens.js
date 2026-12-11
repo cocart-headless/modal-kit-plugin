@@ -54,6 +54,16 @@ function darken( color, amount ) {
 }
 
 /**
+ * A size in pixels, without a trailing .0 (as Styles::px() writes it).
+ *
+ * @param {number} size Size.
+ * @return {string} CSS length.
+ */
+function px( size ) {
+	return `${ Number( size.toFixed( 2 ) ) }px`;
+}
+
+/**
  * The custom properties of one style.
  *
  * @param {Object} style Parsed style JSON.
@@ -118,6 +128,17 @@ export function tokens( style ) {
 		] );
 	}
 
+	// Body text: the shared 16px and 1.55 unless the style sets its own.
+	const bodySize = parseFloat( font[ 'body-size' ] );
+
+	if ( bodySize ) {
+		list.push( [ 'text-body', px( bodySize ) ] );
+	}
+
+	if ( font[ 'line-height' ] ) {
+		list.push( [ 'line-height', String( font[ 'line-height' ] ) ] );
+	}
+
 	for ( const key of [ 'panel', 'button', 'field' ] ) {
 		if ( radius[ key ] ) {
 			list.push( [ `radius-${ key }`, cssValue( radius[ key ] ) ] );
@@ -139,7 +160,15 @@ export function tokens( style ) {
  * @return {string} CSS.
  */
 export function cssRule( slug, style ) {
-	return `.mk-style-${ slug }{${ tokens( style )
+	const rule = `.mk-style-${ slug }{${ tokens( style )
 		.map( ( [ name, value ] ) => `${ name }:${ value }` )
 		.join( ';' ) }}`;
+	const size = parseFloat( style.font?.[ 'body-size' ] );
+
+	// Phones get the body text a pixel smaller, as the shared size does.
+	return size
+		? `${ rule }.mk-style-${ slug }.is-mobile{--mk-text-body:${ px(
+				Math.max( 8, size - 1 )
+			) }}`
+		: rule;
 }

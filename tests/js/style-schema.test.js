@@ -56,6 +56,57 @@ describe( 'sanitizeValue', () => {
 		expect( sanitizeValue( 'size', 30 ) ).toBe( 30 );
 		expect( sanitizeValue( 'size', 400 ) ).toBeUndefined();
 	} );
+
+	it( 'takes a line height from 1 to 3, as a number', () => {
+		expect( sanitizeValue( 'ratio', '1.55' ) ).toBe( 1.55 );
+		expect( sanitizeValue( 'ratio', 2 ) ).toBe( 2 );
+		expect( sanitizeValue( 'ratio', '0.9' ) ).toBeUndefined();
+		expect( sanitizeValue( 'ratio', '3.5' ) ).toBeUndefined();
+		expect( sanitizeValue( 'ratio', '1.555' ) ).toBeUndefined();
+		expect( sanitizeValue( 'ratio', '24px' ) ).toBeUndefined();
+	} );
+} );
+
+describe( 'body text and colours that follow the accent', () => {
+	const raw = {
+		...JSON.parse( file( 'fieldnote' ) ),
+		slug: 'quiet',
+		label: 'Quiet',
+		font: {
+			...JSON.parse( file( 'fieldnote' ) ).font,
+			'body-size': 17,
+			'line-height': 1.6,
+		},
+		follow_accent: [ 'tint', 'bogus', 'accent-strong', 'tint' ],
+	};
+
+	it( 'keeps the body size, the line height and the known keys, in order', () => {
+		const { style, ignored } = readStyle( raw );
+
+		expect( style.font[ 'body-size' ] ).toBe( 17 );
+		expect( style.font[ 'line-height' ] ).toBe( 1.6 );
+		expect( style.follow_accent ).toEqual( [ 'accent-strong', 'tint' ] );
+		expect( ignored ).toEqual( [] );
+	} );
+
+	it( 'leaves them out when a style has none', () => {
+		const { style } = readStyle( JSON.parse( file( 'fieldnote' ) ) );
+
+		expect( style.font ).not.toHaveProperty( 'body-size' );
+		expect( style ).not.toHaveProperty( 'follow_accent' );
+	} );
+
+	it( 'exports them, and reads its own export back the same', () => {
+		const text = exportJson( readStyle( raw ).style );
+
+		expect( JSON.parse( text ).follow_accent ).toEqual( [
+			'accent-strong',
+			'tint',
+		] );
+		expect( exportJson( readStyle( JSON.parse( text ) ).style ) ).toBe(
+			text
+		);
+	} );
 } );
 
 describe( 'readStyle', () => {

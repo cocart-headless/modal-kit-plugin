@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 
 import { OUTPUT, readStyles, scss, tokens } from '../../bin/build-styles.mjs';
 import { accentProblem, contrast, textOn } from '../../src/styles/contrast';
+import { cssRule } from '../../src/styles/tokens';
 
 const styles = readStyles();
 
@@ -93,6 +94,36 @@ describe( 'fixed styles', () => {
 		expect( night[ '--mk-shadow' ] ).toBe(
 			'0 0 0 1px #3a3646, 0 30px 80px rgb(0 0 0 / 50%)'
 		);
+	} );
+
+	it( 'sets body size and line height only when the style has them', () => {
+		const fieldnote = styles.find(
+			( style ) => style.slug === 'fieldnote'
+		);
+		const names = tokens( fieldnote ).map( ( [ name ] ) => name );
+
+		expect( names ).not.toContain( '--mk-text-body' );
+		expect( names ).not.toContain( '--mk-line-height' );
+		expect( cssRule( 'x', fieldnote ) ).not.toContain( 'is-mobile' );
+
+		const style = {
+			...fieldnote,
+			font: {
+				...fieldnote.font,
+				'body-size': '17.5',
+				'line-height': 1.6,
+			},
+		};
+		const values = Object.fromEntries( tokens( style ) );
+
+		expect( values[ '--mk-text-body' ] ).toBe( '17.5px' );
+		expect( values[ '--mk-line-height' ] ).toBe( '1.6' );
+		expect( cssRule( 'x', style ) ).toMatch(
+			/\.mk-style-x\.is-mobile\{--mk-text-body:16\.5px\}$/
+		);
+		expect(
+			cssRule( 'x', { ...style, font: { 'body-size': '8' } } )
+		).toContain( '.mk-style-x.is-mobile{--mk-text-body:8px}' );
 	} );
 } );
 
