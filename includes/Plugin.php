@@ -78,6 +78,7 @@ final class Plugin {
 
 		if ( is_admin() ) {
 			( new Admin\ModalList() )->register_hooks();
+			( new Admin\FirstModal() )->register_hooks();
 			( new Admin\SettingsPage() )->register_hooks();
 		} else {
 			( new Render() )->register_hooks();
