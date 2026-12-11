@@ -51,6 +51,7 @@ test.describe( 'Modal list', () => {
 		admin,
 		page,
 		requestUtils,
+		isMobile,
 	} ) => {
 		await createModal( requestUtils, {
 			slug: 'autumn-sale',
@@ -96,6 +97,15 @@ test.describe( 'Modal list', () => {
 			page.getByRole( 'link', { name: /Active \(2\)/ } )
 		).toBeVisible();
 
+		// Phones fold the other columns behind "Show more details".
+		const unfold = async () => {
+			if ( isMobile ) {
+				await row
+					.getByRole( 'button', { name: 'Show more details' } )
+					.click();
+			}
+		};
+		await unfold();
 		const toggle = row.getByRole( 'switch' );
 		await expect( toggle ).toHaveAttribute( 'aria-checked', 'true' );
 		await toggle.click();
@@ -103,6 +113,7 @@ test.describe( 'Modal list', () => {
 		await expect( toggle ).toBeEnabled();
 
 		await page.reload();
+		await unfold();
 		await expect( row.getByRole( 'switch' ) ).toHaveAttribute(
 			'aria-checked',
 			'false'

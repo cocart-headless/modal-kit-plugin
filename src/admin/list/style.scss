@@ -15,6 +15,14 @@
 		padding: 0 3px;
 		font-size: 11px;
 	}
+
+	// Phones: a 44px target, as everywhere else.
+	@media screen and (max-width: 782px) {
+
+		.modal-kit-copy-link {
+			min-height: 44px;
+		}
+	}
 }
 
 // A switch built on wp-admin colors.

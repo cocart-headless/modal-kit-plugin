@@ -4,6 +4,10 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 
 ## 1.1.0 - Unreleased
 
+### Added
+
+- Mobile layouts for every Modal Kit admin screen.
+
 ### Changed
 
 - Settings page rebuilt, with search, a save bar, a live preview and clearer layout icons. Every setting is kept.

@@ -139,6 +139,7 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 == Changelog ==
 
 = 1.1.0 - Unreleased =
+* New: Mobile layouts for every Modal Kit admin screen.
 * Improved: Settings page rebuilt, with search, a save bar, a live preview and clearer layout icons. Every setting is kept.
 * Fix: With Modal Kit Pro active, opening the editor on a template (such as the video block's "Turn it into a modal") no longer stops with an error.
 * Fix: Settings → Display: the size choice is announced as a choice, the layout sizes are easier to read, and the preview can't take keyboard focus from the settings.

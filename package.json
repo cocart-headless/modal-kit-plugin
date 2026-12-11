@@ -47,6 +47,7 @@
 		"test:static": "node bin/test-static.mjs",
 		"test:browsers": "node bin/env.mjs check && wp-scripts test-playwright --config tests/browsers/playwright.config.js",
 		"test:themes": "node bin/test-themes.mjs",
+		"test:phones": "node bin/env.mjs check && wp-scripts test-playwright --config tests/phones/playwright.config.js",
 		"plugin-zip": "wp-scripts plugin-zip && node bin/release-zip.mjs",
 		"version": "node bin/version.mjs",
 		"zip": "npm run version && npm run build && npm run i18n:pot && npm run plugin-zip",
