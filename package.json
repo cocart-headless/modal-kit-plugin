@@ -3,7 +3,7 @@
 	"version": "1.0.2",
 	"requires": "6.8",
 	"requires_php": "7.4",
-	"tested_up_to": "7.1",
+	"tested_up_to": "7.2",
 	"private": true,
 	"description": "Modals made of blocks.",
 	"author": "CoCart Headless, LLC",
