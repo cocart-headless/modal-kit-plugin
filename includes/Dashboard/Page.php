@@ -10,6 +10,7 @@ namespace ModalKit\Dashboard;
 use ModalKit\Admin\SettingsPage;
 use ModalKit\Meta;
 use ModalKit\Milestones;
+use ModalKit\Pause;
 use ModalKit\Patterns;
 use ModalKit\Plugin;
 use ModalKit\PostType;
@@ -751,6 +752,7 @@ final class Page {
 			'isProActive' => $pro,
 			'proListings' => $listings,
 			'dismissed'   => (object) Upsell::dismissed(),
+			'pause'       => Pause::data(),
 			'milestone'   => Milestones::current( get_current_user_id() ),
 			'can'         => array(
 				'create'   => $create,

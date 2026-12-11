@@ -1,0 +1,161 @@
+// Pause all: the banner, the switch and the confirmation.
+
+.modal-kit-paused-banner {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 16px 0;
+	padding: 12px 16px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-left: 4px solid #dba617;
+
+	p {
+		margin: 0;
+	}
+
+	.components-button {
+		flex-shrink: 0;
+	}
+}
+
+.modal-kit-paused-banner__icon {
+	flex-shrink: 0;
+	width: 10px;
+	height: 14px;
+	border-left: 3px solid #996800;
+	border-right: 3px solid #996800;
+	box-sizing: border-box;
+}
+
+.modal-kit-paused-banner__text {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.modal-kit-paused-banner__title {
+	font-weight: 600;
+}
+
+.modal-kit-paused-banner__short {
+	display: none;
+	color: #50575e;
+}
+
+.modal-kit-paused-banner__error {
+	color: #b32d2e;
+}
+
+.modal-kit-pause-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 32px;
+
+	label {
+		white-space: nowrap;
+	}
+}
+
+.modal-kit-pause-dialog {
+
+	form > * + * {
+		margin-top: 16px;
+	}
+
+	.modal-kit-pause-dialog__time {
+		margin-top: 8px;
+		margin-left: 24px;
+		max-width: 260px;
+	}
+
+	.modal-kit-pause-dialog__actions {
+		display: flex;
+		justify-content: flex-end;
+		gap: 8px;
+		margin-top: 24px;
+	}
+}
+
+@media screen and (max-width: 782px) {
+
+	.modal-kit-paused-banner {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 12px;
+
+		.components-button {
+			justify-content: center;
+			min-height: 44px;
+		}
+	}
+
+	.modal-kit-paused-banner__icon {
+		display: none;
+	}
+
+	.modal-kit-paused-banner__long {
+		display: none;
+	}
+
+	.modal-kit-paused-banner__short {
+		display: block;
+	}
+
+	.modal-kit-pause-toggle {
+		min-height: 44px;
+
+		// The label switches it too, so it is part of the target.
+		label {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+		}
+	}
+
+	// A sheet from the bottom of the screen.
+	.components-modal__screen-overlay:has(.modal-kit-pause-dialog) {
+		align-items: flex-end;
+	}
+
+	.modal-kit-pause-dialog.components-modal__frame {
+		width: 100%;
+		max-width: none;
+		margin: 0;
+		border-radius: 12px 12px 0 0;
+		max-height: 90vh;
+		height: auto;
+
+		.modal-kit-pause-dialog__time {
+			margin-left: 0;
+			max-width: none;
+		}
+
+		.modal-kit-pause-dialog__actions {
+			flex-direction: column-reverse;
+
+			.components-button {
+				justify-content: center;
+				min-height: 44px;
+			}
+		}
+
+		.components-radio-control__option {
+			min-height: 44px;
+			align-items: center;
+		}
+	}
+}
+
+.modal-kit-pause-history {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: #50575e;
+
+	li {
+		margin: 0 0 4px;
+	}
+}

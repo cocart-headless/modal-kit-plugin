@@ -29,6 +29,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import { chevronDown, chevronUp, moreVertical } from '@wordpress/icons';
 
 import { useRestData } from '../components/loading';
+import { PauseBanner, PauseToggle, usePauseState } from '../pause';
 import { rangeLabel } from './format';
 import {
 	arrange,
@@ -508,6 +509,7 @@ export default function App() {
 	const [ dropAt, setDropAt ] = useState( null );
 	const [ saveError, setSaveError ] = useState( false );
 	const [ sheetOpen, setSheetOpen ] = useState( false );
+	const [ pause, setPause ] = usePauseState( data.pause );
 	const focusAfter = useRef( null );
 
 	const firstRun = ! data.hasModals;
@@ -550,7 +552,7 @@ export default function App() {
 		} );
 	}, [] );
 
-	const base = { data, dismissed, dismiss, range };
+	const base = { data, dismissed, dismiss, range, pause };
 	const panels = useMemo(
 		() => registeredPanels( base ),
 		// Registered once; add-ons register before the app starts.
@@ -897,6 +899,7 @@ export default function App() {
 								) }
 							</span>
 						) }
+						<PauseToggle state={ pause } onChange={ setPause } />
 						<Button
 							variant="secondary"
 							className="modal-kit-dashboard__customise"
@@ -946,6 +949,7 @@ export default function App() {
 					<LayoutOptions { ...optionsProps } asSheet />
 				</Modal>
 			) }
+			<PauseBanner state={ pause } onChange={ setPause } />
 			<Milestone milestone={ data.milestone } />
 			{ saveError && (
 				<Notice

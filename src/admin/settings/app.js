@@ -17,6 +17,7 @@ import {
 	useState,
 } from '@wordpress/element';
 
+import { PauseBanner, usePauseState } from '../pause';
 import { HighlightContext, Loading } from './components';
 import {
 	countChanges,
@@ -214,6 +215,7 @@ export default function App() {
 	const { saveEditedEntityRecord, editEntityRecord } =
 		useDispatch( coreStore );
 	const data = window.modalKitSettings ?? {};
+	const [ pause, setPause ] = usePauseState( data.pause );
 
 	const isSaving = savingSettings;
 
@@ -437,6 +439,8 @@ export default function App() {
 					inputRef={ searchRef }
 				/>
 			</div>
+
+			<PauseBanner state={ pause } onChange={ setPause } />
 
 			<div className="modal-kit-settings__layout">
 				<nav

@@ -196,7 +196,10 @@ final class Render {
 			return;
 		}
 
-		foreach ( $this->published() as $post ) {
+		// Pause all: no modal prints, except an editor's ?modal=preview.
+		$paused = Pause::is_paused() && ! Rules::is_preview();
+
+		foreach ( $paused ? array() : $this->published() as $post ) {
 			if ( isset( $this->rendered[ $post->ID ] ) || ! Meta::get( $post->ID, 'enabled' ) ) {
 				continue;
 			}

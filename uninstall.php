@@ -48,6 +48,7 @@ function modal_kit_uninstall_site() {
 	delete_transient( 'modal_kit_just_updated' );
 	wp_clear_scheduled_hook( 'modal_kit_usage_prune' );
 	wp_clear_scheduled_hook( 'modal_kit_health' );
+	wp_clear_scheduled_hook( 'modal_kit_resume' );
 
 	$tools = get_option( 'modal_kit_tools', array() );
 
@@ -68,7 +69,7 @@ function modal_kit_uninstall_site() {
 		wp_delete_post( $id, true );
 	}
 
-	foreach ( array( 'general', 'display', 'accessibility', 'pro', 'wizard_done', 'milestone_dismissed', 'user_styles', 'usage', 'health_settings', 'health', 'dashboard_settings', 'milestones_reached', 'db_version' ) as $option ) {
+	foreach ( array( 'general', 'display', 'accessibility', 'pro', 'wizard_done', 'milestone_dismissed', 'user_styles', 'usage', 'health_settings', 'health', 'dashboard_settings', 'paused', 'milestones_reached', 'db_version' ) as $option ) {
 		delete_option( 'modal_kit_' . $option );
 	}
 
