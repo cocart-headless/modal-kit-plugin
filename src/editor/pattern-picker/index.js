@@ -1000,6 +1000,9 @@ export default function PatternPickerLauncher() {
 	const [ isOpen, setIsOpen ] = useState( false );
 	const [ replacing, setReplacing ] = useState( false );
 	const [ handled, setHandled ] = useState( false );
+	// Applying a starter re-renders the editor before `handled` is set:
+	// this stops the effect from applying it again in that render.
+	const applied = useRef( false );
 
 	useEffect( () => {
 		const open = () => {
@@ -1016,7 +1019,7 @@ export default function PatternPickerLauncher() {
 	const { resetEditorBlocks, editPost } = useDispatch( editorStore );
 
 	useEffect( () => {
-		if ( handled || ! isNewModal ) {
+		if ( handled || applied.current || ! isNewModal ) {
 			return;
 		}
 
@@ -1039,6 +1042,7 @@ export default function PatternPickerLauncher() {
 		const starter = starters.find( ( item ) => item.name === requested );
 
 		if ( starter ) {
+			applied.current = true;
 			resetEditorBlocks(
 				starter.blocks.map( ( block ) => cloneBlock( block ) )
 			);

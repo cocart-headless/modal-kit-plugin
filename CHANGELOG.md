@@ -2,6 +2,12 @@
 
 All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.1.0 - Unreleased
+
+### Fixed
+
+- With Modal Kit Pro active, opening the editor on a template (such as the video block's "Turn it into a modal") no longer stops with an error.
+
 ## 1.0.2 - 2026-11-28
 
 ### Fixed

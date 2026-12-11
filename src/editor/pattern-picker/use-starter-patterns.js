@@ -15,6 +15,9 @@ export const VIDEO_CATEGORY = 'modal-kit-video';
 
 const LOCK = { move: true, remove: true };
 
+// The same empty list each time, so nothing re-renders while patterns load.
+const NONE = [];
+
 /**
  * Parses pattern content into the post's blocks: one locked Modal block.
  * Content without a Modal block is wrapped in a default one.
@@ -88,12 +91,12 @@ export default function useStarterPatterns() {
 		const core = select( coreStore );
 
 		return {
-			patterns: core.getBlockPatterns() ?? [],
+			patterns: core.getBlockPatterns() ?? NONE,
 			userPatterns:
 				core.getEntityRecords( 'postType', 'wp_block', {
 					per_page: 100,
 					context: 'edit',
-				} ) ?? [],
+				} ) ?? NONE,
 		};
 	}, [] );
 
