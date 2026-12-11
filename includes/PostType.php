@@ -51,7 +51,7 @@ final class PostType {
 				'menu_position'         => 21,
 				'menu_icon'             => self::menu_icon(),
 				'capability_type'       => array( 'mk_modal', 'mk_modals' ),
-				'capabilities'          => self::capabilities(),
+				'capabilities'          => self::capability_names(),
 				'map_meta_cap'          => true,
 				'hierarchical'          => false,
 				'has_archive'           => false,
@@ -159,7 +159,22 @@ final class PostType {
 	 * @return array<string, string>
 	 */
 	public static function capabilities() {
-		$caps = array(
+		/**
+		 * Filters the capabilities required to manage modals.
+		 *
+		 * @param array<string, string> $caps Post type capability => required capability.
+		 */
+		return (array) apply_filters( 'modal_kit_post_type_capabilities', self::default_capabilities() );
+	}
+
+	/**
+	 * The post capability each of the post type's capabilities stands for,
+	 * before `modal_kit_post_type_capabilities`.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function default_capabilities() {
+		return array(
 			'edit_posts'             => 'edit_posts',
 			'edit_others_posts'      => 'edit_others_posts',
 			'edit_private_posts'     => 'edit_private_posts',
@@ -173,13 +188,25 @@ final class PostType {
 			'create_posts'           => 'edit_posts',
 			'read'                   => 'read',
 		);
+	}
 
-		/**
-		 * Filters the capabilities required to manage modals.
-		 *
-		 * @param array<string, string> $caps Post type capability => required capability.
-		 */
-		return (array) apply_filters( 'modal_kit_post_type_capabilities', $caps );
+	/**
+	 * The post type's own name for each of its capabilities (edit_mk_modals,
+	 * publish_mk_modals…), which Access::map() turns into what each needs.
+	 * `read` stays whatever reading modals takes.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function capability_names() {
+		$names = array();
+
+		foreach ( array_keys( self::default_capabilities() ) as $key ) {
+			$names[ $key ] = str_replace( '_posts', '_mk_modals', $key );
+		}
+
+		$names['read'] = self::capabilities()['read'] ?? 'read';
+
+		return $names;
 	}
 
 	/**

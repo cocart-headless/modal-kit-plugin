@@ -214,3 +214,30 @@ export function frequencySummary( general ) {
 		'modal-kit'
 	) }`;
 }
+
+/**
+ * The rows only people who can manage the site see.
+ */
+export const ADMIN_ONLY_ROWS = [
+	'modal-kit-row-export',
+	'modal-kit-row-import',
+	'modal-kit-row-wizard',
+	'modal-kit-row-uninstall',
+];
+
+/**
+ * The sections without what only people who can manage the site see.
+ *
+ * @param {Object[]} sections Sections.
+ * @return {Object[]} Sections.
+ */
+export function withoutAdminOnly( sections ) {
+	return sections
+		.filter( ( section ) => section.name !== 'updates' )
+		.map( ( section ) => ( {
+			...section,
+			search: ( section.search ?? [] ).filter(
+				( item ) => ! ADMIN_ONLY_ROWS.includes( item.anchor )
+			),
+		} ) );
+}

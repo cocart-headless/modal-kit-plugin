@@ -32,6 +32,23 @@
 		</properties>
 	</rule>
 
+	<!-- Modal Kit's capabilities, and the post type's own capability names. -->
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="mk_view_dashboard"/>
+				<element value="mk_edit_modals"/>
+				<element value="mk_publish_modals"/>
+				<element value="mk_pause_all"/>
+				<element value="mk_manage_settings"/>
+				<element value="edit_mk_modals"/>
+				<element value="edit_others_mk_modals"/>
+				<element value="publish_mk_modals"/>
+				<element value="create_mk_modals"/>
+			</property>
+		</properties>
+	</rule>
+
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">

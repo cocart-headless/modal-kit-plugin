@@ -7,6 +7,7 @@
 
 namespace ModalKit\Dashboard;
 
+use ModalKit\Access;
 use ModalKit\Admin\SettingsPage;
 use ModalKit\Meta;
 use ModalKit\Milestones;
@@ -94,7 +95,7 @@ final class Page {
 	 * @return string
 	 */
 	public static function capability() {
-		return 'edit_posts';
+		return Access::enforced() ? Access::VIEW : 'edit_posts';
 	}
 
 	/**

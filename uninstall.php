@@ -77,6 +77,15 @@ function modal_kit_uninstall_site() {
 	global $wpdb;
 	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'mk_stats_daily' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange -- Removes the plugin's own table on uninstall.
 
+	// Who can do what: the capabilities on this site's roles.
+	foreach ( wp_roles()->role_objects as $role ) {
+		foreach ( array( 'mk_view_dashboard', 'mk_edit_modals', 'mk_publish_modals', 'mk_pause_all', 'mk_manage_settings' ) as $cap ) {
+			if ( $role->has_cap( $cap ) ) {
+				$role->remove_cap( $cap );
+			}
+		}
+	}
+
 	// An add-on still to be deleted needs this, and removes it when it is.
 	if ( ! modal_kit_uninstall_has_add_on() ) {
 		delete_option( 'modal_kit_tools' );

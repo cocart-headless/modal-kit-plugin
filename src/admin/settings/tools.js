@@ -18,7 +18,7 @@ import { useState } from '@wordpress/element';
 import { clearAll } from '../../runtime/storage';
 import { PauseDialog, resumeAll, usePauseState } from '../pause';
 import { historyLine } from '../pause/words';
-import { Help, Row, Section, useSettingsTab } from './components';
+import { Help, Row, Section, isAdmin, useSettingsTab } from './components';
 
 /**
  * Pause all modals: acts at once, so it isn't part of the save bar.
@@ -136,6 +136,7 @@ export default function Tools( { notify } ) {
 	const [ busy, setBusy ] = useState( false );
 	const [ confirming, setConfirming ] = useState( false );
 	const modals = window.modalKitSettings?.site?.modals ?? 0;
+	const admin = isAdmin();
 
 	const download = async () => {
 		setBusy( true );
@@ -209,108 +210,112 @@ export default function Tools( { notify } ) {
 	return (
 		<>
 			<PauseAll notify={ notify } />
-
-			<Section
-				id="modal-kit-card-move"
-				title={ __( 'Move modals between sites', 'modal-kit' ) }
-			>
-				<Row
-					label={ __( 'Export', 'modal-kit' ) }
-					anchor="modal-kit-row-export"
+			{ admin && (
+				<Section
+					id="modal-kit-card-move"
+					title={ __( 'Move modals between sites', 'modal-kit' ) }
 				>
-					<p>
-						{ __(
-							'Download modals with their triggers and rules, to move them between sites.',
-							'modal-kit'
-						) }
-					</p>
-					<CheckboxControl
-						__nextHasNoMarginBottom
-						label={ sprintf(
-							/* translators: %d: number of modals. */
-							_n(
-								'All modals (%d)',
-								'All modals (%d)',
-								modals,
-								'modal-kit'
-							),
-							modals
-						) }
-						checked
-						disabled
-						onChange={ () => {} }
-					/>
-					<CheckboxControl
-						__nextHasNoMarginBottom
-						label={ __( 'Include settings', 'modal-kit' ) }
-						checked={ withSettings }
-						onChange={ setWithSettings }
-					/>
-					<div>
-						<Button
-							variant="secondary"
-							onClick={ download }
-							disabled={ busy }
-							__next40pxDefaultSize
-						>
-							{ __( 'Download .json', 'modal-kit' ) }
-						</Button>
-					</div>
-				</Row>
-				<Row
-					label={ __( 'Import', 'modal-kit' ) }
-					anchor="modal-kit-row-import"
-				>
-					<div className="modal-kit-dropzone">
-						<div className="modal-kit-dropzone__text">
+					<Row
+						label={ __( 'Export', 'modal-kit' ) }
+						anchor="modal-kit-row-export"
+					>
+						<p>
 							{ __(
-								'Drop a Modal Kit .json file here, or',
+								'Download modals with their triggers and rules, to move them between sites.',
 								'modal-kit'
-							) }{ ' ' }
-							<FormFileUpload
-								accept="application/json,.json"
-								onChange={ ( event ) =>
-									importFile( event.target.files?.[ 0 ] )
+							) }
+						</p>
+						<CheckboxControl
+							__nextHasNoMarginBottom
+							label={ sprintf(
+								/* translators: %d: number of modals. */
+								_n(
+									'All modals (%d)',
+									'All modals (%d)',
+									modals,
+									'modal-kit'
+								),
+								modals
+							) }
+							checked
+							disabled
+							onChange={ () => {} }
+						/>
+						<CheckboxControl
+							__nextHasNoMarginBottom
+							label={ __( 'Include settings', 'modal-kit' ) }
+							checked={ withSettings }
+							onChange={ setWithSettings }
+						/>
+						<div>
+							<Button
+								variant="secondary"
+								onClick={ download }
+								disabled={ busy }
+								__next40pxDefaultSize
+							>
+								{ __( 'Download .json', 'modal-kit' ) }
+							</Button>
+						</div>
+					</Row>
+					<Row
+						label={ __( 'Import', 'modal-kit' ) }
+						anchor="modal-kit-row-import"
+					>
+						<div className="modal-kit-dropzone">
+							<div className="modal-kit-dropzone__text">
+								{ __(
+									'Drop a Modal Kit .json file here, or',
+									'modal-kit'
+								) }{ ' ' }
+								<FormFileUpload
+									accept="application/json,.json"
+									onChange={ ( event ) =>
+										importFile( event.target.files?.[ 0 ] )
+									}
+									render={ ( { openFileDialog } ) => (
+										<Button
+											variant="link"
+											onClick={ openFileDialog }
+											disabled={ busy }
+										>
+											{ __(
+												'choose a file',
+												'modal-kit'
+											) }
+										</Button>
+									) }
+								/>
+							</div>
+							<DropZone
+								onFilesDrop={ ( files ) =>
+									importFile( files[ 0 ] )
 								}
-								render={ ( { openFileDialog } ) => (
-									<Button
-										variant="link"
-										onClick={ openFileDialog }
-										disabled={ busy }
-									>
-										{ __( 'choose a file', 'modal-kit' ) }
-									</Button>
-								) }
 							/>
 						</div>
-						<DropZone
-							onFilesDrop={ ( files ) =>
-								importFile( files[ 0 ] )
+						<CheckboxControl
+							__nextHasNoMarginBottom
+							label={ __(
+								'Replace modals with the same slug',
+								'modal-kit'
+							) }
+							help={
+								replace
+									? __(
+											'Modals with the same slug are overwritten.',
+											'modal-kit'
+										)
+									: __(
+											'Modals with the same slug are skipped.',
+											'modal-kit'
+										)
 							}
+							checked={ replace }
+							onChange={ setReplace }
 						/>
-					</div>
-					<CheckboxControl
-						__nextHasNoMarginBottom
-						label={ __(
-							'Replace modals with the same slug',
-							'modal-kit'
-						) }
-						help={
-							replace
-								? __(
-										'Modals with the same slug are overwritten.',
-										'modal-kit'
-									)
-								: __(
-										'Modals with the same slug are skipped.',
-										'modal-kit'
-									)
-						}
-						checked={ replace }
-						onChange={ setReplace }
-					/>
-				</Row>
-			</Section>
+					</Row>
+				</Section>
+			) }
 
 			<Section
 				id="modal-kit-card-testing"
@@ -366,68 +371,73 @@ export default function Tools( { notify } ) {
 						onChange={ ( debug ) => update( { debug } ) }
 					/>
 				</Row>
-
-				<Row
-					label={ __( 'Setup wizard', 'modal-kit' ) }
-					anchor="modal-kit-row-wizard"
-				>
-					<div>
-						<Button
-							variant="secondary"
-							href={ window.modalKitSettings?.wizardUrl }
-							__next40pxDefaultSize
-						>
-							{ __( 'Run setup again', 'modal-kit' ) }
-						</Button>
-					</div>
-					<Help>
-						{ __(
-							'Walks through the look, behaviour and a first modal again. It only changes the settings you confirm.',
-							'modal-kit'
-						) }
-					</Help>
-				</Row>
-
+				{ admin && (
+					<Row
+						label={ __( 'Setup wizard', 'modal-kit' ) }
+						anchor="modal-kit-row-wizard"
+					>
+						<div>
+							<Button
+								variant="secondary"
+								href={ window.modalKitSettings?.wizardUrl }
+								__next40pxDefaultSize
+							>
+								{ __( 'Run setup again', 'modal-kit' ) }
+							</Button>
+						</div>
+						<Help>
+							{ __(
+								'Walks through the look, behaviour and a first modal again. It only changes the settings you confirm.',
+								'modal-kit'
+							) }
+						</Help>
+					</Row>
+				) }
 				{ extraRows.map( ( ExtraRow, index ) => (
 					<ExtraRow key={ index } notify={ notify } />
 				) ) }
 			</Section>
 
-			<Section
-				id="modal-kit-card-danger"
-				tone="danger"
-				title={ __( 'Danger zone', 'modal-kit' ) }
-			>
-				<Row
-					label={ __( 'When the plugin is deleted', 'modal-kit' ) }
-					anchor="modal-kit-row-uninstall"
+			{ admin && (
+				<Section
+					id="modal-kit-card-danger"
+					tone="danger"
+					title={ __( 'Danger zone', 'modal-kit' ) }
 				>
-					<ToggleControl
-						__nextHasNoMarginBottom
+					<Row
 						label={ __(
-							'Delete all modals and settings',
+							'When the plugin is deleted',
 							'modal-kit'
 						) }
-						help={
-							tools.deleteOnUninstall
-								? __(
-										'On: deleting Modal Kit from Plugins removes every modal, style and setting for good. Deactivating is still safe.',
-										'modal-kit'
-									)
-								: __(
-										'Off, so deactivating or reinstalling never loses your work.',
-										'modal-kit'
-									)
-						}
-						checked={ tools.deleteOnUninstall }
-						onChange={ ( on ) =>
-							on
-								? setConfirming( true )
-								: update( { deleteOnUninstall: false } )
-						}
-					/>
-				</Row>
-			</Section>
+						anchor="modal-kit-row-uninstall"
+					>
+						<ToggleControl
+							__nextHasNoMarginBottom
+							label={ __(
+								'Delete all modals and settings',
+								'modal-kit'
+							) }
+							help={
+								tools.deleteOnUninstall
+									? __(
+											'On: deleting Modal Kit from Plugins removes every modal, style and setting for good. Deactivating is still safe.',
+											'modal-kit'
+										)
+									: __(
+											'Off, so deactivating or reinstalling never loses your work.',
+											'modal-kit'
+										)
+							}
+							checked={ tools.deleteOnUninstall }
+							onChange={ ( on ) =>
+								on
+									? setConfirming( true )
+									: update( { deleteOnUninstall: false } )
+							}
+						/>
+					</Row>
+				</Section>
+			) }
 
 			{ confirming && (
 				<Modal

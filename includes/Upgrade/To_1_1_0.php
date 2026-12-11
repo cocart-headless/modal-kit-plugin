@@ -7,6 +7,7 @@
 
 namespace ModalKit\Upgrade;
 
+use ModalKit\Access;
 use ModalKit\Settings;
 use ModalKit\Usage;
 
@@ -14,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Adds what 1.1.0 stores, next to what 1.0.2 stored: the new options with
- * their defaults and the usage counts table. It never changes a 1.0.2
+ * their defaults, the capabilities on roles and the usage counts table. It never changes a 1.0.2
  * option, a modal or anything on the front end, so going back to 1.0.2
  * keeps everything, and coming back to 1.1.0 finds its own options as they
  * were left.
@@ -41,6 +42,7 @@ final class To_1_1_0 {
 			}
 		}
 
+		Access::grant_defaults();
 		Usage::create_table();
 
 		/**

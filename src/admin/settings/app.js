@@ -2,9 +2,11 @@
  * The Settings page: sections on the left (a select on phones), search
  * ("/"), and a save bar that appears only when something changed
  * (Ctrl/⌘+S saves). Settings go through the Settings API, REST
- * /wp/v2/settings, via core-data.
+ * /wp/v2/settings, via core-data; Access's boxes through its own route,
+ * saved by the same button.
  */
 import { __, _n, sprintf } from '@wordpress/i18n';
+import apiFetch from '@wordpress/api-fetch';
 import { Button, Notice, SelectControl, Snackbar } from '@wordpress/components';
 import { store as coreStore, useEntityRecord } from '@wordpress/core-data';
 import { useDispatch, useSelect } from '@wordpress/data';
@@ -18,6 +20,8 @@ import {
 } from '@wordpress/element';
 
 import { PauseBanner, usePauseState } from '../pause';
+import { AccessContext } from './access-context';
+import { accessPayload, countAccessChanges } from './access-model';
 import { HighlightContext, Loading } from './components';
 import {
 	countChanges,
@@ -217,7 +221,24 @@ export default function App() {
 	const data = window.modalKitSettings ?? {};
 	const [ pause, setPause ] = usePauseState( data.pause );
 
-	const isSaving = savingSettings;
+	// Access's boxes: as saved, and as edited.
+	const [ accessSaved, setAccessSaved ] = useState(
+		data.access?.roles ?? []
+	);
+	const [ accessRoles, setAccessRoles ] = useState(
+		data.access?.roles ?? []
+	);
+	const [ enforced, setEnforced ] = useState( !! data.access?.enforced );
+	const [ savingAccess, setSavingAccess ] = useState( false );
+	const accessChanges = useMemo(
+		() => countAccessChanges( accessSaved, accessRoles ),
+		[ accessSaved, accessRoles ]
+	);
+	const access = useMemo(
+		() => ( { roles: accessRoles, setRoles: setAccessRoles, enforced } ),
+		[ accessRoles, enforced ]
+	);
+	const isSaving = savingSettings || savingAccess;
 
 	// Unsaved changes, per option, and which sections they're in.
 	const changes = useMemo(
@@ -234,14 +255,18 @@ export default function App() {
 				.filter( ( change ) => change.count > 0 ),
 		[ edits, record, editedRecord ]
 	);
-	const total = changes.reduce( ( sum, change ) => sum + change.count, 0 );
-	const changedSections = sections.filter( ( section ) =>
-		changes.some( ( change ) =>
-			sectionOptions( section ).includes( change.key )
-		)
+	const total =
+		changes.reduce( ( sum, change ) => sum + change.count, 0 ) +
+		accessChanges;
+	const changedSections = sections.filter(
+		( section ) =>
+			( section.name === 'access' && accessChanges > 0 ) ||
+			changes.some( ( change ) =>
+				sectionOptions( section ).includes( change.key )
+			)
 	);
 	const settingsDirty = Object.keys( edits ).length > 0;
-	const dirty = settingsDirty;
+	const dirty = settingsDirty || accessChanges > 0;
 
 	const notify = useCallback( ( status, message ) => {
 		if ( status === 'error' ) {
@@ -261,6 +286,22 @@ export default function App() {
 				} );
 			}
 
+			if ( accessChanges > 0 ) {
+				setSavingAccess( true );
+				try {
+					const state = await apiFetch( {
+						path: '/modal-kit/v1/access',
+						method: 'POST',
+						data: { roles: accessPayload( accessRoles ) },
+					} );
+					setAccessSaved( state.roles );
+					setAccessRoles( state.roles );
+					setEnforced( !! state.enforced );
+				} finally {
+					setSavingAccess( false );
+				}
+			}
+
 			notify( 'success', __( 'Settings saved.', 'modal-kit' ) );
 		} catch ( failure ) {
 			notify(
@@ -269,7 +310,13 @@ export default function App() {
 					__( 'Couldn’t save the settings.', 'modal-kit' )
 			);
 		}
-	}, [ settingsDirty, saveEditedEntityRecord, notify ] );
+	}, [
+		settingsDirty,
+		accessChanges,
+		accessRoles,
+		saveEditedEntityRecord,
+		notify,
+	] );
 
 	// Putting each edited option back to its saved value clears the edit.
 	const discard = () => {
@@ -281,6 +328,7 @@ export default function App() {
 				Object.keys( edits ).map( ( key ) => [ key, record?.[ key ] ] )
 			)
 		);
+		setAccessRoles( accessSaved );
 		setError( null );
 	};
 
@@ -401,237 +449,246 @@ export default function App() {
 	const where = changedSections.map( ( section ) => section.title );
 
 	return (
-		<HighlightContext.Provider value={ highlight }>
-			<div className="modal-kit-settings__header">
-				<div>
-					<h1>{ __( 'Settings', 'modal-kit' ) }</h1>
-					<p className="modal-kit-settings__status">
-						<span>
-							{ sprintf(
-								/* translators: %s: version number. */
-								__( 'Modal Kit %s', 'modal-kit' ),
-								data.version ?? ''
-							) }
-						</span>
-						{ ' · ' }
-						{ dirty ? (
-							<strong>
+		<AccessContext.Provider value={ access }>
+			<HighlightContext.Provider value={ highlight }>
+				<div className="modal-kit-settings__header">
+					<div>
+						<h1>{ __( 'Settings', 'modal-kit' ) }</h1>
+						<p className="modal-kit-settings__status">
+							<span>
 								{ sprintf(
-									/* translators: %d: number of unsaved changes. */
-									_n(
-										'%d unsaved change',
-										'%d unsaved changes',
-										total || 1,
-										'modal-kit'
-									),
-									total || 1
+									/* translators: %s: version number. */
+									__( 'Modal Kit %s', 'modal-kit' ),
+									data.version ?? ''
 								) }
-							</strong>
-						) : (
-							__( 'All changes saved', 'modal-kit' )
-						) }
-					</p>
-				</div>
-				<Search
-					index={ index }
-					sections={ sections }
-					onGo={ onSearch }
-					inputRef={ searchRef }
-				/>
-			</div>
-
-			<PauseBanner state={ pause } onChange={ setPause } />
-
-			<div className="modal-kit-settings__layout">
-				<nav
-					className="modal-kit-settings__nav"
-					aria-label={ __( 'Settings sections', 'modal-kit' ) }
-				>
-					<div className="modal-kit-settings__nav-select">
-						<SelectControl
-							__next40pxDefaultSize
-							__nextHasNoMarginBottom
-							label={ __( 'Section', 'modal-kit' ) }
-							value={ active.name }
-							options={ sections.map( ( section ) => ( {
-								value: section.name,
-								label: changedSections.includes( section )
-									? sprintf(
-											/* translators: %s: section name. */
-											__( '%s (unsaved)', 'modal-kit' ),
-											section.title
-										)
-									: section.title,
-							} ) ) }
-							onChange={ goTo }
-						/>
-					</div>
-					<ul>
-						{ sections.map( ( section ) => (
-							<li key={ section.name }>
-								<a
-									href={ `#${ section.name }` }
-									className={
-										section.name === active.name
-											? 'is-active'
-											: undefined
-									}
-									aria-current={
-										section.name === active.name
-											? 'page'
-											: undefined
-									}
-								>
-									<span className="modal-kit-settings__nav-title">
-										{ section.title }
-										{ section.isNew && (
-											<span className="modal-kit-new">
-												{ __( 'New', 'modal-kit' ) }
-											</span>
-										) }
-										{ changedSections.includes(
-											section
-										) && (
-											<span
-												className="modal-kit-settings__dot"
-												role="img"
-												aria-label={ __(
-													'Unsaved changes',
-													'modal-kit'
-												) }
-											/>
-										) }
-									</span>
-									{ section.hint && (
-										<span className="modal-kit-settings__nav-hint">
-											{ section.hint }
-										</span>
-									) }
-								</a>
-							</li>
-						) ) }
-					</ul>
-				</nav>
-
-				<div
-					className={ `modal-kit-settings__content is-${ active.name }` }
-					id="modal-kit-section"
-					tabIndex={ -1 }
-					aria-label={ active.title }
-				>
-					{ error && (
-						<Notice
-							status="error"
-							onRemove={ () => setError( null ) }
-							className="modal-kit-settings__notice"
-						>
-							{ error }
-						</Notice>
-					) }
-					{ /* Edits made before the settings load would be lost. */ }
-					{ ! record && <Loading /> }
-					{ record &&
-						sections
-							.filter(
-								( section ) =>
-									section.name === active.name ||
-									opened.includes( section.name )
-							)
-							.map( ( section ) => {
-								const View = section.Component;
-
-								// A section opened once stays, hidden, so
-								// coming back doesn't load it again.
-								return (
-									<div
-										key={ section.name }
-										className="modal-kit-settings__section"
-										hidden={ section.name !== active.name }
-									>
-										<Boundary>
-											{ section.legacy ? (
-												<div className="modal-kit-card modal-kit-card--legacy">
-													<View notify={ notify } />
-												</div>
-											) : (
-												<View notify={ notify } />
-											) }
-										</Boundary>
-									</div>
-								);
-							} ) }
-				</div>
-			</div>
-
-			<div className="modal-kit-settings__bottom">
-				<div className="modal-kit-snackbar">
-					{ snack && (
-						<Snackbar
-							key={ snack.id }
-							className="modal-kit-settings__notice"
-							onRemove={ () => setSnack( null ) }
-						>
-							{ snack.message }
-						</Snackbar>
-					) }
-				</div>
-				{ dirty && (
-					<div
-						className="modal-kit-savebar"
-						role="region"
-						aria-label={ __( 'Unsaved changes', 'modal-kit' ) }
-					>
-						<p>
-							<strong>
-								{ sprintf(
-									/* translators: %d: number of unsaved changes. */
-									_n(
-										'%d unsaved change',
-										'%d unsaved changes',
-										total || 1,
-										'modal-kit'
-									),
-									total || 1
-								) }
-							</strong>
-							{ where.length > 0 && (
-								<span>
-									{ ' ' }
+							</span>
+							{ ' · ' }
+							{ dirty ? (
+								<strong>
 									{ sprintf(
-										/* translators: %s: list of section names. */
-										__( 'in %s', 'modal-kit' ),
-										listOf( where )
+										/* translators: %d: number of unsaved changes. */
+										_n(
+											'%d unsaved change',
+											'%d unsaved changes',
+											total || 1,
+											'modal-kit'
+										),
+										total || 1
 									) }
-								</span>
+								</strong>
+							) : (
+								__( 'All changes saved', 'modal-kit' )
 							) }
 						</p>
-						<div className="modal-kit-savebar__actions">
-							<Button
-								variant="tertiary"
-								onClick={ discard }
-								disabled={ isSaving }
-								accessibleWhenDisabled
-								__next40pxDefaultSize
-							>
-								{ __( 'Discard', 'modal-kit' ) }
-							</Button>
-							<Button
-								variant="primary"
-								onClick={ save }
-								isBusy={ isSaving }
-								disabled={ isSaving }
-								accessibleWhenDisabled
-								aria-keyshortcuts="Control+S Meta+S"
-								__next40pxDefaultSize
-							>
-								{ isSaving
-									? __( 'Saving…', 'modal-kit' )
-									: __( 'Save changes', 'modal-kit' ) }
-							</Button>
-						</div>
 					</div>
-				) }
-			</div>
-		</HighlightContext.Provider>
+					<Search
+						index={ index }
+						sections={ sections }
+						onGo={ onSearch }
+						inputRef={ searchRef }
+					/>
+				</div>
+
+				<PauseBanner state={ pause } onChange={ setPause } />
+
+				<div className="modal-kit-settings__layout">
+					<nav
+						className="modal-kit-settings__nav"
+						aria-label={ __( 'Settings sections', 'modal-kit' ) }
+					>
+						<div className="modal-kit-settings__nav-select">
+							<SelectControl
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+								label={ __( 'Section', 'modal-kit' ) }
+								value={ active.name }
+								options={ sections.map( ( section ) => ( {
+									value: section.name,
+									label: changedSections.includes( section )
+										? sprintf(
+												/* translators: %s: section name. */
+												__(
+													'%s (unsaved)',
+													'modal-kit'
+												),
+												section.title
+											)
+										: section.title,
+								} ) ) }
+								onChange={ goTo }
+							/>
+						</div>
+						<ul>
+							{ sections.map( ( section ) => (
+								<li key={ section.name }>
+									<a
+										href={ `#${ section.name }` }
+										className={
+											section.name === active.name
+												? 'is-active'
+												: undefined
+										}
+										aria-current={
+											section.name === active.name
+												? 'page'
+												: undefined
+										}
+									>
+										<span className="modal-kit-settings__nav-title">
+											{ section.title }
+											{ section.isNew && (
+												<span className="modal-kit-new">
+													{ __( 'New', 'modal-kit' ) }
+												</span>
+											) }
+											{ changedSections.includes(
+												section
+											) && (
+												<span
+													className="modal-kit-settings__dot"
+													role="img"
+													aria-label={ __(
+														'Unsaved changes',
+														'modal-kit'
+													) }
+												/>
+											) }
+										</span>
+										{ section.hint && (
+											<span className="modal-kit-settings__nav-hint">
+												{ section.hint }
+											</span>
+										) }
+									</a>
+								</li>
+							) ) }
+						</ul>
+					</nav>
+
+					<div
+						className={ `modal-kit-settings__content is-${ active.name }` }
+						id="modal-kit-section"
+						tabIndex={ -1 }
+						aria-label={ active.title }
+					>
+						{ error && (
+							<Notice
+								status="error"
+								onRemove={ () => setError( null ) }
+								className="modal-kit-settings__notice"
+							>
+								{ error }
+							</Notice>
+						) }
+						{ /* Edits made before the settings load would be lost. */ }
+						{ ! record && <Loading /> }
+						{ record &&
+							sections
+								.filter(
+									( section ) =>
+										section.name === active.name ||
+										opened.includes( section.name )
+								)
+								.map( ( section ) => {
+									const View = section.Component;
+
+									// A section opened once stays, hidden, so
+									// coming back doesn't load it again.
+									return (
+										<div
+											key={ section.name }
+											className="modal-kit-settings__section"
+											hidden={
+												section.name !== active.name
+											}
+										>
+											<Boundary>
+												{ section.legacy ? (
+													<div className="modal-kit-card modal-kit-card--legacy">
+														<View
+															notify={ notify }
+														/>
+													</div>
+												) : (
+													<View notify={ notify } />
+												) }
+											</Boundary>
+										</div>
+									);
+								} ) }
+					</div>
+				</div>
+
+				<div className="modal-kit-settings__bottom">
+					<div className="modal-kit-snackbar">
+						{ snack && (
+							<Snackbar
+								key={ snack.id }
+								className="modal-kit-settings__notice"
+								onRemove={ () => setSnack( null ) }
+							>
+								{ snack.message }
+							</Snackbar>
+						) }
+					</div>
+					{ dirty && (
+						<div
+							className="modal-kit-savebar"
+							role="region"
+							aria-label={ __( 'Unsaved changes', 'modal-kit' ) }
+						>
+							<p>
+								<strong>
+									{ sprintf(
+										/* translators: %d: number of unsaved changes. */
+										_n(
+											'%d unsaved change',
+											'%d unsaved changes',
+											total || 1,
+											'modal-kit'
+										),
+										total || 1
+									) }
+								</strong>
+								{ where.length > 0 && (
+									<span>
+										{ ' ' }
+										{ sprintf(
+											/* translators: %s: list of section names. */
+											__( 'in %s', 'modal-kit' ),
+											listOf( where )
+										) }
+									</span>
+								) }
+							</p>
+							<div className="modal-kit-savebar__actions">
+								<Button
+									variant="tertiary"
+									onClick={ discard }
+									disabled={ isSaving }
+									accessibleWhenDisabled
+									__next40pxDefaultSize
+								>
+									{ __( 'Discard', 'modal-kit' ) }
+								</Button>
+								<Button
+									variant="primary"
+									onClick={ save }
+									isBusy={ isSaving }
+									disabled={ isSaving }
+									accessibleWhenDisabled
+									aria-keyshortcuts="Control+S Meta+S"
+									__next40pxDefaultSize
+								>
+									{ isSaving
+										? __( 'Saving…', 'modal-kit' )
+										: __( 'Save changes', 'modal-kit' ) }
+								</Button>
+							</div>
+						</div>
+					) }
+				</div>
+			</HighlightContext.Provider>
+		</AccessContext.Provider>
 	);
 }
