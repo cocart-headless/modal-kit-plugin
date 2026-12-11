@@ -68,9 +68,11 @@
 }
 
 .modal-kit-picker__card {
-	display: flex;
-	flex-direction: column;
-	align-items: stretch;
+	// The layout badge sits over the preview's corner, after the title in
+	// reading order.
+	display: grid;
+	grid-template-columns: 100%;
+	align-content: start;
 	width: 100%;
 	padding: 0;
 	overflow: hidden;
@@ -99,6 +101,8 @@
 
 .modal-kit-picker__preview {
 	display: block;
+	grid-row: 1;
+	grid-column: 1;
 	aspect-ratio: 4 / 3;
 	overflow: hidden;
 	border-bottom: 1px solid #e0e0e0;
@@ -106,14 +110,32 @@
 }
 
 .modal-kit-picker__title {
-	padding: 10px 12px 0;
+	grid-row: 2;
+	padding: 10px 12px;
 	font-weight: 600;
 }
 
 .modal-kit-picker__layout {
-	padding: 2px 12px 10px;
-	color: #757575;
+	display: inline-flex;
+	grid-row: 1;
+	grid-column: 1;
+	gap: 4px;
+	align-items: center;
+	align-self: end;
+	justify-self: start;
+	margin: 0 0 8px 8px;
+	padding: 2px 8px 2px 4px;
+	border-radius: 2px;
+	background: #fff;
+	color: #1e1e1e;
 	font-size: 12px;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+
+	svg {
+		flex: none;
+		width: 24px;
+		height: 24px;
+	}
 }
 
 .modal-kit-picker__footer {
