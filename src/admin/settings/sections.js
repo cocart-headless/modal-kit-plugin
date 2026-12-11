@@ -84,10 +84,17 @@ function ownSections() {
 		{
 			name: 'dashboard',
 			title: __( 'Dashboard', 'modal-kit' ),
-			hint: __( 'Usage counts, milestones, widget', 'modal-kit' ),
+			hint: __(
+				'Usage counts, problem checks, milestones, widget',
+				'modal-kit'
+			),
 			Component: Dashboard,
 			isNew: true,
-			options: [ 'modal_kit_usage', 'modal_kit_dashboard_settings' ],
+			options: [
+				'modal_kit_usage',
+				'modal_kit_health_settings',
+				'modal_kit_dashboard_settings',
+			],
 			search: [
 				entry(
 					'modal-kit-row-usage-count',
@@ -106,6 +113,22 @@ function ownSections() {
 					'modal-kit-row-usage-privacy',
 					__( 'Privacy policy text', 'modal-kit' ),
 					__( 'gdpr policy suggested text', 'modal-kit' )
+				),
+				entry(
+					'modal-kit-row-health-hourly',
+					__( 'Check every hour', 'modal-kit' ),
+					__(
+						'problem checks needs a look health cron schedule',
+						'modal-kit'
+					)
+				),
+				entry(
+					'modal-kit-row-health-checks',
+					__( 'Problem checks', 'modal-kit' ),
+					__(
+						'needs a look broken links overlapping trigger never fires theme buttons',
+						'modal-kit'
+					)
 				),
 				entry(
 					'modal-kit-row-milestones',

@@ -10,6 +10,7 @@ namespace ModalKit\Admin;
 use ModalKit\Accessibility;
 use ModalKit\Editor;
 use ModalKit\Dashboard\Page;
+use ModalKit\Health\Runner;
 use ModalKit\Admin\ModalList;
 use ModalKit\Plugin;
 use ModalKit\PostType;
@@ -249,6 +250,10 @@ final class SettingsPage {
 			'usage'        => array(
 				'policy'     => Usage::policy_text(),
 				'ownCounter' => Usage::own_counter(),
+			),
+			// Settings → Dashboard → Problem checks.
+			'health'       => array(
+				'checks' => Runner::labels(),
 			),
 			'dashboardUrl' => Page::url(),
 		);

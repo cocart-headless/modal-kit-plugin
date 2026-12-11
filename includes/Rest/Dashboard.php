@@ -10,6 +10,7 @@ namespace ModalKit\Rest;
 use ModalKit\Dashboard\Data;
 use ModalKit\Dashboard\Layout;
 use ModalKit\Dashboard\Page;
+use ModalKit\Health\Overlaps;
 use ModalKit\Meta;
 use ModalKit\Milestones;
 use ModalKit\PostType;
@@ -107,6 +108,26 @@ final class Dashboard {
 				},
 				'permission_callback' => array( Page::class, 'can_view' ),
 				'args'                => self::range_args(),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/dashboard/schedule',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => static function ( WP_REST_Request $request ) {
+					return new WP_REST_Response( Overlaps::schedule( (int) $request['days'] ) );
+				},
+				'permission_callback' => array( Page::class, 'can_view' ),
+				'args'                => array(
+					'days' => array(
+						'type'    => 'integer',
+						'minimum' => 7,
+						'maximum' => 90,
+						'default' => 30,
+					),
+				),
 			)
 		);
 

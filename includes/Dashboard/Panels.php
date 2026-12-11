@@ -31,8 +31,18 @@ final class Panels {
 				'column' => 'top',
 			),
 			array(
+				'id'     => 'needs-look',
+				'title'  => __( 'Needs a look', 'modal-kit' ),
+				'column' => 'side',
+			),
+			array(
 				'id'     => 'modals',
 				'title'  => __( 'Your modals', 'modal-kit' ),
+				'column' => 'main',
+			),
+			array(
+				'id'     => 'coming-up',
+				'title'  => __( 'Coming up', 'modal-kit' ),
 				'column' => 'main',
 			),
 			array(

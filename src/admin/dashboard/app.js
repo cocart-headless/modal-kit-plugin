@@ -573,6 +573,14 @@ export default function App() {
 	const shows = ( id ) =>
 		numbers &&
 		arranged.some( ( panel ) => panel.id === id && panel.visible );
+	const health = useRestData(
+		shows( 'needs-look' ) || shows( 'coming-up' )
+			? '/modal-kit/v1/health'
+			: null
+	);
+	const schedule = useRestData(
+		shows( 'coming-up' ) ? '/modal-kit/v1/dashboard/schedule' : null
+	);
 	const seen = useRestData(
 		shows( 'devices' ) ? `/modal-kit/v1/dashboard/devices?${ query }` : null
 	);
@@ -581,6 +589,8 @@ export default function App() {
 		summary,
 		modals,
 		tiles,
+		health,
+		schedule,
 		seen,
 	};
 

@@ -502,6 +502,29 @@ $stacked-blocks: "h1, h2, h3, h4, h5, h6, p, .wp-block-list, .wp-block-quote, .w
 	}
 }
 
+// "Keep the modal's style" (Dashboard → Needs a look): when a theme still
+// restyles the buttons, with !important or an id, the style's own button
+// colors, border and corners get the last word. Colors set on the block
+// still win, and hover keeps the rules above.
+.mk-style--strong-buttons#{$beat-theme} > .modal-kit__panel .wp-block-button:not(.is-style-outline) .wp-block-button__link {
+	border-radius: var(--mk-radius-button) !important;
+
+	&:not(:hover, :focus-visible) {
+
+		&:not(.has-background) {
+			background-color: var(--mk-button, var(--mk-accent)) !important;
+		}
+
+		&:not(.has-text-color) {
+			color: var(--mk-on-button, var(--mk-on-accent)) !important;
+		}
+
+		&:not(.has-border-color) {
+			border-color: transparent !important;
+		}
+	}
+}
+
 // Action gap between buttons (a gap set on the block wins).
 .mk-style#{$beat-theme} > .modal-kit__panel .wp-block-buttons:not([class*="wp-container-"]) {
 	gap: var(--mk-space-2);

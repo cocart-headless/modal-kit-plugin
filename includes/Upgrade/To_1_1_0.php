@@ -24,7 +24,7 @@ final class To_1_1_0 {
 	/**
 	 * Options new in 1.1.0 (Settings tabs).
 	 */
-	const OPTIONS = array( 'usage', 'dashboard_settings' );
+	const OPTIONS = array( 'usage', 'health_settings', 'dashboard_settings' );
 
 	/**
 	 * Runs the upgrade. Safe to run again.

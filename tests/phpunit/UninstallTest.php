@@ -128,6 +128,52 @@ class UninstallTest extends WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
+	public function test_problem_checks_go_with_everything_else() {
+		$modal = self::factory()->post->create( array( 'post_type' => 'mk_modal' ) );
+		update_post_meta( $modal, '_modal_kit_allow_concurrent', true );
+		update_post_meta( $modal, \ModalKit\Health\Checks\ThemeClash::STRONG_META, true );
+		update_option( \ModalKit\Health\Runner::OPTION, array( 'checked' => time() ) );
+		update_option( 'modal_kit_health_settings', array( 'hourly' => false ) );
+		wp_schedule_event( time() + 60, 'hourly', \ModalKit\Health\Runner::HOOK );
+
+		$this->install_plugin_requiring( 'modal-kit-other' );
+		$this->uninstall();
+
+		$this->assertFalse( get_option( \ModalKit\Health\Runner::OPTION ) );
+		$this->assertFalse( wp_next_scheduled( \ModalKit\Health\Runner::HOOK ) );
+		$this->assertNull( get_post( $modal ) );
+		$this->assertSame( array(), get_post_meta( $modal ) );
+
+		global $wpdb;
+		$this->assertNull( $wpdb->get_var( $wpdb->prepare( "SELECT option_id FROM {$wpdb->options} WHERE option_name = %s", 'modal_kit_health_settings' ) ) );
+	}
+
+	/**
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 *
+	 * @return void
+	 */
+	public function test_the_hourly_checks_always_stop() {
+		update_option( \ModalKit\Health\Runner::OPTION, array( 'checked' => 1 ) );
+		wp_schedule_event( time() + 60, 'hourly', \ModalKit\Health\Runner::HOOK );
+
+		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+			define( 'WP_UNINSTALL_PLUGIN', 'modal-kit/modal-kit.php' );
+		}
+		include MODAL_KIT_PATH . 'uninstall.php';
+
+		$this->assertFalse( wp_next_scheduled( \ModalKit\Health\Runner::HOOK ) );
+		// The site's own results stay while "delete everything" is off.
+		$this->assertSame( array( 'checked' => 1 ), get_option( \ModalKit\Health\Runner::OPTION ) );
+	}
+
+	/**
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 *
+	 * @return void
+	 */
 	public function test_update_state_always_goes() {
 		update_option( 'modal_kit_update_settings', array( 'channel' => 'beta' ) );
 		update_option( 'modal_kit_auto_update', 1 );

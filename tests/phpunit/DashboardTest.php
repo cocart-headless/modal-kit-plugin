@@ -351,8 +351,8 @@ class DashboardTest extends WP_UnitTestCase {
 		);
 
 		$this->assertSame( array( 'summary' ), wp_list_pluck( $columns['top'], 'id' ) );
-		$this->assertSame( array( 'pro-note', 'modals', 'devices' ), wp_list_pluck( $columns['main'], 'id' ) );
-		$this->assertSame( array(), wp_list_pluck( $columns['side'], 'id' ) );
+		$this->assertSame( array( 'pro-note', 'modals', 'coming-up', 'devices' ), wp_list_pluck( $columns['main'], 'id' ) );
+		$this->assertSame( array( 'needs-look' ), wp_list_pluck( $columns['side'], 'id' ) );
 	}
 
 	public function test_menu_order_and_pro_pages() {

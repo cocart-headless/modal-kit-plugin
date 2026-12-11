@@ -8,6 +8,7 @@
 namespace ModalKit\Dashboard;
 
 use ModalKit\Admin\SettingsPage;
+use ModalKit\Health\Runner;
 use ModalKit\PostType;
 use ModalKit\Settings;
 use ModalKit\Usage;
@@ -149,6 +150,14 @@ final class Widget {
 			);
 		}
 
+		$errors = array();
+
+		foreach ( Runner::for_dashboard()['problems'] as $problem ) {
+			if ( 'error' === $problem['severity'] ) {
+				$errors[] = $problem['title'];
+			}
+		}
+
 		$type = get_post_type_object( PostType::NAME );
 
 		$data = array(
@@ -156,9 +165,11 @@ final class Widget {
 			'shown'    => (int) $totals['shown'],
 			'clicks'   => (int) $totals['clicks'],
 			'top'      => $top,
+			'errors'   => $errors,
 			'counting' => Usage::counting(),
 			'urls'     => array(
 				'dashboard' => Page::url(),
+				'problems'  => Page::url() . '#modal-kit-panel-needs-look',
 				'add'       => $type && current_user_can( $type->cap->create_posts ) ? admin_url( 'post-new.php?post_type=' . PostType::NAME ) : '',
 				'settings'  => SettingsPage::can_manage() ? SettingsPage::url( 'dashboard' ) : '',
 			),
@@ -258,6 +269,16 @@ final class Widget {
 					esc_html( (string) ( $line['rate'] ?? '' ) )
 				);
 			}
+		}
+
+		if ( $data['errors'] ) {
+			$count = count( $data['errors'] );
+			$text  = 1 === $count
+				? $data['errors'][0]
+				/* translators: %d: number of problems. */
+				: sprintf( _n( '%d problem needs a look', '%d problems need a look', $count, 'modal-kit' ), $count );
+
+			echo '<p class="modal-kit-widget__line is-error"><span class="modal-kit-widget__mark" aria-hidden="true">!</span> <a href="' . esc_url( $data['urls']['problems'] ) . '">' . esc_html( $text ) . '</a></p>';
 		}
 
 		echo '<p class="modal-kit-widget__actions"><a class="button button-primary" href="' . esc_url( $data['urls']['dashboard'] ) . '">' . esc_html__( 'Open Dashboard', 'modal-kit' ) . '</a>';

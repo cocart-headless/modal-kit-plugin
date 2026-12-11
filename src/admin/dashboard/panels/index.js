@@ -8,7 +8,9 @@
 import { __ } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 
+import ComingUpPanel from './coming-up';
 import DevicesPanel from './devices';
+import HealthPanel, { HealthActions } from './health';
 import ModalsPanel, { countsLine } from './modals';
 import ProNote, { listing } from './pro';
 import SetupPanel from './setup';
@@ -29,6 +31,13 @@ function ownPanels() {
 			bare: true,
 		},
 		{
+			id: 'needs-look',
+			title: __( 'Needs a look', 'modal-kit' ),
+			defaultColumn: 'side',
+			render: HealthPanel,
+			Actions: HealthActions,
+		},
+		{
 			id: 'modals',
 			title: __( 'Your modals', 'modal-kit' ),
 			defaultColumn: 'main',
@@ -36,6 +45,17 @@ function ownPanels() {
 			Actions: ( { context } ) => (
 				<span className="modal-kit-panel__meta">
 					{ countsLine( context.summary.data?.modals ) }
+				</span>
+			),
+		},
+		{
+			id: 'coming-up',
+			title: __( 'Coming up', 'modal-kit' ),
+			defaultColumn: 'main',
+			render: ComingUpPanel,
+			Actions: () => (
+				<span className="modal-kit-panel__meta">
+					{ __( 'Next 30 days', 'modal-kit' ) }
 				</span>
 			),
 		},
