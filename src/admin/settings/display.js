@@ -148,7 +148,10 @@ function Preview( { display } ) {
 							'modal-kit'
 						) }
 						src={ src }
-						tabIndex={ -1 }
+						// A picture of the result: its modal must not take
+						// focus from the settings, so nothing in it is
+						// focusable (a tabindex of -1 would hide only the frame).
+						ref={ ( node ) => node?.setAttribute( 'inert', '' ) }
 						style={ {
 							width: screen.width,
 							// Desktop: as tall as the frame once scaled, so a
@@ -226,7 +229,13 @@ export default function Display() {
 									aria-checked={
 										display.defaultSize === value
 									}
-									isPressed={ display.defaultSize === value }
+									// The pressed look without aria-pressed,
+									// which a radio doesn't take.
+									className={
+										display.defaultSize === value
+											? 'is-pressed'
+											: undefined
+									}
 									onClick={ () =>
 										update( { defaultSize: value } )
 									}

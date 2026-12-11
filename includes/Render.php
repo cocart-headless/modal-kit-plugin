@@ -177,16 +177,18 @@ final class Render {
 		// The Display settings preview shows only its sample modal, open.
 		if ( Preview::is_request() ) {
 			if ( ! $this->rendered ) {
-				$this->rendered[0] = self::dialog(
-					Preview::post(),
-					true,
-					array(
-						'triggers' => array(
-							array(
-								'type'  => 'load',
-								'delay' => 0,
+				$this->rendered[0] = self::inert(
+					self::dialog(
+						Preview::post(),
+						true,
+						array(
+							'triggers' => array(
+								array(
+									'type'  => 'load',
+									'delay' => 0,
+								),
 							),
-						),
+						)
 					)
 				);
 			}
@@ -242,6 +244,24 @@ final class Render {
 		}
 
 		$this->enqueue_assets();
+	}
+
+	/**
+	 * Makes a dialog inert. The Settings preview draws its sample modal in a
+	 * frame of the Settings page: opening it would move focus into the frame,
+	 * away from the field being edited (closing any open dropdown).
+	 *
+	 * @param string $html Dialog markup.
+	 * @return string
+	 */
+	private static function inert( $html ) {
+		$processor = new \WP_HTML_Tag_Processor( $html );
+
+		if ( $processor->next_tag( array( 'tag_name' => 'dialog' ) ) ) {
+			$processor->set_attribute( 'inert', true );
+		}
+
+		return $processor->get_updated_html();
 	}
 
 	/**

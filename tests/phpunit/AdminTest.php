@@ -257,6 +257,12 @@ class AdminTest extends WP_UnitTestCase {
 		$this->assertTrue( Preview::is_request() );
 		$this->assertStringContainsString( '"modalLayout":"sheet"', Preview::post()->post_content );
 
+		// The sample modal can't take focus from the Settings page around it.
+		ob_start();
+		( new \ModalKit\Render() )->print_modals();
+		$html = (string) ob_get_clean();
+		$this->assertMatchesRegularExpression( '/<dialog[^>]* inert[ >]/', $html );
+
 		unset( $_GET[ Preview::ARG ], $_GET['_wpnonce'], $_GET['layout'] );
 	}
 }
