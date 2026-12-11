@@ -12,6 +12,8 @@ import {
 	BaseControl,
 	Button,
 	CheckboxControl,
+	Icon,
+	MenuGroup,
 	MenuItem,
 	PanelBody,
 	RangeControl,
@@ -24,13 +26,19 @@ import {
 import { useInstanceId } from '@wordpress/compose';
 import { useDispatch } from '@wordpress/data';
 import { applyFilters } from '@wordpress/hooks';
+import { check } from '@wordpress/icons';
 
 import OverlayColorControl from '../../components/overlay-color';
 import { StyleOptions } from '../../components/style-options';
 import StylePicker from '../../components/style-picker';
 import { STORE as PREVIEW, styleOf, withStyle } from '../../styles/preview';
 import { fixedStyles } from '../../styles';
-import Glyph from './glyphs';
+import {
+	dimmingLabels,
+	groupByDimming,
+	layoutFacts,
+	layoutIcon,
+} from '../../icons/layouts';
 import { openPicker } from '../../editor/pattern-picker/open';
 import { allLayoutNames, allLayouts } from './layouts';
 
@@ -305,6 +313,7 @@ export default function Inspector( {
 	const { origins: paletteOrigins } = usePalettes();
 	const layouts = allLayouts();
 	const layoutNames = allLayoutNames();
+	const layoutGroups = groupByDimming( layoutNames );
 	const layoutDef = layouts[ resolved.layout ];
 	const fullScreen = [ resolved.layout, resolved.base ].some( ( name ) =>
 		[ 'bar', 'full' ].includes( name )
@@ -345,15 +354,66 @@ export default function Inspector( {
 		<>
 			<BlockControls group="block">
 				<ToolbarDropdownMenu
-					icon={ <Glyph layout={ resolved.layout } /> }
+					icon={ layoutIcon( resolved.layout ) }
+					text={ layoutFacts( resolved.layout ).label }
 					label={ __( 'Layout', 'modal-kit' ) }
-					controls={ layoutNames.map( ( name ) => ( {
-						title: layoutLabel( name ),
-						icon: <Glyph layout={ name } />,
-						isActive: name === resolved.layout,
-						onClick: () => setLayout( name ),
-					} ) ) }
-				/>
+					className="modal-kit-layout-menu"
+					popoverProps={ {
+						className: 'modal-kit-layout-menu__popover',
+					} }
+				>
+					{ ( { onClose } ) =>
+						[ 'dims', 'usable' ].map(
+							( group ) =>
+								layoutGroups[ group ].length > 0 && (
+									<MenuGroup
+										key={ group }
+										label={ dimmingLabels()[ group ] }
+									>
+										{ layoutGroups[ group ].map(
+											( name ) => {
+												const facts =
+													layoutFacts( name );
+												const isActive =
+													name === resolved.layout;
+
+												return (
+													<MenuItem
+														key={ name }
+														role="menuitemradio"
+														isSelected={ isActive }
+														icon={ layoutIcon(
+															name
+														) }
+														iconPosition="left"
+														info={
+															facts.visitor ||
+															undefined
+														}
+														suffix={
+															isActive ? (
+																<Icon
+																	icon={
+																		check
+																	}
+																/>
+															) : undefined
+														}
+														onClick={ () => {
+															setLayout( name );
+															onClose();
+														} }
+													>
+														{ facts.label }
+													</MenuItem>
+												);
+											}
+										) }
+									</MenuGroup>
+								)
+						)
+					}
+				</ToolbarDropdownMenu>
 				{ layoutDef.positions.length > 0 && (
 					<ToolbarDropdownMenu
 						icon={ null }

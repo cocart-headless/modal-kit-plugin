@@ -26,26 +26,13 @@ import useStarterPatterns, {
 	USER_CATEGORY,
 } from './use-starter-patterns';
 import { LAYOUT_NAMES, allLayouts, resolve } from '../../blocks/modal/layouts';
-import Glyph from '../../blocks/modal/glyphs';
+import { LayoutIcon, layoutFacts, layoutIcon } from '../../icons/layouts';
 import { dismiss, listings } from '../upsell/dismiss';
 import { fixedStyles, resolveStyle } from '../../styles';
 import { OPEN_PICKER_EVENT } from './open';
 import './style.scss';
 
 const MODAL_BLOCK = 'modal-kit/modal';
-
-const LAYOUT_FILTER_LABELS = {
-	centered: __( 'Centered', 'modal-kit' ),
-	split: __( 'Split', 'modal-kit' ),
-	corner: __( 'Corner', 'modal-kit' ),
-	bar: __( 'Bar', 'modal-kit' ),
-	drawer: __( 'Drawer', 'modal-kit' ),
-	full: __( 'Full-screen', 'modal-kit' ),
-	sheet: __( 'Sheet', 'modal-kit' ),
-	inline: __( 'Inline', 'modal-kit' ),
-	// Named on cards and in the preview; not a filter (Video is a category).
-	video: __( 'Video', 'modal-kit' ),
-};
 
 const FILTER_ORDER = [
 	'centered',
@@ -204,7 +191,23 @@ function byName( a, b ) {
  * @return {string} Label.
  */
 function layoutName( name ) {
-	return LAYOUT_FILTER_LABELS[ name ] ?? allLayouts()[ name ]?.label ?? name;
+	return layoutFacts( name ).label;
+}
+
+/**
+ * A card's layout: its icon and name, drawn over the preview.
+ *
+ * @param {Object} props        Props.
+ * @param {string} props.layout Layout.
+ * @return {Element} Badge.
+ */
+function LayoutBadge( { layout } ) {
+	return (
+		<span className="modal-kit-picker__layout">
+			<LayoutIcon layout={ layout } />
+			{ layoutName( layout ) }
+		</span>
+	);
 }
 
 const FEATURE_LABELS = {
@@ -214,11 +217,17 @@ const FEATURE_LABELS = {
 	video: __( 'Video', 'modal-kit' ),
 };
 
-const MOBILE_LABELS = {
-	...LAYOUT_FILTER_LABELS,
-	'bar-top': __( 'Bar', 'modal-kit' ),
-	'bar-bottom': __( 'Bar', 'modal-kit' ),
-};
+/**
+ * The name of the layout a starter uses on phones, when it has one.
+ *
+ * @param {string} mobile Mobile layout (bar-top and bar-bottom are bars).
+ * @return {string|undefined} Name.
+ */
+function mobileName( mobile ) {
+	const layout = mobile.replace( /^bar-(top|bottom)$/, 'bar' );
+
+	return LAYOUT_NAMES.includes( layout ) ? layoutName( layout ) : undefined;
+}
 
 /**
  * "3 steps · Form · Centered → Sheet" for the preview pane.
@@ -250,7 +259,7 @@ function detailsOf( starter ) {
 		.forEach( ( name ) => parts.push( FEATURE_LABELS[ name ] ) );
 
 	const desktop = layoutName( resolved.layout );
-	const mobile = MOBILE_LABELS[ resolved.mobile ] ?? desktop;
+	const mobile = mobileName( resolved.mobile ) ?? desktop;
 	parts.push( desktop === mobile ? desktop : `${ desktop } → ${ mobile }` );
 
 	return parts;
@@ -360,7 +369,6 @@ function ProCard( { sample, isSelected, onSelect } ) {
 					className="modal-kit-picker__preview modal-kit-picker__sketch"
 					aria-hidden="true"
 				>
-					<Glyph layout={ sample.layout } />
 					<span>{ sample.text }</span>
 					<span className="modal-kit-picker__sketch-button">
 						{ sample.button }
@@ -372,9 +380,7 @@ function ProCard( { sample, isSelected, onSelect } ) {
 						{ __( 'PRO', 'modal-kit' ) }
 					</span>
 				</span>
-				<span className="modal-kit-picker__layout">
-					{ layoutName( sample.layout ) }
-				</span>
+				<LayoutBadge layout={ sample.layout } />
 			</button>
 		</div>
 	);
@@ -407,9 +413,7 @@ function StarterCard( { starter, isSelected, onSelect, onUse } ) {
 						</>
 					) }
 				</span>
-				<span className="modal-kit-picker__layout">
-					{ layoutName( starter.layout ) }
-				</span>
+				<LayoutBadge layout={ starter.layout } />
 			</button>
 		</div>
 	);
@@ -522,7 +526,7 @@ export function PatternPicker( { onClose, replacing = false } ) {
 			...new Set( starters.map( ( starter ) => starter.layout ) ),
 		].filter(
 			( name ) =>
-				name && ! LAYOUT_FILTER_LABELS[ name ] && allLayouts()[ name ]
+				name && ! LAYOUT_NAMES.includes( name ) && allLayouts()[ name ]
 		),
 	];
 	const [ search, setSearch ] = useState( '' );
@@ -862,6 +866,11 @@ export function PatternPicker( { onClose, replacing = false } ) {
 								key={ name }
 								size="compact"
 								className="modal-kit-picker__chip"
+								icon={
+									name === 'all'
+										? undefined
+										: layoutIcon( name )
+								}
 								isPressed={ layout === name }
 								onClick={ () => setLayout( name ) }
 							>
