@@ -1,0 +1,57 @@
+/**
+ * Phones: every control on our screens is at least 44px tall, as the modals
+ * are on the front end. The WordPress components default to 40px (and some
+ * less); include this inside a screen's root selector.
+ */
+
+// The components size their fields with a class written three times; an id
+// that is never there outweighs it without !important.
+$beat-components: ":not(#mk-id)";
+
+@mixin phone-targets {
+
+	@media screen and (max-width: 782px) {
+
+		.components-button#{$beat-components} {
+			min-width: 44px;
+			min-height: 44px;
+		}
+
+		// Text, number and select fields draw their border on a backdrop
+		// that follows the field's height.
+		.components-input-control__input#{$beat-components},
+		.components-select-control__input#{$beat-components},
+		.components-text-control__input#{$beat-components},
+		input:is([type="text"], [type="email"], [type="url"], [type="number"], [type="search"], [type="password"], [type="date"], [type="time"])#{$beat-components},
+		select#{$beat-components} {
+			height: 44px;
+			min-height: 44px;
+		}
+
+		.components-form-token-field__input-container#{$beat-components} {
+			min-height: 44px;
+		}
+
+		.components-form-token-field__token#{$beat-components} {
+			align-items: center;
+		}
+
+		.components-range-control__wrapper#{$beat-components} {
+			min-height: 44px;
+		}
+
+		// A toggle's label is part of its target.
+		.components-toggle-control label#{$beat-components},
+		.components-checkbox-control__label#{$beat-components} {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+		}
+
+		.components-external-link#{$beat-components} {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+		}
+	}
+}

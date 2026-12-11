@@ -402,3 +402,67 @@ foreach ( array( 'modal_kit_pro_events_rate_limit', 'modal_kit_pro_play_rate_lim
 		}
 	);
 }
+
+/*
+ * Removes some of the current user's own meta (Modal Kit's, and the
+ * WordPress Dashboard's hidden boxes), so a spec starts from a person who
+ * hasn't dismissed or chosen anything.
+ */
+add_action(
+	'rest_api_init',
+	static function () {
+		register_rest_route(
+			'modal-kit-e2e/v1',
+			'/my-meta/(?P<key>modal_kit_[a-z0-9_]+|metaboxhidden_dashboard)',
+			array(
+				'methods'             => 'DELETE',
+				'permission_callback' => static function () {
+					return is_user_logged_in();
+				},
+				'callback'            => static function ( WP_REST_Request $request ) {
+					return array( 'deleted' => delete_user_meta( get_current_user_id(), (string) $request['key'] ) );
+				},
+			)
+		);
+	}
+);
+
+/*
+ * The stored form of a Modal Kit option, so a spec can check that a screen
+ * saved it byte for byte the same: GET reads it serialized, POST stores a
+ * JSON value, DELETE removes it.
+ */
+add_action(
+	'rest_api_init',
+	static function () {
+		register_rest_route(
+			'modal-kit-e2e/v1',
+			'/option/(?P<name>modal_kit_[a-z0-9_]+)',
+			array(
+				'methods'             => array( 'GET', 'POST', 'DELETE' ),
+				'permission_callback' => static function () {
+					return current_user_can( 'manage_options' );
+				},
+				'callback'            => static function ( WP_REST_Request $request ) {
+					$name = (string) $request['name'];
+
+					if ( 'POST' === $request->get_method() ) {
+						// Straight to the database, as an earlier version would have left it.
+						delete_option( $name );
+						add_option( $name, json_decode( (string) $request['value'], true ) );
+					} elseif ( 'DELETE' === $request->get_method() ) {
+						delete_option( $name );
+					}
+
+					wp_cache_delete( 'alloptions', 'options' );
+					wp_cache_delete( $name, 'options' );
+
+					global $wpdb;
+					$raw = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+					return array( 'raw' => $raw );
+				},
+			)
+		);
+	}
+);

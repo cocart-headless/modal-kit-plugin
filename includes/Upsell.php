@@ -30,6 +30,11 @@ final class Upsell {
 	const SITE_URL = 'https://modalkitwp.com/';
 
 	/**
+	 * Where people who bought Pro get the download link again.
+	 */
+	const ACCOUNT_URL = 'https://polar.sh/cocartheadless/portal/request';
+
+	/**
 	 * User meta: listing key => dismissed-until timestamp.
 	 */
 	const DISMISSED = 'modal_kit_dismissed';

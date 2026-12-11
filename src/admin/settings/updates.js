@@ -1,7 +1,7 @@
 /**
  * Settings → Updates: Modal Kit's own updates from the package server
- * (automatic updates, release channel, pause, roll back). Modal Kit Pro's
- * updates are on its License tab.
+ * (automatic updates, release channel, pause, roll back). Each change is
+ * saved straight away. Modal Kit Pro's updates are on its License section.
  */
 import { __, _n, sprintf } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
@@ -10,11 +10,12 @@ import {
 	Modal,
 	Notice,
 	SelectControl,
-	Spinner,
 	ToggleControl,
 } from '@wordpress/components';
 import { dateI18n, getSettings } from '@wordpress/date';
 import { useEffect, useState } from '@wordpress/element';
+
+import { Loading, Row, Section } from './components';
 
 const PATH = '/modal-kit/v1/updates';
 
@@ -135,6 +136,7 @@ function Rollback( { state, onDone, onError, disabled } ) {
 					) }
 					onRequestClose={ () => ! busy && setConfirming( false ) }
 					size="small"
+					className="modal-kit-sheet"
 				>
 					<p>
 						{ sprintf(
@@ -188,10 +190,22 @@ export default function Updates( { notify } ) {
 	const [ error, setError ] = useState( '' );
 	const [ weeks, setWeeks ] = useState( '1' );
 
+	// Asks the package server again, then shows what it said.
+	const check = async () => {
+		setBusy( 'check' );
+		setError( '' );
+
+		try {
+			setState( await apiFetch( { path: `${ PATH }?refresh=1` } ) );
+		} catch ( failure ) {
+			setError( failure.message );
+		} finally {
+			setBusy( '' );
+		}
+	};
+
 	useEffect( () => {
-		apiFetch( { path: `${ PATH }?refresh=1` } )
-			.then( setState )
-			.catch( ( failure ) => setError( failure.message ) );
+		check();
 	}, [] );
 
 	const call = async ( name, data, message ) => {
@@ -216,7 +230,7 @@ export default function Updates( { notify } ) {
 				{ error }
 			</Notice>
 		) : (
-			<Spinner />
+			<Loading />
 		);
 	}
 
@@ -238,12 +252,64 @@ export default function Updates( { notify } ) {
 
 	return (
 		<div className="modal-kit-updates">
-			<p>
-				{ __(
+			<Section
+				id="modal-kit-card-version"
+				title={ __( 'Version', 'modal-kit' ) }
+				description={ __(
 					'Modal Kit’s updates come from our package server, packages.cocartheadless.com, not WordPress.org. They’re free and need no license key.',
 					'modal-kit'
 				) }
-			</p>
+				actions={
+					<Button
+						variant="secondary"
+						isBusy={ busy === 'check' }
+						disabled={ !! busy }
+						accessibleWhenDisabled
+						onClick={ check }
+						__next40pxDefaultSize
+					>
+						{ __( 'Check now', 'modal-kit' ) }
+					</Button>
+				}
+			>
+				<p className="modal-kit-updates__version">
+					{ state.update
+						? sprintf(
+								/* translators: 1: installed version, 2: new version. */
+								__(
+									'Version %1$s installed · %2$s is available in Plugins.',
+									'modal-kit'
+								),
+								state.version,
+								state.update
+							)
+						: sprintf(
+								/* translators: %s: installed version. */
+								__(
+									'Version %s installed · up to date',
+									'modal-kit'
+								),
+								state.version
+							) }
+					{ state.previousVersion &&
+						state.previousVersion !== state.version &&
+						' · ' +
+							sprintf(
+								/* translators: 1: previous version, 2: date. */
+								__( 'changed from %1$s on %2$s', 'modal-kit' ),
+								state.previousVersion,
+								formatDate( state.updatedAt )
+							) }
+				</p>
+				{ state.offline && (
+					<p className="description">
+						{ __(
+							'The update server couldn’t be reached on the last check. It’s tried again within the hour.',
+							'modal-kit'
+						) }
+					</p>
+				) }
+			</Section>
 
 			{ ! state.canChange && (
 				<Notice status="info" isDismissible={ false }>
@@ -260,152 +326,166 @@ export default function Updates( { notify } ) {
 				</Notice>
 			) }
 
-			<ToggleControl
-				__nextHasNoMarginBottom
-				label={ __(
-					'Install Modal Kit updates automatically',
-					'modal-kit'
-				) }
-				checked={ state.autoUpdate }
-				disabled={ ! state.canChange || ( !! busy && busy !== 'auto' ) }
-				onChange={ ( autoUpdate ) => {
-					// Show the new state now; the response confirms it.
-					setState( { ...state, autoUpdate } );
-					call( 'auto', { autoUpdate } );
-				} }
-			/>
-			<p className="description">
-				{ state.update
-					? sprintf(
-							/* translators: 1: installed version, 2: new version. */
-							__(
-								'Version %1$s installed · %2$s is available in Plugins.',
-								'modal-kit'
-							),
-							state.version,
-							state.update
-						)
-					: sprintf(
-							/* translators: %s: installed version. */
-							__(
-								'Version %s installed · up to date',
-								'modal-kit'
-							),
-							state.version
+			<Section
+				id="modal-kit-card-updates"
+				title={ __( 'How updates install', 'modal-kit' ) }
+			>
+				<Row
+					label={ __( 'Automatic updates', 'modal-kit' ) }
+					anchor="modal-kit-row-auto-update"
+				>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __(
+							'Install Modal Kit updates automatically',
+							'modal-kit'
 						) }
-				{ state.previousVersion &&
-					state.previousVersion !== state.version &&
-					' · ' +
-						sprintf(
-							/* translators: 1: previous version, 2: date. */
-							__( 'changed from %1$s on %2$s', 'modal-kit' ),
-							state.previousVersion,
-							formatDate( state.updatedAt )
+						help={ __(
+							'Uses WordPress’s own automatic updates, so it shows on the Plugins screen too.',
+							'modal-kit'
 						) }
-			</p>
-			{ state.offline && (
-				<p className="description">
-					{ __(
-						'The update server couldn’t be reached on the last check. It’s tried again within the hour.',
-						'modal-kit'
-					) }
-				</p>
-			) }
-
-			<SelectControl
-				__next40pxDefaultSize
-				__nextHasNoMarginBottom
-				className="modal-kit-updates__channel"
-				label={ __( 'Release channel', 'modal-kit' ) }
-				value={ state.channel }
-				options={ state.channels.map( ( { value, label } ) => ( {
-					value,
-					label,
-				} ) ) }
-				disabled={ locked }
-				help={ channel?.description }
-				onChange={ ( next ) =>
-					call(
-						'channel',
-						{ channel: next },
-						__( 'Release channel changed.', 'modal-kit' )
-					)
-				}
-			/>
-
-			{ state.pausedUntil ? (
-				<div className="modal-kit-updates__row">
-					<p>
-						{ sprintf(
-							/* translators: %s: date. */
-							__( 'Updates are paused until %s.', 'modal-kit' ),
-							formatDate( state.pausedUntil )
-						) }
-					</p>
-					<Button
-						variant="secondary"
-						isBusy={ busy === 'pause' }
-						disabled={ locked }
-						onClick={ () =>
-							call(
-								'pause',
-								{ pause: 0 },
-								__( 'Updates resumed.', 'modal-kit' )
-							)
+						checked={ state.autoUpdate }
+						disabled={
+							! state.canChange || ( !! busy && busy !== 'auto' )
 						}
-						__next40pxDefaultSize
-					>
-						{ __( 'Resume updates', 'modal-kit' ) }
-					</Button>
-				</div>
-			) : (
-				<div className="modal-kit-updates__row">
+						onChange={ ( autoUpdate ) => {
+							// Show the new state now; the response confirms it.
+							setState( { ...state, autoUpdate } );
+							call( 'auto', { autoUpdate } );
+						} }
+					/>
+				</Row>
+				<Row
+					label={ __( 'Release channel', 'modal-kit' ) }
+					htmlFor="modal-kit-channel"
+					anchor="modal-kit-row-channel"
+				>
 					<SelectControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'Pause updates for', 'modal-kit' ) }
-						value={ weeks }
-						disabled={ ! state.canChange }
-						options={ PAUSE_WEEKS.map( ( count ) => ( {
-							value: String( count ),
-							label: sprintf(
-								/* translators: %d: number of weeks. */
-								_n( '%d week', '%d weeks', count, 'modal-kit' ),
-								count
-							),
-						} ) ) }
-						onChange={ setWeeks }
-					/>
-					<Button
-						variant="secondary"
-						isBusy={ busy === 'pause' }
+						id="modal-kit-channel"
+						className="modal-kit-updates__channel"
+						value={ state.channel }
+						options={ state.channels.map(
+							( { value, label } ) => ( {
+								value,
+								label,
+							} )
+						) }
 						disabled={ locked }
-						onClick={ () =>
+						help={ channel?.description }
+						onChange={ ( next ) =>
 							call(
-								'pause',
-								{ pause: Number( weeks ) },
-								__( 'Updates paused.', 'modal-kit' )
+								'channel',
+								{ channel: next },
+								__( 'Release channel changed.', 'modal-kit' )
 							)
 						}
-						__next40pxDefaultSize
+					/>
+				</Row>
+				<Row
+					label={ __( 'Pause updates', 'modal-kit' ) }
+					anchor="modal-kit-row-pause"
+				>
+					{ state.pausedUntil ? (
+						<div className="modal-kit-updates__row">
+							<p>
+								{ sprintf(
+									/* translators: %s: date. */
+									__(
+										'Updates are paused until %s.',
+										'modal-kit'
+									),
+									formatDate( state.pausedUntil )
+								) }
+							</p>
+							<Button
+								variant="secondary"
+								isBusy={ busy === 'pause' }
+								disabled={ locked }
+								onClick={ () =>
+									call(
+										'pause',
+										{ pause: 0 },
+										__( 'Updates resumed.', 'modal-kit' )
+									)
+								}
+								__next40pxDefaultSize
+							>
+								{ __( 'Resume updates', 'modal-kit' ) }
+							</Button>
+						</div>
+					) : (
+						<div className="modal-kit-updates__row">
+							<SelectControl
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+								label={ __( 'Pause updates for', 'modal-kit' ) }
+								value={ weeks }
+								disabled={ ! state.canChange }
+								options={ PAUSE_WEEKS.map( ( count ) => ( {
+									value: String( count ),
+									label: sprintf(
+										/* translators: %d: number of weeks. */
+										_n(
+											'%d week',
+											'%d weeks',
+											count,
+											'modal-kit'
+										),
+										count
+									),
+								} ) ) }
+								onChange={ setWeeks }
+							/>
+							<Button
+								variant="secondary"
+								isBusy={ busy === 'pause' }
+								disabled={ locked }
+								onClick={ () =>
+									call(
+										'pause',
+										{ pause: Number( weeks ) },
+										__( 'Updates paused.', 'modal-kit' )
+									)
+								}
+								__next40pxDefaultSize
+							>
+								{ __( 'Pause updates', 'modal-kit' ) }
+							</Button>
+						</div>
+					) }
+					<p className="description">
+						{ __(
+							'Holds back new versions during a launch or a busy week.',
+							'modal-kit'
+						) }
+					</p>
+				</Row>
+				{ state.canRollback && (
+					<Row
+						label={ __( 'Roll back', 'modal-kit' ) }
+						anchor="modal-kit-row-rollback"
 					>
-						{ __( 'Pause updates', 'modal-kit' ) }
-					</Button>
-				</div>
-			) }
-
-			{ state.canRollback && (
-				<Rollback
-					state={ state }
-					disabled={ !! busy }
-					onError={ setError }
-					onDone={ ( next, message ) => {
-						setError( '' );
-						setState( next );
-						notify( 'success', message );
-					} }
-				/>
-			) }
+						<Rollback
+							state={ state }
+							disabled={ !! busy }
+							onError={ setError }
+							onDone={ ( next, message ) => {
+								setError( '' );
+								setState( next );
+								notify( 'success', message );
+							} }
+						/>
+						<p className="description">
+							{ __(
+								'Go back to an earlier version if an update causes a problem. Your modals and settings are kept.',
+								'modal-kit'
+							) }
+						</p>
+					</Row>
+				) }
+			</Section>
 		</div>
 	);
 }

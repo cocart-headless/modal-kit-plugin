@@ -22,7 +22,9 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * A single admin page under the Modal Kit menu. The React app reads and
- * writes the settings through core-data (/wp/v2/settings).
+ * writes the settings through core-data (/wp/v2/settings). The classic
+ * screen (&classic=1) is the same settings in the earlier layout, kept as a
+ * fallback.
  */
 final class SettingsPage {
 
@@ -48,6 +50,24 @@ final class SettingsPage {
 	}
 
 	/**
+	 * The capability Settings needs.
+	 *
+	 * @return string
+	 */
+	public static function capability() {
+		return 'manage_options';
+	}
+
+	/**
+	 * Whether the current user can change Modal Kit's settings.
+	 *
+	 * @return bool
+	 */
+	public static function can_manage() {
+		return current_user_can( self::capability() );
+	}
+
+	/**
 	 * URL of the settings page, optionally on a tab.
 	 *
 	 * @param string $tab Tab (general, display, accessibility, tools, pro).
@@ -60,6 +80,26 @@ final class SettingsPage {
 	}
 
 	/**
+	 * URL of the classic settings screen.
+	 *
+	 * @return string
+	 */
+	public static function classic_url() {
+		return add_query_arg( 'classic', '1', self::url() );
+	}
+
+	/**
+	 * Whether this request is for the classic screen.
+	 *
+	 * @return bool
+	 */
+	public static function is_classic() {
+		// A display choice in the URL, not a form submission.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		return isset( $_GET['classic'] ) && '1' === sanitize_key( wp_unslash( $_GET['classic'] ) );
+	}
+
+	/**
 	 * Adds Settings under the Modal Kit menu.
 	 *
 	 * @return void
@@ -69,23 +109,40 @@ final class SettingsPage {
 			'edit.php?post_type=' . PostType::NAME,
 			__( 'Modal Kit Settings', 'modal-kit' ),
 			__( 'Settings', 'modal-kit' ),
-			'manage_options',
+			self::capability(),
 			self::SLUG,
 			array( $this, 'render' )
 		);
 	}
 
 	/**
-	 * The page shell; the app renders into it.
+	 * The page shell; the app renders into it. If the app hasn't started
+	 * after a few seconds, a notice links to the classic screen.
 	 *
 	 * @return void
 	 */
 	public function render() {
+		if ( self::is_classic() ) {
+			printf(
+				'<div class="wrap modal-kit-settings"><h1>%1$s</h1><div id="modal-kit-settings"><p>%2$s</p></div></div>',
+				esc_html__( 'Settings', 'modal-kit' ),
+				esc_html__( 'Loading…', 'modal-kit' )
+			);
+
+			return;
+		}
+
 		printf(
-			'<div class="wrap modal-kit-settings"><h1>%1$s</h1><div id="modal-kit-settings"><p>%2$s</p></div></div>',
+			'<div class="wrap modal-kit-settings"><hr class="wp-header-end"><div id="modal-kit-settings"><h1>%1$s</h1><p>%2$s</p><div id="modal-kit-settings-fallback" class="notice notice-warning inline modal-kit-settings__fallback" style="display:none"><p>%3$s <a href="%4$s">%5$s</a></p></div></div></div>',
 			esc_html__( 'Settings', 'modal-kit' ),
-			esc_html__( 'Loading…', 'modal-kit' )
+			esc_html__( 'Loading…', 'modal-kit' ),
+			esc_html__( 'The Settings page didn’t load.', 'modal-kit' ),
+			esc_url( self::classic_url() ),
+			esc_html__( 'Open the classic Settings page', 'modal-kit' )
 		);
+
+		// The app replaces the notice when it starts; if it hasn't, show it.
+		wp_print_inline_script_tag( 'setTimeout(function(){var n=document.getElementById("modal-kit-settings-fallback");if(n){n.style.display="";}},8000);' );
 	}
 
 	/**
@@ -112,7 +169,8 @@ final class SettingsPage {
 			return;
 		}
 
-		$asset_file = Plugin::path( 'build/admin/settings.asset.php' );
+		$entry      = self::is_classic() ? 'settings-classic' : 'settings';
+		$asset_file = Plugin::path( 'build/admin/' . $entry . '.asset.php' );
 
 		if ( ! file_exists( $asset_file ) ) {
 			return;
@@ -120,8 +178,8 @@ final class SettingsPage {
 
 		$asset = require $asset_file;
 
-		wp_enqueue_script( self::HANDLE, Plugin::url( 'build/admin/settings.js' ), $asset['dependencies'], $asset['version'], true );
-		wp_enqueue_style( self::HANDLE, Plugin::url( 'build/admin/style-settings.css' ), array( 'wp-components' ), $asset['version'] );
+		wp_enqueue_script( self::HANDLE, Plugin::url( 'build/admin/' . $entry . '.js' ), $asset['dependencies'], $asset['version'], true );
+		wp_enqueue_style( self::HANDLE, Plugin::url( 'build/admin/style-' . $entry . '.css' ), array( 'wp-components' ), $asset['version'] );
 		wp_set_script_translations( self::HANDLE, 'modal-kit', Plugin::path( 'languages' ) );
 		wp_add_inline_script( self::HANDLE, 'window.modalKitSettings = ' . wp_json_encode( self::data() ) . ';', 'before' );
 	}
@@ -154,6 +212,8 @@ final class SettingsPage {
 		}
 
 		return array(
+			'version'      => MODAL_KIT_VERSION,
+			'classicUrl'   => self::classic_url(),
 			'site'         => array(
 				'modals'     => (int) $counts->publish + (int) $counts->draft + (int) $counts->future + (int) $counts->private,
 				'active'     => count( ModalList::ids_for_view( 'active' ) ),
@@ -174,7 +234,7 @@ final class SettingsPage {
 				Plugin::url( 'build/blocks/modal/style-index.css' ),
 				Plugin::url( 'assets/fonts/fonts.css' ),
 			),
-			'accountUrl'   => 'https://polar.sh/cocartheadless/portal/request',
+			'accountUrl'   => Upsell::ACCOUNT_URL,
 			'isProActive'  => defined( 'MODAL_KIT_PRO_VERSION' ),
 			'wizardUrl'    => Wizard::url(),
 			'styles'       => Styles::for_js(),

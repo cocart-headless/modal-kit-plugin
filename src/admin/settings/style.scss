@@ -1,46 +1,254 @@
 /**
- * Settings screen. wp-admin chrome: form tables with @wordpress/components.
+ * Settings page: wp-admin chrome. Sections on the left, cards of label and
+ * control rows, a save bar at the bottom. Below 782px the section list is a
+ * select, rows stack, controls are at least 44px tall and dialogs open as
+ * bottom sheets.
  */
 
 @use "../../components/overlay-color/style" as overlay-color;
 @use "../../components/style-options/style" as style-options;
 @use "../../components/style-picker/style" as style-picker;
+@use "../components/style" as loading;
+@use "cards";
+@use "../components/targets";
+
+$border: #dcdcde;
+$muted: #646970;
+$accent: var(--wp-admin-theme-color, #3858e9);
+$phone: 781px;
 
 .modal-kit-settings {
-
-	.nav-tab-wrapper {
-		margin-bottom: 8px;
-	}
-
-	.form-table th {
-		width: 220px;
-	}
-
-	.form-table td > .components-base-control,
-	.form-table td > .components-toggle-control,
-	.form-table td > .components-form-token-field {
-		max-width: 420px;
-	}
-
-	.components-checkbox-control,
-	.components-toggle-control {
-		margin-bottom: 8px;
-	}
-
-	.description {
-		max-width: 520px;
-	}
+	max-width: 1440px;
 
 	// The components' help grey (#757575) is under 4.5:1 on the admin's
 	// #f0f0f0; WordPress's own descriptions use #646970.
-	.components-base-control__help {
-		color: #646970;
+	.components-base-control__help,
+	.description {
+		color: $muted;
+	}
+
+	.description {
+		margin: 4px 0 0;
+		max-width: 640px;
+	}
+
+	code {
+		font-size: 12px;
 	}
 }
 
-.modal-kit-settings__notice {
-	margin: 12px 0;
+@include cards.loading;
+
+// Shown by the page shell when the app doesn't start.
+.modal-kit-settings__fallback {
+	margin-top: 16px;
 }
+
+// Header: title and status on the left, search on the right.
+.modal-kit-settings__header {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px 24px;
+	align-items: flex-start;
+	justify-content: space-between;
+	margin: 8px 0 20px;
+
+	h1 {
+		margin: 0;
+		padding: 0;
+	}
+}
+
+.modal-kit-settings__status {
+	margin: 4px 0 0;
+	color: $muted;
+
+	strong {
+		color: #8a6100;
+	}
+}
+
+.modal-kit-search {
+	position: relative;
+	width: 320px;
+	max-width: 100%;
+
+	input[type="search"] {
+		width: 100%;
+		min-height: 40px;
+		padding: 0 36px 0 12px;
+		border-color: #8c8f94;
+	}
+}
+
+.modal-kit-search__key {
+	position: absolute;
+	top: 50%;
+	right: 10px;
+	transform: translateY(-50%);
+	padding: 0 6px;
+	border: 1px solid $border;
+	border-radius: 3px;
+	background: #f6f7f7;
+	color: $muted;
+	font-size: 11px;
+	pointer-events: none;
+}
+
+.modal-kit-search__results {
+	position: absolute;
+	z-index: 20;
+	top: calc(100% + 4px);
+	right: 0;
+	left: 0;
+	margin: 0;
+	padding: 6px;
+	border: 1px solid #1e1e1e;
+	border-radius: 2px;
+	background: #fff;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+
+	li {
+		display: flex;
+		gap: 12px;
+		justify-content: space-between;
+		align-items: center;
+		min-height: 36px;
+		margin: 0;
+		padding: 4px 10px;
+		border-radius: 2px;
+		cursor: pointer;
+
+		span {
+			color: $muted;
+			font-size: 12px;
+		}
+
+		&.is-active,
+		&:hover {
+			background: #f0f0f1;
+		}
+
+		&.is-active {
+			box-shadow: inset 3px 0 $accent;
+		}
+	}
+}
+
+.modal-kit-search__empty {
+	color: $muted;
+	cursor: default;
+}
+
+// Section list and content.
+.modal-kit-settings__layout {
+	display: grid;
+	grid-template-columns: 230px minmax(0, 1fr);
+	gap: 28px;
+	align-items: start;
+}
+
+.modal-kit-settings__nav {
+	position: sticky;
+	top: 52px;
+
+	ul {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		margin: 0;
+	}
+
+	li {
+		margin: 0;
+	}
+
+	a {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: 9px 12px;
+		color: #1e1e1e;
+		text-decoration: none;
+
+		&:hover {
+			background: #e7e7e9;
+			color: #1e1e1e;
+		}
+
+		&:focus {
+			box-shadow: 0 0 0 2px $accent;
+			outline: 2px solid transparent;
+		}
+
+		&.is-active {
+			background: #fff;
+			box-shadow: inset 3px 0 $accent, 0 1px 2px rgba(0, 0, 0, 0.05);
+
+			.modal-kit-settings__nav-title {
+				color: $accent;
+				font-weight: 600;
+			}
+		}
+	}
+}
+
+.modal-kit-settings__nav-select {
+	display: none;
+}
+
+.modal-kit-settings__nav-title {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.modal-kit-settings__nav-hint {
+	color: $muted;
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+.modal-kit-settings__dot {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #dba617;
+}
+
+.modal-kit-settings__content,
+.modal-kit-settings__section {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+}
+
+.modal-kit-settings__section[hidden] {
+	display: none;
+}
+
+.modal-kit-settings__content {
+	max-width: 1180px;
+
+	&:focus {
+		outline: none;
+	}
+
+	> .components-notice {
+		margin: 0;
+	}
+}
+
+.modal-kit-settings__footnote {
+	margin: 0;
+	color: $muted;
+}
+
+@include cards.base;
 
 .modal-kit-inline-field {
 	display: flex;
@@ -48,26 +256,192 @@
 	align-items: center;
 
 	.components-base-control {
-		width: 100px;
+		width: 120px;
 	}
+}
+
+.modal-kit-summary {
+	margin-top: 8px;
+	padding: 12px 14px 12px 40px;
+	border-radius: 4px;
+	background: #f6f7f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%233858e9'/%3E%3Cpath fill='%23fff' d='M11 10h2v8h-2zm0-4h2v2h-2z'/%3E%3C/svg%3E") no-repeat 14px 14px;
+	line-height: 1.55;
+}
+
+.modal-kit-recommend .components-notice__content {
+	margin-inline-end: 0;
+}
+
+.modal-kit-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+
+	.components-button.modal-kit-chip {
+		border-radius: 99px;
+		box-shadow: inset 0 0 0 1px #949494;
+		color: #1e1e1e;
+
+		&.is-pressed {
+			background: #1e1e1e;
+			box-shadow: none;
+			color: #fff;
+		}
+
+		&.is-pressed::before {
+			content: "✓";
+			margin-inline-end: 6px;
+		}
+	}
+}
+
+.modal-kit-examples {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	color: $muted;
 }
 
 .modal-kit-segmented {
 	display: inline-flex;
+	flex-wrap: wrap;
 	gap: 4px;
+	align-self: flex-start;
 }
 
-// Form at its natural width, the preview beside it taking the rest.
-// Capped so very wide screens don't spread it out.
+// The Style dropdown: as wide as the other controls, its chevron inside it.
+.modal-kit-row__control .modal-kit-style-select {
+	max-width: 420px;
+}
+
+.modal-kit-row__control .modal-kit-style-select__toggle.components-button {
+	position: relative;
+}
+
+.modal-kit-disclosure.components-button {
+	gap: 8px;
+	align-self: flex-start;
+	padding-inline: 0;
+	font-weight: 600;
+}
+
+.modal-kit-disclosure__hint {
+	color: $muted;
+	font-weight: 400;
+}
+
+.modal-kit-dialog-actions {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+	margin-top: 24px;
+}
+
+// Display: the form and the preview side by side.
 .modal-kit-display {
 	display: grid;
-	grid-template-columns: minmax(0, 680px) minmax(360px, 1fr);
-	gap: 32px;
+	grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr);
+	gap: 20px;
 	align-items: start;
-	max-width: 1600px;
 
 	@media (max-width: 1100px) {
 		grid-template-columns: minmax(0, 1fr);
+
+		.modal-kit-display__preview {
+			order: -1;
+		}
+
+		.modal-kit-preview {
+			position: static;
+		}
+	}
+}
+
+.modal-kit-display__form {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+
+	// Narrow column: labels above their controls.
+	.modal-kit-row {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 8px;
+	}
+
+	.modal-kit-row__label {
+		padding-top: 0;
+	}
+}
+
+.modal-kit-layouts {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.modal-kit-layout {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	align-items: center;
+	justify-content: center;
+	min-height: 76px;
+	padding: 12px 6px 9px;
+	border: 1px solid $border;
+	border-radius: 4px;
+	background: #fff;
+	color: #1e1e1e;
+	cursor: pointer;
+
+	input {
+		position: absolute;
+		opacity: 0;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		cursor: pointer;
+	}
+
+	// Layout icons are drawn on whole pixels: never scale them.
+	svg {
+		flex: none;
+		width: 24px;
+		height: 24px;
+	}
+
+	.modal-kit-layout__name {
+		font-size: 12px;
+		font-weight: 500;
+	}
+
+	.modal-kit-layout__dims {
+		margin-top: -4px;
+		color: #646970;
+		font-size: 11px;
+		line-height: 1.3;
+		text-align: center;
+	}
+
+	&:hover {
+		border-color: #949494;
+	}
+
+	&:has(input:focus-visible) {
+		outline: 2px solid $accent;
+		outline-offset: 2px;
+	}
+
+	&.is-active {
+		border-color: $accent;
+		background: #f5f7ff;
+		box-shadow: inset 0 0 0 1px $accent;
+		color: $accent;
 	}
 }
 
@@ -79,17 +453,34 @@
 
 .modal-kit-preview {
 	position: sticky;
-	top: 48px;
-	border: 1px solid #c3c4c7;
+	top: 52px;
+	overflow: hidden;
+	border: 1px solid $border;
+	border-radius: 8px;
 	background: #fff;
+
+	> .description {
+		margin: 0;
+		padding: 8px 12px 12px;
+	}
 }
 
 .modal-kit-preview__bar {
 	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
 	align-items: center;
-	justify-content: space-between;
 	padding: 8px 12px;
-	border-bottom: 1px solid #c3c4c7;
+	border-bottom: 1px solid $border;
+
+	> strong {
+		flex: 1;
+	}
+}
+
+.modal-kit-preview__devices {
+	display: inline-flex;
+	gap: 4px;
 }
 
 // The iframe is drawn at a device size and scaled to fit (display.js).
@@ -115,19 +506,20 @@
 	}
 }
 
+// Tools.
 .modal-kit-dropzone {
 	position: relative;
 	max-width: 420px;
-	margin-bottom: 8px;
 	padding: 16px;
 	border: 1px dashed #8c8f94;
 	border-radius: 4px;
 
-	p {
-		margin: 0;
+	.components-form-file-upload {
+		display: inline;
 	}
 }
 
+// Pro.
 .modal-kit-pro-table {
 	max-width: 640px;
 
@@ -139,19 +531,19 @@
 }
 
 .modal-kit-pro-links {
-	margin: 16px 0 24px;
+	margin: 16px 0 0;
 }
 
-// Settings → Styles.
+// Styles.
 .modal-kit-styles__bar {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 12px;
 	align-items: center;
-	margin: 16px 0;
+	margin: 8px 0 16px;
 }
 
 .modal-kit-styles__table {
-	max-width: 960px;
 
 	.check-column {
 		width: 2.2em;
@@ -184,8 +576,57 @@
 }
 
 .modal-kit-styles__export {
-	max-width: 960px;
 	margin-top: 24px;
+}
+
+// Small screens: each style on its own, as WordPress's list tables do, with
+// Source and Used by labelled and the actions on a row of their own.
+@media screen and (max-width: 600px) {
+
+	.modal-kit-styles__table {
+
+		thead {
+			display: none;
+		}
+
+		tbody tr {
+			display: grid;
+			grid-template-columns: auto 1fr;
+			gap: 4px 16px;
+			padding: 12px;
+		}
+
+		tbody th,
+		tbody td {
+			display: block;
+			padding: 0;
+		}
+
+		tbody th {
+			grid-column: 1 / -1;
+		}
+
+		td[data-colname]::before {
+			content: attr(data-colname) ": ";
+			color: #646970;
+		}
+
+		.modal-kit-styles__actions {
+			display: flex;
+			flex-wrap: wrap;
+			grid-column: 1 / -1;
+			gap: 0 20px;
+			white-space: normal;
+
+			.components-button {
+				min-height: 44px;
+
+				+ .components-button {
+					margin-inline-start: 0;
+				}
+			}
+		}
+	}
 }
 
 .modal-kit-styles__json {
@@ -209,18 +650,16 @@
 	font-weight: 600;
 }
 
-// Settings → Updates.
+// Updates.
 .modal-kit-updates {
-	max-width: 640px;
-
-	> .components-toggle-control {
-		margin-top: 16px;
-	}
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
 }
 
-.modal-kit-updates__channel,
-.modal-kit-updates__row {
-	margin-top: 16px;
+.modal-kit-updates__version {
+	margin: 8px 0 0;
+	font-weight: 600;
 }
 
 .modal-kit-updates__row {
@@ -244,4 +683,178 @@
 	gap: 8px;
 	justify-content: flex-end;
 	margin-top: 24px;
+}
+
+// The save bar and messages stay at the bottom of the window.
+.modal-kit-settings__bottom {
+	position: sticky;
+	z-index: 10;
+	bottom: 0;
+	margin-top: 24px;
+}
+
+.modal-kit-snackbar {
+	display: flex;
+	justify-content: flex-start;
+	padding: 0 0 12px;
+	pointer-events: none;
+
+	.components-snackbar {
+		pointer-events: auto;
+	}
+}
+
+.modal-kit-savebar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 16px;
+	align-items: center;
+	justify-content: space-between;
+	margin: 0 -20px 0 -20px;
+	padding: 12px 20px;
+	border-top: 1px solid $border;
+	background: #fff;
+	box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.06);
+
+	p {
+		margin: 0;
+	}
+
+	span {
+		color: $muted;
+	}
+}
+
+.modal-kit-savebar__actions {
+	display: flex;
+	gap: 8px;
+}
+
+@media (max-width: 960px) {
+
+	.modal-kit-settings__layout {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	.modal-kit-settings__nav {
+		position: static;
+
+		ul {
+			display: none;
+		}
+	}
+
+	.modal-kit-settings__nav-select {
+		display: block;
+	}
+}
+
+@media (max-width: $phone) {
+
+	.modal-kit-settings__header {
+		margin-top: 0;
+	}
+
+	.modal-kit-search {
+		width: 100%;
+
+		input[type="search"] {
+			padding-right: 12px;
+		}
+	}
+
+	.modal-kit-search__key {
+		display: none;
+	}
+
+	@include cards.phone;
+
+	// Every control at least 44px tall.
+	.modal-kit-settings {
+
+		.components-button:not(.is-link),
+		.components-select-control__input,
+		.components-text-control__input,
+		.components-input-control__input,
+		input[type="search"],
+		select {
+			min-height: 44px;
+		}
+
+		.components-toggle-control,
+		.components-checkbox-control,
+		.modal-kit-choice {
+			min-height: 44px;
+		}
+	}
+
+	.modal-kit-choice label {
+		display: inline-block;
+		padding: 2px 0;
+	}
+
+	.modal-kit-inline-field .components-base-control {
+		width: 140px;
+	}
+
+	.modal-kit-recommend.components-notice {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.modal-kit-savebar {
+		margin: 0 -10px;
+		padding: 12px 10px;
+	}
+
+	.modal-kit-savebar__actions {
+		width: 100%;
+
+		.components-button.is-primary {
+			flex: 1;
+			justify-content: center;
+		}
+	}
+
+	.modal-kit-styles__table {
+
+		.check-column {
+			display: none;
+		}
+	}
+
+	// Dialogs open as bottom sheets.
+	.components-modal__frame.modal-kit-sheet {
+		width: 100%;
+		max-width: none;
+		height: auto;
+		max-height: 90%;
+		margin: auto 0 0;
+		border-radius: 12px 12px 0 0;
+	}
+
+	.modal-kit-card--legacy .form-table th {
+		width: auto;
+	}
+}
+
+.modal-kit-row__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+@media screen and (max-width: 782px) {
+
+	.modal-kit-row__buttons .components-button {
+		min-height: 44px;
+	}
+}
+
+// Phones: 44px controls on the page and in its sheets.
+.modal-kit-settings,
+.modal-kit-sheet {
+
+	@include targets.phone-targets;
 }

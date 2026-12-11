@@ -194,9 +194,7 @@ test.describe( 'Settings', () => {
 		page,
 	} ) => {
 		await admin.visitAdminPage( LIST, SETTINGS_QUERY + '#display' );
-		await page
-			.getByLabel( 'Layout', { exact: true } )
-			.selectOption( 'drawer' );
+		await page.getByRole( 'radio', { name: 'Drawer' } ).check();
 
 		const preview = page.frameLocator( '.modal-kit-preview iframe' );
 		await expect(
