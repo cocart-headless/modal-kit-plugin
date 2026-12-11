@@ -67,7 +67,7 @@ function modal_kit_uninstall_site() {
 		wp_delete_post( $id, true );
 	}
 
-	foreach ( array( 'general', 'display', 'accessibility', 'pro', 'wizard_done', 'milestone_dismissed', 'user_styles', 'usage', 'db_version' ) as $option ) {
+	foreach ( array( 'general', 'display', 'accessibility', 'pro', 'wizard_done', 'milestone_dismissed', 'user_styles', 'usage', 'dashboard_settings', 'milestones_reached', 'db_version' ) as $option ) {
 		delete_option( 'modal_kit_' . $option );
 	}
 
@@ -96,5 +96,8 @@ if ( is_multisite() ) {
 	modal_kit_uninstall_site();
 }
 
-// Dismissed prompts are only a preference, and users are shared across a network.
+// Dismissed prompts and Dashboard layouts are only preferences, and users are shared across a network.
 delete_metadata( 'user', 0, 'modal_kit_dismissed', '', true );
+delete_metadata( 'user', 0, 'modal_kit_dashboard', '', true );
+delete_metadata( 'user', 0, 'modal_kit_milestones', '', true );
+delete_metadata( 'user', 0, 'modal_kit_widget', '', true );

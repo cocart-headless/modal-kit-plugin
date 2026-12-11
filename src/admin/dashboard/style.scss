@@ -1,0 +1,1379 @@
+/**
+ * Dashboard: wp-admin chrome. Tiles across the top, a main and a side
+ * column below. Below 782px: tiles in pairs, the modal table as rows,
+ * Your setup folded into one line, Screen Options as a Customise sheet,
+ * and every control at least 44px tall.
+ */
+
+@use "../components/style" as loading;
+@use "../components/targets";
+
+$border: #dcdcde;
+$line: #f0f0f1;
+$muted: #646970;
+$ink: #1e1e1e;
+$accent: var(--wp-admin-theme-color, #3858e9);
+$green: #00a32a;
+$amber: #dba617;
+$grey: #8c8f94;
+$phone: 781px;
+$small: 600px;
+
+.modal-kit-dashboard {
+	max-width: 1440px;
+}
+
+.modal-kit-dashboard__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+
+	.wp-heading-inline {
+		margin-right: 4px;
+	}
+
+	// WordPress floats the button next to the title; keep it in the row.
+	.page-title-action {
+		position: static;
+		top: auto;
+	}
+}
+
+.modal-kit-dashboard__tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin-inline-start: auto;
+
+	.components-base-control {
+		min-width: 150px;
+	}
+}
+
+.modal-kit-dashboard__updating {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	color: $muted;
+
+	.components-spinner {
+		margin: 0;
+	}
+}
+
+// The Customise button is for phones; Screen Options does the job above.
+.modal-kit-dashboard__customise.components-button {
+	display: none;
+}
+
+.modal-kit-dashboard__app {
+	margin-top: 16px;
+}
+
+.modal-kit-dashboard__notice {
+	margin: 0 0 16px;
+}
+
+.modal-kit-dashboard__arranging {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+	justify-content: space-between;
+	margin: 0 0 16px;
+	padding: 8px 12px 8px 16px;
+	border: 1px solid $border;
+	border-left: 4px solid $accent;
+	background: #fff;
+
+	p {
+		margin: 0;
+	}
+}
+
+.modal-kit-dashboard__columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+	gap: 16px;
+	align-items: start;
+}
+
+.modal-kit-dashboard__column {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	min-width: 0;
+	min-height: 40px;
+
+	.is-arranging > & {
+		padding: 4px;
+		border: 1px dashed $border;
+		min-height: 120px;
+	}
+}
+
+// Panels.
+.modal-kit-panel {
+	border: 1px solid $border;
+	border-radius: 8px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+	&.is-bare {
+		border: 0;
+		background: none;
+		box-shadow: none;
+	}
+
+	&.is-dragging {
+		opacity: 0.4;
+	}
+
+	&.is-arranging .modal-kit-panel__header {
+		cursor: grab;
+	}
+}
+
+.modal-kit-panel__header {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	min-height: 48px;
+	padding: 0 16px;
+	border-bottom: 1px solid $border;
+}
+
+.modal-kit-panel__title {
+	flex: 1;
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.modal-kit-panel__handle {
+	color: $grey;
+	letter-spacing: -2px;
+}
+
+.modal-kit-panel__actions {
+	display: flex;
+	gap: 4px;
+	align-items: center;
+}
+
+.modal-kit-panel__meta {
+	color: $muted;
+}
+
+.modal-kit-panel__body {
+	min-width: 0;
+
+	> .modal-kit-skeleton-row,
+	> .modal-kit-setup {
+		padding-inline: 16px;
+	}
+
+	.is-loading > & {
+		padding: 4px 16px 8px;
+	}
+
+	.is-bare > & {
+		display: contents;
+	}
+}
+
+.modal-kit-panel__empty {
+	margin: 0;
+	padding: 16px;
+	color: $muted;
+}
+
+.modal-kit-panel__footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	justify-content: space-between;
+	padding: 12px 16px;
+	border-top: 1px solid $border;
+	color: $muted;
+}
+
+.modal-kit-drop-slot {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 96px;
+	border: 2px dashed $accent;
+	background: #f0f4ff;
+	color: $accent;
+}
+
+// Tiles.
+.modal-kit-tiles {
+	display: grid;
+	grid-template-columns: repeat(var(--modal-kit-tiles, 4), minmax(0, 1fr));
+	margin-bottom: 16px;
+	border: 1px solid $border;
+	border-radius: 8px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+	.modal-kit-updating & {
+		margin-bottom: 0;
+	}
+
+	&.is-error {
+		display: block;
+	}
+}
+
+.modal-kit-updating:has(> .modal-kit-tiles) {
+	margin-bottom: 16px;
+}
+
+.modal-kit-tile {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	padding: 16px 18px;
+	border-left: 1px solid $border;
+
+	&:first-child {
+		border-left: 0;
+	}
+}
+
+.modal-kit-tile__label {
+	color: $muted;
+}
+
+.modal-kit-tile__value {
+	margin: 6px 0 4px;
+	color: $ink;
+	font-size: 28px;
+	font-weight: 500;
+	line-height: 1.2;
+}
+
+.modal-kit-tile__note {
+	color: $muted;
+
+	&.is-up {
+		color: #007017;
+	}
+
+	&.is-down,
+	&.is-alert {
+		color: #b32d2e;
+	}
+}
+
+.modal-kit-tiles__off {
+	margin: 8px 0 0;
+	color: $muted;
+}
+
+// Your modals.
+.modal-kit-modals {
+	width: 100%;
+	border-collapse: collapse;
+
+	th,
+	td {
+		padding: 10px 8px;
+		text-align: left;
+		vertical-align: middle;
+		font-weight: 400;
+	}
+
+	th:first-child,
+	td:first-child {
+		padding-left: 16px;
+	}
+
+	th:last-child,
+	td:last-child {
+		padding-right: 16px;
+	}
+
+	thead th {
+		border-bottom: 1px solid $border;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	tbody tr:nth-child(odd) {
+		background: #f6f7f7;
+	}
+
+	.is-number {
+		text-align: right;
+		white-space: nowrap;
+	}
+}
+
+.modal-kit-modals__name {
+
+	a {
+		display: block;
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	span {
+		color: $muted;
+		font-size: 12px;
+	}
+}
+
+.modal-kit-modals__status {
+	white-space: nowrap;
+
+	&::before {
+		content: "";
+		display: inline-block;
+		width: 8px;
+		height: 8px;
+		margin-right: 6px;
+		border-radius: 50%;
+		background: $grey;
+	}
+
+	&.is-live::before {
+		background: $green;
+	}
+
+	&.is-scheduled::before {
+		background: $amber;
+	}
+}
+
+.modal-kit-modals__tag {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 0 6px;
+	border-radius: 2px;
+	background: color-mix(in srgb, $accent 12%, #fff);
+	color: $accent;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 18px;
+}
+
+.modal-kit-modals__trend {
+	width: 112px;
+}
+
+.modal-kit-trend {
+	display: block;
+	fill: $accent;
+
+	&.is-empty {
+		width: 20px;
+		height: 1px;
+		background: $border;
+	}
+}
+
+.modal-kit-modals.is-loading {
+	padding: 4px 0;
+}
+
+.modal-kit-modals__skeleton {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) 1fr 0.6fr 0.6fr 84px;
+	gap: 16px;
+	align-items: center;
+	padding: 14px 16px;
+
+	&:nth-child(odd) {
+		background: #f6f7f7;
+	}
+}
+
+// Pro strip and note.
+.modal-kit-pro-badge {
+	display: inline-block;
+	padding: 0 4px;
+	border: 1px solid currentcolor;
+	border-radius: 2px;
+	color: $muted;
+	font-size: 10px;
+	font-weight: 600;
+	line-height: 16px;
+	text-transform: uppercase;
+	vertical-align: 1px;
+}
+
+.modal-kit-pro-strip {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	padding: 8px 8px 8px 16px;
+	border: 1px dashed $grey;
+	border-radius: 4px;
+	color: $muted;
+
+	ul {
+		display: flex;
+		flex: 1;
+		flex-wrap: wrap;
+		gap: 4px 16px;
+		margin: 0;
+	}
+
+	li {
+		margin: 0;
+	}
+}
+
+.modal-kit-pro-note {
+	position: relative;
+	padding: 16px 44px 16px 18px;
+	border: 1px solid $border;
+	border-radius: 8px;
+	background: #fff;
+
+	p {
+		margin: 0 0 8px;
+		color: $muted;
+	}
+
+	.modal-kit-pro-note__title {
+		color: $ink;
+	}
+
+	a {
+		text-decoration: none;
+	}
+}
+
+.modal-kit-pro-note__close.components-button {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+}
+
+// Your setup and the checklist share the tick list.
+.modal-kit-setup__fold {
+	display: none;
+}
+
+.modal-kit-checks {
+	margin: 0;
+
+	li {
+		display: grid;
+		grid-template-columns: 18px minmax(0, 1fr) auto;
+		gap: 10px;
+		margin: 0;
+		padding: 12px 0;
+		border-top: 1px solid $line;
+
+		&:first-child {
+			border-top: 0;
+		}
+	}
+
+	strong {
+		display: block;
+		font-weight: 600;
+	}
+
+	.modal-kit-checks__text > span {
+		color: $muted;
+	}
+}
+
+.modal-kit-checks__mark {
+	width: 16px;
+	height: 16px;
+	margin-top: 1px;
+	border: 1px solid $grey;
+	border-radius: 50%;
+
+	.is-done > & {
+		border-color: $green;
+		background:
+			$green
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.5L12 5.4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E")
+			center / 12px no-repeat;
+	}
+}
+
+.modal-kit-checks__action {
+	text-decoration: none;
+}
+
+// First run.
+.modal-kit-checklist {
+	padding: 20px 24px 12px;
+}
+
+.modal-kit-dashboard__app > .modal-kit-checklist {
+	margin-bottom: 16px;
+}
+
+.modal-kit-checklist__head {
+	display: flex;
+	gap: 16px;
+	justify-content: space-between;
+	align-items: flex-start;
+	padding-bottom: 12px;
+	border-bottom: 1px solid $line;
+
+	h2 {
+		margin: 0 0 6px;
+		font-size: 20px;
+		font-weight: 600;
+	}
+
+	p {
+		margin: 0;
+		color: $muted;
+		font-size: 14px;
+	}
+}
+
+.modal-kit-checklist__progress {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	color: $muted;
+
+	progress {
+		width: 160px;
+		height: 6px;
+		border: 0;
+		border-radius: 3px;
+		background: $line;
+		appearance: none;
+		overflow: hidden;
+
+		&::-webkit-progress-bar {
+			background: $line;
+		}
+
+		&::-webkit-progress-value {
+			background: $green;
+		}
+
+		&::-moz-progress-bar {
+			background: $green;
+		}
+	}
+}
+
+.modal-kit-checklist__steps {
+	margin: 0;
+	list-style: none;
+
+	li {
+		display: grid;
+		grid-template-columns: 24px minmax(0, 1fr);
+		gap: 12px;
+		margin: 0;
+		padding: 14px 0;
+		border-bottom: 1px solid $line;
+	}
+
+	h3 {
+		margin: 2px 0 4px;
+		font-size: 14px;
+	}
+
+	p {
+		margin: 0;
+		color: $muted;
+	}
+
+	.is-done h3 {
+		color: $muted;
+		font-weight: 400;
+		text-decoration: line-through;
+	}
+}
+
+.modal-kit-checklist__mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	border: 1px solid $grey;
+	border-radius: 50%;
+	color: $muted;
+	font-size: 12px;
+
+	.is-next > & {
+		border-color: $accent;
+		background: $accent;
+		color: #fff;
+	}
+
+	.is-done > & {
+		border-color: $green;
+		background:
+			$green
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.5L12 5.4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E")
+			center / 14px no-repeat;
+	}
+}
+
+.modal-kit-checklist__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.modal-kit-checklist__foot {
+	padding-top: 8px;
+	text-align: right;
+}
+
+.modal-kit-starters__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	margin: 8px 0 10px;
+
+	h2 {
+		margin: 0;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	a {
+		text-decoration: none;
+	}
+}
+
+.modal-kit-starters__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+	gap: 12px;
+	margin: 0;
+
+	li {
+		margin: 0;
+	}
+}
+
+.modal-kit-starter {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	box-sizing: border-box;
+	padding: 0 0 12px;
+	border: 1px solid $border;
+	border-radius: 6px;
+	background: #fff;
+	color: $ink;
+	text-decoration: none;
+	overflow: hidden;
+
+	strong,
+	> span:not(.modal-kit-starter__preview) {
+		padding: 0 12px;
+	}
+
+	strong {
+		margin-top: 10px;
+	}
+
+	> span:not(.modal-kit-starter__preview) {
+		color: $muted;
+	}
+
+	&:hover,
+	&:focus {
+		border-color: $accent;
+		color: $ink;
+	}
+
+	&.is-pro {
+		padding: 12px;
+		border-style: dashed;
+		gap: 6px;
+
+		strong,
+		> span {
+			padding: 0;
+		}
+
+		strong {
+			margin: 0;
+		}
+
+		.modal-kit-pro-badge {
+			align-self: flex-start;
+		}
+	}
+}
+
+.modal-kit-starter__preview {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 96px;
+	background: #f0f0f1;
+
+	.is-newsletter > & {
+		background: #e6eef7;
+	}
+
+	.is-promo > & {
+		background: #f5ebe7;
+	}
+
+	.is-exit > & {
+		background: #ecebe4;
+	}
+
+	.is-announcement > & {
+		background: #ebebf2;
+	}
+}
+
+.modal-kit-starter__card {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	width: 80%;
+	padding: 10px;
+	border-radius: 4px;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+
+	span {
+		display: block;
+		height: 5px;
+		border-radius: 2px;
+		background: currentcolor;
+	}
+
+	.is-title {
+		width: 70%;
+	}
+
+	.is-text {
+		width: 90%;
+		opacity: 0.25;
+	}
+
+	.is-button {
+		width: 45%;
+		height: 10px;
+	}
+}
+
+.modal-kit-no-numbers .modal-kit-panel__body {
+	padding: 24px 16px;
+	text-align: center;
+
+	p {
+		margin: 0 auto 4px;
+		max-width: 300px;
+		color: $muted;
+	}
+}
+
+.modal-kit-no-numbers__title {
+
+	.modal-kit-no-numbers & {
+		color: $ink;
+		font-weight: 600;
+	}
+}
+
+.modal-kit-no-numbers__bars {
+	display: inline-flex;
+	gap: 6px;
+	align-items: flex-end;
+	height: 24px;
+	margin-bottom: 12px;
+
+	span {
+		width: 12px;
+		background: $border;
+	}
+}
+
+// Screen Options (in WordPress's own panel) and the Customise sheet.
+.modal-kit-screen-options {
+	padding-bottom: 8px;
+}
+
+.modal-kit-layout-options {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px 40px;
+
+	legend {
+		padding: 0;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	p {
+		margin: 4px 0 8px;
+		color: $muted;
+	}
+
+	&.is-sheet {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.modal-kit-layout-options__list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 4px 16px;
+	margin: 0 0 8px;
+
+	li {
+		display: flex;
+		gap: 8px;
+		align-items: center;
+		justify-content: space-between;
+		margin: 0;
+	}
+
+	.is-sheet & {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+
+		li {
+			min-height: 48px;
+			border-bottom: 1px solid $line;
+		}
+	}
+}
+
+.modal-kit-layout-options__move {
+	display: flex;
+}
+
+.modal-kit-layout-options__locked {
+	padding-top: 8px;
+	border-top: 1px solid $line;
+
+	> p {
+		margin: 0 0 4px;
+	}
+
+	.components-checkbox-control__label {
+		color: $muted;
+	}
+}
+
+.modal-kit-layout-options__group {
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	> .components-button {
+		margin-top: 4px;
+	}
+}
+
+.modal-kit-layout-options__foot {
+	display: flex;
+	grid-column: 1 / -1;
+	gap: 8px 24px;
+	justify-content: space-between;
+	align-items: center;
+	padding-top: 8px;
+	border-top: 1px solid $line;
+
+	p {
+		margin: 0;
+	}
+}
+
+// A panel that couldn't load.
+$red: #d63638;
+
+.modal-kit-health__failed {
+	color: $red;
+}
+
+// Where they're seen.
+.modal-kit-devices {
+	padding: 12px 16px 16px;
+
+	&.is-loading {
+		display: grid;
+		gap: 12px;
+	}
+}
+
+.modal-kit-devices__legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 20px;
+	justify-content: flex-end;
+	margin: 0 0 8px;
+
+	li {
+		display: inline-flex;
+		gap: 6px;
+		align-items: center;
+		margin: 0;
+	}
+
+	span {
+		width: 10px;
+		height: 10px;
+		border-radius: 2px;
+		background: $accent;
+	}
+
+	.is-desktop span {
+		background: color-mix(in srgb, $accent 45%, #fff);
+	}
+
+	.is-tablet span {
+		background: $border;
+	}
+}
+
+.modal-kit-split {
+	display: flex;
+	height: 12px;
+	overflow: hidden;
+	border-radius: 2px;
+	background: $line;
+
+	span {
+		height: 100%;
+	}
+
+	.is-mobile {
+		background: $accent;
+	}
+
+	.is-desktop {
+		background: color-mix(in srgb, $accent 45%, #fff);
+	}
+
+	.is-tablet {
+		background: $border;
+	}
+}
+
+.modal-kit-devices__table {
+	width: 100%;
+	margin-top: 12px;
+	border-collapse: collapse;
+
+	th,
+	td {
+		padding: 12px 8px;
+		border-top: 1px solid $line;
+		text-align: left;
+		vertical-align: middle;
+		font-weight: 400;
+	}
+
+	thead th {
+		border-top: 0;
+		color: $muted;
+		font-size: 12px;
+	}
+
+	th:first-child {
+		padding-inline-start: 0;
+		width: 30%;
+	}
+
+	td:last-child {
+		padding-inline-end: 0;
+		width: 30%;
+	}
+
+	tbody th a {
+		font-weight: 500;
+		text-decoration: none;
+	}
+}
+
+.modal-kit-devices__rates {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 16px;
+}
+
+.modal-kit-devices__hint {
+	display: grid;
+	grid-template-columns: 20px minmax(0, 1fr) auto;
+	gap: 12px;
+	align-items: center;
+	margin-top: 12px;
+	padding: 12px 16px;
+	border: 1px solid #c5d3f8;
+	border-radius: 4px;
+	background: #f0f4ff;
+
+	p {
+		margin: 0;
+	}
+}
+
+.modal-kit-devices__info {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: $accent;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.modal-kit-devices__done {
+	margin: 12px 0 0;
+}
+
+.modal-kit-devices__skeleton {
+	display: grid;
+	grid-template-columns: 1fr 2fr 1fr;
+	gap: 16px;
+}
+
+// Narrow columns and phones: the panels stack their parts.
+@media (max-width: $phone) {
+
+	.modal-kit-devices__hint .components-button,
+	.modal-kit-devices__done .components-button,
+	.modal-kit-panel__footer .components-button {
+		min-height: 44px;
+	}
+
+	.modal-kit-devices__hint {
+		grid-template-columns: 20px minmax(0, 1fr);
+
+		> :last-child {
+			grid-column: 2;
+		}
+	}
+
+	.modal-kit-devices__table {
+
+		thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+
+		tr {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			gap: 6px;
+			padding: 10px 0;
+			border-top: 1px solid $line;
+		}
+
+		th,
+		td,
+		th:first-child,
+		td:last-child {
+			width: auto;
+			padding: 0;
+			border-top: 0;
+		}
+	}
+}
+
+// Phones.
+@media (max-width: $phone) {
+
+	.modal-kit-dashboard__tools {
+		width: 100%;
+		margin-inline-start: 0;
+
+		.components-base-control {
+			flex: 1;
+		}
+	}
+
+	.modal-kit-dashboard__customise.components-button {
+		display: inline-flex;
+		min-height: 44px;
+	}
+
+	// The Customise sheet takes over from Screen Options.
+	.mk_modal_page_modal-kit-dashboard #screen-meta,
+	.mk_modal_page_modal-kit-dashboard #screen-meta-links {
+		display: none !important;
+	}
+
+	.modal-kit-dashboard__columns {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.modal-kit-tiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.modal-kit-tile {
+		border-top: 1px solid $border;
+
+		&:nth-child(odd) {
+			border-left: 0;
+		}
+
+		&:nth-child(-n + 2) {
+			border-top: 0;
+		}
+	}
+
+	.modal-kit-tile__value {
+		font-size: 22px;
+	}
+
+	// Modals as rows: name and status, then numbers.
+	.modal-kit-modals {
+
+		thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+
+		tr {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto auto;
+			gap: 2px 4px;
+			align-items: start;
+			padding: 10px 16px;
+		}
+
+		th,
+		td,
+		th:first-child,
+		td:first-child,
+		th:last-child,
+		td:last-child {
+			padding: 0;
+		}
+
+		.modal-kit-modals__name {
+			grid-row: 1 / span 2;
+			grid-column: 1;
+			padding-right: 8px;
+		}
+
+		.is-number {
+			grid-row: 2;
+			text-align: right;
+		}
+
+		.is-number + .is-number::before {
+			content: "· ";
+		}
+
+		.modal-kit-modals__name a {
+			min-height: 44px;
+		}
+	}
+
+	.modal-kit-modals__status {
+		grid-row: 1;
+		grid-column: 2 / span 2;
+		text-align: right;
+	}
+
+	.modal-kit-modals__trend {
+		display: none;
+	}
+
+	.modal-kit-modals__skeleton {
+		grid-template-columns: minmax(0, 1fr) 80px;
+
+		> :nth-child(n + 3) {
+			display: none;
+		}
+	}
+
+	.modal-kit-setup__fold {
+		display: flex;
+		gap: 8px;
+		justify-content: space-between;
+		align-items: center;
+		width: 100%;
+		min-height: 44px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: $muted;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.modal-kit-setup:not(.is-open) .modal-kit-checks {
+		display: none;
+	}
+
+	.modal-kit-panel__footer a,
+	.modal-kit-checks__action,
+	.modal-kit-checklist__foot .components-button,
+	.modal-kit-pro-strip a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+
+	.modal-kit-panel__actions .components-button,
+	.modal-kit-pro-note__close.components-button,
+	.modal-kit-pro-strip .components-button {
+		min-width: 44px;
+		min-height: 44px;
+	}
+
+	.modal-kit-checklist {
+		padding: 16px;
+	}
+
+	.modal-kit-checklist__head {
+		flex-direction: column;
+	}
+
+	.modal-kit-checklist__actions .components-button {
+		flex: 1;
+		justify-content: center;
+		min-height: 44px;
+	}
+
+	.modal-kit-customise {
+
+		.components-toggle-control,
+		.components-button {
+			min-height: 44px;
+		}
+
+		.modal-kit-layout-options__move .components-button {
+			min-width: 44px;
+		}
+	}
+
+	.modal-kit-layout-options {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: $small) {
+
+	.modal-kit-starters__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+// Milestones: one notice at a time.
+.modal-kit-milestone-notice {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 0 0 16px;
+	padding: 12px 12px 12px 16px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-left: 4px solid #00a32a;
+
+	p {
+		margin: 0;
+	}
+}
+
+.modal-kit-milestone-notice__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: #00a32a;
+
+	span {
+		width: 16px;
+		height: 12px;
+		border: 2px solid #fff;
+		border-radius: 3px;
+		box-sizing: border-box;
+	}
+
+	.is-views & {
+		background: #3858e9;
+	}
+
+	.is-pro & {
+		background: #7b4bd0;
+	}
+}
+
+.modal-kit-milestone-notice__text {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.modal-kit-milestone-notice__title {
+	font-weight: 600;
+}
+
+@media screen and (max-width: 782px) {
+
+	.modal-kit-milestone-notice {
+		flex-wrap: wrap;
+
+		.components-button.is-secondary {
+			order: 3;
+			flex-basis: 100%;
+			justify-content: center;
+			min-height: 44px;
+		}
+
+		.components-button.has-icon {
+			min-width: 44px;
+			min-height: 44px;
+		}
+	}
+
+	.modal-kit-milestone-notice__text {
+		flex-basis: calc(100% - 120px);
+	}
+}
+
+// Phones: 44px controls, and the modal names and panel links as tall.
+.modal-kit-dashboard {
+
+	@include targets.phone-targets;
+
+	@media screen and (max-width: 782px) {
+
+		.modal-kit-modals__name a,
+		.modal-kit-devices__table th a,
+		.modal-kit-panel__actions a {
+			display: flex;
+			align-items: center;
+			min-height: 44px;
+		}
+
+		.modal-kit-panel__actions a {
+			justify-content: center;
+			min-width: 44px;
+		}
+	}
+}

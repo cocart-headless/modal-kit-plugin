@@ -1,0 +1,78 @@
+{
+	"$comment": "Sample numbers for the Pro preview pages on the free plan. Labelled as sample data on the page and hidden from screen readers. Modal and variant names are keys; the app has their translated names.",
+	"results": {
+		"tiles": {
+			"shown": 18240,
+			"visitors": 15902,
+			"converted": 1742,
+			"convertedChange": 1.2,
+			"signups": 648,
+			"delivered": 642,
+			"revenue": 4860,
+			"orders": 138
+		},
+		"perDay": [
+			[ 96, 31 ],
+			[ 104, 33 ],
+			[ 88, 30 ],
+			[ 120, 34 ],
+			[ 116, 36 ],
+			[ 128, 38 ],
+			[ 132, 40 ],
+			[ 110, 35 ],
+			[ 124, 39 ],
+			[ 138, 42 ]
+		],
+		"top": [
+			{ "modal": "autumn-sale", "revenue": 2940 },
+			{ "modal": "welcome-offer", "revenue": 1120 },
+			{ "modal": "autumn-spin", "revenue": 800 },
+			{ "modal": "field-notes", "revenue": 0 }
+		]
+	},
+	"tests": [
+		{
+			"modal": "autumn-sale",
+			"subject": "headline",
+			"state": "running",
+			"days": 12,
+			"variants": [
+				{ "letter": "A", "name": "twenty-off", "rate": 6.1 },
+				{ "letter": "B", "name": "your-notebook", "rate": 7.9 }
+			],
+			"verdict": { "state": "leads", "leader": "B", "lift": 29, "confidence": 96 }
+		},
+		{
+			"modal": "welcome-offer",
+			"subject": "layout",
+			"state": "running",
+			"days": 5,
+			"variants": [
+				{ "letter": "A", "name": "slide-in", "rate": 5.0 },
+				{ "letter": "B", "name": "bottom-sheet", "rate": 5.4 }
+			],
+			"verdict": { "state": "close", "confidence": 61 }
+		},
+		{
+			"modal": "exit-offer",
+			"subject": "reward",
+			"state": "finished",
+			"ended": "2026-11-30",
+			"variants": [
+				{ "letter": "A", "name": "ten-off", "rate": 3.2 },
+				{ "letter": "B", "name": "fifteen-off", "rate": 3.9 },
+				{ "letter": "C", "name": "free-shipping", "rate": 4.6 }
+			],
+			"verdict": { "state": "won", "leader": "C" }
+		}
+	],
+	"submissions": [
+		{ "time": "2026-12-03T10:42", "modal": "autumn-sale", "email": "j•••@example.com", "service": "Kit", "status": "delivered" },
+		{ "time": "2026-12-03T10:31", "modal": "welcome-offer", "email": "m•••@example.org", "service": "Kit", "status": "delivered" },
+		{ "time": "2026-12-03T09:58", "modal": "field-notes", "email": "a•••@example.net", "service": "MailPoet", "status": "delivered" },
+		{ "time": "2026-12-03T09:12", "modal": "workshop", "email": "r•••@example.com", "service": "Webhook", "status": "retrying" },
+		{ "time": "2026-12-02T18:05", "modal": "field-notes", "email": "s•••@example.com", "service": "MailPoet", "status": "delivered" },
+		{ "time": "2026-12-02T16:47", "modal": "autumn-sale", "email": "k•••@example.org", "service": "Kit", "status": "delivered" },
+		{ "time": "2026-12-02T15:20", "modal": "welcome-offer", "email": "p•••@example.net", "service": "Kit", "status": "delivered" }
+	]
+}

@@ -1,5 +1,5 @@
 {
-	"$comment": "Site settings, one option per Settings tab (and, since 1.1.0, one for usage counts: usage). Registered with register_setting (show_in_rest) and read by the settings app through core-data.",
+	"$comment": "Site settings, one option per Settings tab (and, since 1.1.0, one per Dashboard settings card: usage, dashboard_settings). Registered with register_setting (show_in_rest) and read by the settings app through core-data.",
 	"general": {
 		"type": "object",
 		"additionalProperties": false,
@@ -198,6 +198,25 @@
 				"description": "Months of daily counts to keep.",
 				"type": "integer",
 				"enum": [ 3, 6, 13, 25 ]
+			}
+		}
+	},
+	"dashboard_settings": {
+		"type": "object",
+		"additionalProperties": false,
+		"default": {
+			"milestones": true,
+			"widget": "offer"
+		},
+		"properties": {
+			"milestones": {
+				"description": "Celebrate milestones on the Dashboard.",
+				"type": "boolean"
+			},
+			"widget": {
+				"description": "offer: each person can turn on the WordPress Dashboard widget in Screen Options; off: it isn't offered.",
+				"type": "string",
+				"enum": [ "offer", "off" ]
 			}
 		}
 	}

@@ -157,6 +157,23 @@ final class ModalList {
 	 * @return string
 	 */
 	public static function triggers_summary( WP_Post $post ) {
+		$parts = self::trigger_labels( $post );
+
+		// Link clicks always work.
+		/* translators: %s: link anchor, e.g. #modal-hours. */
+		$parts[] = sprintf( __( 'Click #%s', 'modal-kit' ), Render::dom_id( $post ) );
+
+		return implode( ', ', $parts );
+	}
+
+	/**
+	 * Each automatic trigger in words, e.g. ["Scroll 50%", "Leaving the
+	 * page"]; link clicks aren't listed.
+	 *
+	 * @param WP_Post $post Modal.
+	 * @return string[]
+	 */
+	public static function trigger_labels( WP_Post $post ) {
 		$parts = array();
 
 		foreach ( (array) Meta::get( $post->ID, 'triggers' ) as $trigger ) {
@@ -193,11 +210,7 @@ final class ModalList {
 			}
 		}
 
-		// Link clicks always work.
-		/* translators: %s: link anchor, e.g. #modal-hours. */
-		$parts[] = sprintf( __( 'Click #%s', 'modal-kit' ), Render::dom_id( $post ) );
-
-		return implode( ', ', $parts );
+		return $parts;
 	}
 
 	/**

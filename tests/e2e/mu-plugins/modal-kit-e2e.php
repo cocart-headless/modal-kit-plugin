@@ -532,3 +532,14 @@ add_filter(
 		return 1000000;
 	}
 );
+
+// Milestone notices stay off unless a spec turns them on with the option
+// modal_kit_e2e_milestones, so the first modal a spec publishes doesn't put
+// one above every Dashboard after it.
+add_filter(
+	'modal_kit_milestone',
+	static function ( $notice ) {
+		return get_option( 'modal_kit_e2e_milestones' ) ? $notice : null;
+	},
+	PHP_INT_MAX
+);

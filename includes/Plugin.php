@@ -58,6 +58,7 @@ final class Plugin {
 		( new Storage() )->register_hooks();
 		( new PostType() )->register_hooks();
 		( new Usage() )->register_hooks();
+		( new Milestones() )->register_hooks();
 		( new Hardening() )->register_hooks();
 		( new Meta() )->register_hooks();
 		( new Blocks() )->register_hooks();
@@ -76,6 +77,7 @@ final class Plugin {
 
 		( new Rest\Tools() )->register_hooks();
 		( new Rest\Events() )->register_hooks();
+		( new Rest\Dashboard() )->register_hooks();
 		( new Rest\StyleLibrary() )->register_hooks();
 		( new Updates\Routes() )->register_hooks();
 
@@ -83,6 +85,8 @@ final class Plugin {
 			( new Admin\ModalList() )->register_hooks();
 			( new Admin\FirstModal() )->register_hooks();
 			( new Admin\SettingsPage() )->register_hooks();
+			( new Dashboard\Page() )->register_hooks();
+			( new Dashboard\Widget() )->register_hooks();
 		} else {
 			( new Render() )->register_hooks();
 			( new VideoLinks() )->register_hooks();

@@ -1,5 +1,6 @@
 /**
- * Usage counts: what the browser sends and what the site stores.
+ * Usage counts: what the browser sends, what the site stores, and the
+ * Settings → Dashboard card.
  */
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
 const {
@@ -150,5 +151,54 @@ test.describe( 'Usage counts', () => {
 		}
 
 		expect( sent ).toEqual( [] );
+	} );
+
+	test( 'Settings → Dashboard saves the card and copies the policy text', async ( {
+		admin,
+		page,
+		requestUtils,
+		context,
+	} ) => {
+		await context.grantPermissions( [
+			'clipboard-read',
+			'clipboard-write',
+		] );
+		await admin.visitAdminPage(
+			'edit.php',
+			'post_type=mk_modal&page=modal-kit-settings#dashboard'
+		);
+
+		const card = page.locator( '#modal-kit-card-usage' );
+		await expect(
+			card.getByRole( 'heading', { name: /Usage counts/ } )
+		).toBeVisible();
+
+		await card
+			.getByRole( 'checkbox', {
+				name: 'Don’t count logged-in administrators',
+			} )
+			.check();
+		await card
+			.getByRole( 'combobox', { name: 'Keep counts for' } )
+			.selectOption( '6' );
+		await page.keyboard.press( 'ControlOrMeta+s' );
+		await expect(
+			page.getByText( 'Settings saved.' ).first()
+		).toBeVisible();
+
+		const settings = await requestUtils.rest( { path: '/wp/v2/settings' } );
+		expect( settings.modal_kit_usage ).toEqual( {
+			count: true,
+			excludeAdmins: true,
+			months: 6,
+		} );
+
+		await card.getByRole( 'button', { name: 'Copy text' } ).click();
+		await expect(
+			page.getByText( 'Privacy policy text copied.' ).first()
+		).toBeVisible();
+		expect(
+			await page.evaluate( () => navigator.clipboard.readText() )
+		).toContain( 'No cookies are set' );
 	} );
 } );
