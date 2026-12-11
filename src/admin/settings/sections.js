@@ -87,7 +87,7 @@ function ownSections() {
 			name: 'dashboard',
 			title: __( 'Dashboard', 'modal-kit' ),
 			hint: __(
-				'Usage counts, problem checks, milestones, widget',
+				'Usage counts, problem checks, widget, guides',
 				'modal-kit'
 			),
 			Component: Dashboard,
@@ -138,9 +138,14 @@ function ownSections() {
 					__( 'first modal live views notice', 'modal-kit' )
 				),
 				entry(
-					'modal-kit-row-dashboard-reset',
-					__( 'Reset my Dashboard panels', 'modal-kit' ),
-					__( 'reset dashboard panels layout', 'modal-kit' )
+					'modal-kit-row-guides',
+					__( 'Show short guides the first time', 'modal-kit' ),
+					__( 'welcome tour onboarding help', 'modal-kit' )
+				),
+				entry(
+					'modal-kit-row-guides-reset',
+					__( 'Show my guides again', 'modal-kit' ),
+					__( 'reset dashboard panels layout tour', 'modal-kit' )
 				),
 				entry(
 					'modal-kit-row-widget',

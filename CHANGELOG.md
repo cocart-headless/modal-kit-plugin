@@ -11,8 +11,9 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - Coming up shows the next 30 days of scheduled modals and where they overlap.
 - Pause all modals at once, with a reason and an automatic resume time.
 - Choose and reorder Dashboard panels in Screen Options, by dragging them, or with Customise on a phone.
+- Short guides for the Dashboard and the modal editor.
 - Optional Modal Kit widget for the WordPress Dashboard.
-- Settings → Dashboard for usage counts, problem checks, milestones and the WordPress Dashboard widget.
+- Settings → Dashboard for usage counts, problem checks, milestones, guides and the WordPress Dashboard widget.
 - Settings → Access to choose which roles can view results, edit, publish, pause and change settings.
 - Mobile layouts for every Modal Kit admin screen.
 

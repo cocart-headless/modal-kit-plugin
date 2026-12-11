@@ -29,10 +29,14 @@ import { LAYOUT_NAMES, allLayouts, resolve } from '../../blocks/modal/layouts';
 import { LayoutIcon, layoutFacts, layoutIcon } from '../../icons/layouts';
 import { dismiss, listings } from '../upsell/dismiss';
 import { fixedStyles, resolveStyle } from '../../styles';
+import { startedFrom } from '../guide/start';
 import { OPEN_PICKER_EVENT } from './open';
 import './style.scss';
 
 const MODAL_BLOCK = 'modal-kit/modal';
+
+// Where a modal started, for the editor guide.
+const SOURCE_META = '_modal_kit_source';
 
 const FILTER_ORDER = [
 	'centered',
@@ -662,7 +666,13 @@ export function PatternPicker( { onClose, replacing = false } ) {
 			editPost( { meta: settings } );
 		}
 
-		onClose();
+		if ( ! replacing ) {
+			editPost( {
+				meta: { [ SOURCE_META ]: `template:${ starter.name }` },
+			} );
+		}
+
+		onClose( starter );
 	};
 
 	const use = ( starter ) =>
@@ -1045,6 +1055,7 @@ export default function PatternPickerLauncher() {
 		// The setup wizard's "Start blank" skips the picker.
 		if ( requested === 'blank' ) {
 			setHandled( true );
+			startedFrom( 'blank' );
 			return;
 		}
 
@@ -1067,15 +1078,25 @@ export default function PatternPickerLauncher() {
 			}
 
 			setHandled( true );
+			// The server noted the start when it made the draft.
+			startedFrom( `template:${ starter.name }` );
 		}
 	}, [ handled, isNewModal, starters ] ); // eslint-disable-line react-hooks/exhaustive-deps
 
 	return isOpen ? (
 		<PatternPicker
 			replacing={ replacing }
-			onClose={ () => {
+			onClose={ ( starter ) => {
 				setIsOpen( false );
 				setReplacing( false );
+
+				// A new modal starts from the template picked, or blank.
+				if ( ! replacing && isNewModal ) {
+					// Closing passes an event, applying passes the starter.
+					startedFrom(
+						starter?.name ? `template:${ starter.name }` : 'blank'
+					);
+				}
 			} }
 		/>
 	) : null;

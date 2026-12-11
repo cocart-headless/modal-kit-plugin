@@ -47,6 +47,7 @@ import { isAvailable, registeredPanels } from './panels';
 import { ProColumns } from './panels/pro';
 import SetupPanel, { ProBadge } from './panels/setup';
 import { registeredTiles } from './tiles';
+import DashboardGuide from './guide';
 import Milestone from './milestone';
 
 const FOREVER = 4102444800; // 2100-01-01.
@@ -949,6 +950,7 @@ export default function App() {
 					<LayoutOptions { ...optionsProps } asSheet />
 				</Modal>
 			) }
+			<DashboardGuide enabled={ data.guides } asked={ data.openGuide } />
 			<PauseBanner state={ pause } onChange={ setPause } />
 			<Milestone milestone={ data.milestone } />
 			{ saveError && (

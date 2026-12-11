@@ -112,3 +112,46 @@ delete_metadata( 'user', 0, 'modal_kit_dismissed', '', true );
 delete_metadata( 'user', 0, 'modal_kit_dashboard', '', true );
 delete_metadata( 'user', 0, 'modal_kit_milestones', '', true );
 delete_metadata( 'user', 0, 'modal_kit_widget', '', true );
+
+/**
+ * Takes Modal Kit's guides out of each person's saved editor preferences
+ * (one meta row per site, as WordPress keys it by the site's table prefix).
+ *
+ * @return void
+ */
+function modal_kit_uninstall_preferences() {
+	global $wpdb;
+
+	$key   = $wpdb->get_blog_prefix() . 'persisted_preferences';
+	$users = get_users(
+		array(
+			'meta_key' => $key, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Once, on uninstall.
+			'fields'   => 'ID',
+			'number'   => -1,
+		)
+	);
+
+	foreach ( $users as $user_id ) {
+		$preferences = get_user_meta( (int) $user_id, $key, true );
+
+		if ( is_array( $preferences ) && isset( $preferences['modal-kit'] ) ) {
+			unset( $preferences['modal-kit'] );
+			update_user_meta( (int) $user_id, $key, $preferences );
+		}
+	}
+}
+
+if ( is_multisite() ) {
+	foreach ( get_sites(
+		array(
+			'fields' => 'ids',
+			'number' => 0,
+		)
+	) as $modal_kit_site ) {
+		switch_to_blog( $modal_kit_site );
+		modal_kit_uninstall_preferences();
+		restore_current_blog();
+	}
+} else {
+	modal_kit_uninstall_preferences();
+}

@@ -1,11 +1,13 @@
 /**
  * Dashboard: what feeds the Dashboard page (usage counts and the problem
- * checks behind Needs a look), milestones, and the widget on the WordPress
- * Dashboard.
+ * checks behind Needs a look), milestones and guides, and the widget on the
+ * WordPress Dashboard.
  */
 import { __ } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
+import { useDispatch } from '@wordpress/data';
 import { useState } from '@wordpress/element';
+import { store as preferencesStore } from '@wordpress/preferences';
 import {
 	Button,
 	CheckboxControl,
@@ -18,16 +20,41 @@ import { applyFilters } from '@wordpress/hooks';
 import { Choices, Help, Row, Section, useSettingsTab } from './components';
 
 /**
- * Milestones: a switch for the site, and a button that acts at once for the
- * person using it.
+ * Each person's guides, in their WordPress preferences. Add-ons add their
+ * own keys through the JS filter `modalKit.guides`.
+ *
+ * @return {string[]} Preference keys in the modal-kit scope.
+ */
+function guideKeys() {
+	return applyFilters( 'modalKit.guides', [
+		'dashboardGuide',
+		'editorGuide',
+	] );
+}
+
+/**
+ * Milestones and guides: two switches for the site, and two buttons that act
+ * at once for the person using them.
  *
  * @param {Object}                                    props        Props.
  * @param {(status: string, message: string) => void} props.notify Shows a message.
  * @return {Element} Card.
  */
-function Milestones( { notify } ) {
+function MilestonesAndGuides( { notify } ) {
 	const [ settings, update ] = useSettingsTab( 'dashboard_settings' );
+	const { set } = useDispatch( preferencesStore );
 	const [ resetting, setResetting ] = useState( false );
+
+	const showAgain = () => {
+		guideKeys().forEach( ( key ) => set( 'modal-kit', key, false ) );
+		notify(
+			'success',
+			__(
+				'Your guides will show again the next time you open the Dashboard or start a modal.',
+				'modal-kit'
+			)
+		);
+	};
 
 	const resetPanels = async () => {
 		setResetting( true );
@@ -54,7 +81,7 @@ function Milestones( { notify } ) {
 	return (
 		<Section
 			id="modal-kit-card-milestones"
-			title={ __( 'Milestones', 'modal-kit' ) }
+			title={ __( 'Milestones and guides', 'modal-kit' ) }
 			isNew
 		>
 			<Row
@@ -73,10 +100,35 @@ function Milestones( { notify } ) {
 				/>
 			</Row>
 			<Row
+				label={ __( 'Guides', 'modal-kit' ) }
+				anchor="modal-kit-row-guides"
+			>
+				<ToggleControl
+					__nextHasNoMarginBottom
+					label={ __(
+						'Show short guides the first time',
+						'modal-kit'
+					) }
+					help={ __(
+						'On someone’s first visit to the Dashboard, and the first time they start a modal from a template or blank.',
+						'modal-kit'
+					) }
+					checked={ !! settings.guides }
+					onChange={ ( guides ) => update( { guides } ) }
+				/>
+			</Row>
+			<Row
 				label={ __( 'Just for you', 'modal-kit' ) }
-				anchor="modal-kit-row-dashboard-reset"
+				anchor="modal-kit-row-guides-reset"
 			>
 				<div className="modal-kit-row__buttons">
+					<Button
+						variant="secondary"
+						onClick={ showAgain }
+						__next40pxDefaultSize
+					>
+						{ __( 'Show my guides again', 'modal-kit' ) }
+					</Button>
 					<Button
 						variant="secondary"
 						onClick={ resetPanels }
@@ -90,7 +142,7 @@ function Milestones( { notify } ) {
 				</div>
 				<Help>
 					{ __(
-						'This acts straight away and changes only what you see.',
+						'These act straight away and change only what you see.',
 						'modal-kit'
 					) }
 				</Help>
@@ -376,7 +428,7 @@ export default function Dashboard( { notify } ) {
 		<>
 			{ usageCard }
 			<ProblemChecks />
-			<Milestones notify={ notify } />
+			<MilestonesAndGuides notify={ notify } />
 			<WidgetCard />
 		</>
 	);

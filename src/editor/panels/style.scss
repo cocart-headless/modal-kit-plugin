@@ -1,6 +1,8 @@
 /**
- * Modal sidebar panels. wp-admin chrome.
+ * Modal sidebar panels and the editor guide. wp-admin chrome.
  */
+
+@use "../../components/guide/style" as guide;
 
 .modal-kit-panel {
 
