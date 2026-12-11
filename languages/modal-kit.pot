@@ -2,20 +2,21 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Modal Kit 1.0.2\n"
+"Project-Id-Version: Modal Kit 1.1.0\n"
 "Report-Msgid-Bugs-To: https://modalkitwp.com/support/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T02:06:07+00:00\n"
+"POT-Creation-Date: 2026-12-10T22:17:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: modal-kit\n"
 
 #. Plugin Name of the plugin
 #: modal-kit.php
+#: includes/Usage.php:322
 msgid "Modal Kit"
 msgstr ""
 
@@ -36,15 +37,69 @@ msgid "CoCart Headless, LLC"
 msgstr ""
 
 #: build/blocks/modal/render.php:33
-#: includes/Render.php:282
+#: includes/Render.php:310
 msgid "Pause"
 msgstr ""
 
+#. translators: %s: role name.
+#: includes/Access.php:385
+#, php-format
+msgid "Modal Kit can’t change the %s role here."
+msgstr ""
+
+#: includes/Access.php:419
+msgid "That would stop you changing these settings. Keep “Change settings” for one of your roles, or ask an administrator."
+msgstr ""
+
 #: includes/Accessibility.php:41
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 #: build/blocks/modal/index.js:24
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Close"
+msgstr ""
+
+#. translators: %s: a newsletter plugin's name, such as MailPoet.
+#: includes/Admin/FirstModal.php:195
+#, php-format
+msgid "We found %s, so we’d start with a newsletter sign-up. It uses your theme’s colors and fonts."
+msgstr ""
+
+#. translators: %s: a shop plugin's name, such as WooCommerce.
+#: includes/Admin/FirstModal.php:200
+#, php-format
+msgid "We found %s, so we’d start with a promotion. It uses your theme’s colors and fonts."
+msgstr ""
+
+#: includes/Admin/FirstModal.php:204
+msgid "We’d start with a newsletter sign-up. It uses your theme’s colors and fonts."
+msgstr ""
+
+#: includes/Admin/FirstModal.php:208
+msgid "We’d start with a promotion. It uses your theme’s colors and fonts."
+msgstr ""
+
+#: includes/Admin/FirstModal.php:211
+msgid "We’d start with an announcement. It uses your theme’s colors and fonts."
+msgstr ""
+
+#: includes/Admin/FirstModal.php:241
+msgid "Your first modal, picked for your site"
+msgstr ""
+
+#: includes/Admin/FirstModal.php:256
+msgid "Use this template"
+msgstr ""
+
+#: includes/Admin/FirstModal.php:258
+msgid "Browse all templates"
+msgstr ""
+
+#: includes/Admin/FirstModal.php:259
+#: includes/Dashboard/Page.php:541
+#: build/admin/wizard.js:2
+#: build/editor/index.js:5
+msgid "Start blank"
 msgstr ""
 
 #: includes/Admin/ModalList.php:56
@@ -52,14 +107,16 @@ msgid "Title"
 msgstr ""
 
 #: includes/Admin/ModalList.php:57
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
+#: build/admin/settings.js:54
 #: build/blocks/modal/index.js:24
 msgid "Layout"
 msgstr ""
 
 #: includes/Admin/ModalList.php:58
-#: build/editor/index.js:8
-#: build/editor/index.js:9
+#: build/editor/index.js:10
+#: build/editor/index.js:11
 msgid "Triggers"
 msgstr ""
 
@@ -82,180 +139,195 @@ msgid "Show “%s” on the site"
 msgstr ""
 
 #: includes/Admin/ModalList.php:132
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:11
 #: build/admin/wizard.js:1
-#: build/editor/index.js:1
+#: build/blocks/modal/index.js:22
+#: build/editor/index.js:2
+#: build/editor/index.js:6
 msgid "Centered"
 msgstr ""
 
 #: includes/Admin/ModalList.php:133
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:11
 #: build/admin/wizard.js:1
 #: build/blocks/modal/index.js:22
-#: build/editor/index.js:1
+#: build/editor/index.js:2
+#: build/editor/index.js:6
 msgid "Corner"
 msgstr ""
 
 #: includes/Admin/ModalList.php:134
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:11
 #: build/admin/wizard.js:1
 #: build/blocks/modal/index.js:22
-#: build/editor/index.js:1
 #: build/editor/index.js:2
 msgid "Bar"
 msgstr ""
 
 #: includes/Admin/ModalList.php:135
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 #: build/admin/wizard.js:1
-#: build/editor/index.js:1
 msgid "Full-screen"
 msgstr ""
 
 #: includes/Admin/ModalList.php:136
-#: build/admin/settings.js:7
+#: includes/Dashboard/Page.php:706
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:11
 #: build/admin/wizard.js:1
 #: build/blocks/modal/index.js:22
-#: build/editor/index.js:1
+#: build/editor/index.js:2
+#: build/editor/index.js:6
 msgid "Drawer"
 msgstr ""
 
 #: includes/Admin/ModalList.php:137
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:11
 #: build/admin/wizard.js:1
 #: build/blocks/modal/index.js:22
-#: build/editor/index.js:1
+#: build/editor/index.js:2
 msgid "Split"
 msgstr ""
 
 #: includes/Admin/ModalList.php:138
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:11
 #: build/admin/wizard.js:1
 #: build/blocks/modal/index.js:22
-#: build/editor/index.js:1
+#: build/editor/index.js:2
+#: build/editor/index.js:6
 msgid "Sheet"
 msgstr ""
 
 #: includes/Admin/ModalList.php:139
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:11
 #: build/admin/wizard.js:1
 #: build/blocks/modal/index.js:22
-#: build/editor/index.js:1
+#: build/editor/index.js:2
 msgid "Inline"
 msgstr ""
 
 #: includes/Admin/ModalList.php:140
 #: includes/Patterns.php:33
-#: includes/Render.php:284
+#: includes/Render.php:312
 #: includes/VideoLinks.php:143
+#: build/admin/settings.js:11
 #: build/admin/wizard.js:1
 #: build/blocks/modal/index.js:22
-#: build/editor/index.js:1
 #: build/editor/index.js:2
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Video"
 msgstr ""
 
-#: includes/Admin/ModalList.php:166
+#. translators: %s: link anchor, e.g. #modal-hours.
+#: includes/Admin/ModalList.php:164
+#, php-format
+msgid "Click #%s"
+msgstr ""
+
+#: includes/Admin/ModalList.php:183
 msgid "Page load"
 msgstr ""
 
 #. translators: %d: seconds.
-#: includes/Admin/ModalList.php:168
+#: includes/Admin/ModalList.php:185
 #, php-format
 msgid "Page load + %ds"
 msgstr ""
 
 #. translators: %d: percent.
-#: includes/Admin/ModalList.php:172
+#: includes/Admin/ModalList.php:189
 #, php-format
 msgid "Scroll %d%%"
 msgstr ""
 
-#: includes/Admin/ModalList.php:175
-#: build/editor/index.js:8
+#: includes/Admin/ModalList.php:192
+#: build/editor/index.js:6
+#: build/editor/index.js:10
 msgid "Leaving the page"
 msgstr ""
 
 #. translators: %d: seconds.
-#: includes/Admin/ModalList.php:179
+#: includes/Admin/ModalList.php:196
 #, php-format
 msgid "Time on site %ds"
 msgstr ""
 
 #. translators: %d: seconds.
-#: includes/Admin/ModalList.php:183
+#: includes/Admin/ModalList.php:200
 #, php-format
 msgid "Inactivity %ds"
 msgstr ""
 
 #. translators: %s: query or hash.
-#: includes/Admin/ModalList.php:187
+#: includes/Admin/ModalList.php:204
 #, php-format
 msgid "URL %s"
 msgstr ""
 
 #. translators: %s: element anchor.
-#: includes/Admin/ModalList.php:191
+#: includes/Admin/ModalList.php:208
 #, php-format
 msgid "Element in view #%s"
 msgstr ""
 
-#. translators: %s: link anchor, e.g. #modal-hours.
-#: includes/Admin/ModalList.php:198
-#, php-format
-msgid "Click #%s"
-msgstr ""
-
-#: includes/Admin/ModalList.php:215
+#: includes/Admin/ModalList.php:228
 msgid "Home"
 msgstr ""
 
-#: includes/Admin/ModalList.php:222
+#: includes/Admin/ModalList.php:235
 msgid "(private page)"
 msgstr ""
 
-#: includes/Admin/ModalList.php:226
+#: includes/Admin/ModalList.php:239
 msgid "(deleted page)"
 msgstr ""
 
-#: includes/Admin/ModalList.php:236
-#: build/editor/index.js:10
+#: includes/Admin/ModalList.php:249
+#: build/editor/index.js:12
 msgid "Entire site"
 msgstr ""
 
-#: includes/Admin/ModalList.php:247
+#: includes/Admin/ModalList.php:260
 msgid "No pages yet"
 msgstr ""
 
 #. translators: 1: where it shows, 2: excluded paths.
-#: includes/Admin/ModalList.php:252
+#: includes/Admin/ModalList.php:265
 #, php-format
 msgid "%1$s, except %2$s"
 msgstr ""
 
-#: includes/Admin/ModalList.php:284
-#: build/admin/settings.js:30
-#: build/admin/settings.js:32
+#: includes/Admin/ModalList.php:297
+#: build/admin/settings-classic.js:30
+#: build/admin/settings-classic.js:32
+#: build/admin/settings.js:41
+#: build/admin/settings.js:43
 msgid "Duplicate"
 msgstr ""
 
-#: includes/Admin/ModalList.php:293
+#: includes/Admin/ModalList.php:306
 msgid "Copy link"
 msgstr ""
 
 #. translators: %s: start date.
-#: includes/Admin/ModalList.php:317
+#: includes/Admin/ModalList.php:330
 #, php-format
 msgid "Scheduled · starts %s"
 msgstr ""
 
-#: includes/Admin/ModalList.php:321
+#: includes/Admin/ModalList.php:334
+#: build/admin/dashboard.js:41
 msgid "Off"
 msgstr ""
 
 #. translators: %s: count.
-#: includes/Admin/ModalList.php:380
+#: includes/Admin/ModalList.php:393
 #, php-format
 msgid "Active <span class=\"count\">(%s)</span>"
 msgid_plural "Active <span class=\"count\">(%s)</span>"
@@ -263,40 +335,689 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: count.
-#: includes/Admin/ModalList.php:382
+#: includes/Admin/ModalList.php:395
 #, php-format
 msgid "Scheduled <span class=\"count\">(%s)</span>"
 msgid_plural "Scheduled <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/ModalList.php:440
+#: includes/Admin/ModalList.php:453
 msgid "You can’t duplicate this modal."
 msgstr ""
 
 #. translators: %s: modal title.
-#: includes/Admin/ModalList.php:448
+#: includes/Admin/ModalList.php:461
 #, php-format
 msgid "%s (copy)"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:70
+#: includes/Admin/SettingsPage.php:124
 msgid "Modal Kit Settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:71
-#: includes/Admin/SettingsPage.php:86
-#: includes/Admin/SettingsPage.php:99
+#: includes/Admin/SettingsPage.php:125
+#: includes/Admin/SettingsPage.php:142
+#: includes/Admin/SettingsPage.php:151
+#: includes/Admin/SettingsPage.php:170
+#: build/admin/dashboard.js:45
+#: build/admin/dashboard.js:60
+#: build/admin/settings.js:55
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:87
+#: includes/Admin/SettingsPage.php:143
+#: includes/Admin/SettingsPage.php:152
+#: includes/Dashboard/Page.php:276
+#: includes/Dashboard/Page.php:402
 #: includes/Wizard.php:124
+#: build/admin/settings.js:8
 msgid "Loading…"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:153
+msgid "The Settings page didn’t load."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:155
+#: build/admin/settings.js:55
+msgid "Open the classic Settings page"
+msgstr ""
+
+#: includes/Dashboard/Data.php:478
+#: build/editor/index.js:6
+msgid "Click a link"
+msgstr ""
+
+#. translators: 1: first trigger, 2: how many more.
+#: includes/Dashboard/Data.php:482
+#, php-format
+msgid "%1$s +%2$d"
+msgstr ""
+
+#: includes/Dashboard/Page.php:137
+msgid "Modal Kit Dashboard"
+msgstr ""
+
+#: includes/Dashboard/Page.php:138
+#: includes/Dashboard/Page.php:304
+#: build/admin/settings.js:54
+msgid "Dashboard"
+msgstr ""
+
+#: includes/Dashboard/Page.php:166
+#: includes/Dashboard/Page.php:353
+#: includes/Dashboard/Page.php:393
+#: build/admin/dashboard.js:9
+#: build/admin/pro-preview.js:6
+msgid "Results"
+msgstr ""
+
+#: includes/Dashboard/Page.php:167
+#: includes/Dashboard/Page.php:394
+#: build/admin/pro-preview.js:10
+msgid "A/B Tests"
+msgstr ""
+
+#: includes/Dashboard/Page.php:168
+#: includes/Dashboard/Page.php:395
+#: build/admin/pro-preview.js:10
+msgid "Submissions"
+msgstr ""
+
+#: includes/Dashboard/Page.php:179
+#: build/admin/dashboard.js:7
+#: build/admin/pro-preview.js:1
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
+msgid "Pro"
+msgstr ""
+
+#: includes/Dashboard/Page.php:307
+#: includes/Dashboard/Widget.php:289
+#: includes/PostType.php:133
+#: includes/PostType.php:134
+msgid "Add New Modal"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: includes/Dashboard/Page.php:351
+#: build/admin/dashboard.js:8
+#, php-format,js-format
+msgid "Welcome to %s"
+msgstr ""
+
+#: includes/Dashboard/Page.php:354
+#: includes/Dashboard/Panels.php:55
+#: build/admin/dashboard.js:45
+#: build/admin/dashboard.js:51
+#: build/admin/dashboard.js:60
+msgid "Your setup"
+msgstr ""
+
+#: includes/Dashboard/Page.php:360
+#: build/admin/dashboard.js:61
+msgid "The Dashboard didn’t load."
+msgstr ""
+
+#: includes/Dashboard/Page.php:362
+#: build/admin/dashboard.js:61
+msgid "Open All Modals"
+msgstr ""
+
+#: includes/Dashboard/Page.php:503
+#: includes/Dashboard/Page.php:510
+msgid "Run setup"
+msgstr ""
+
+#. translators: 1: theme name, 2: style name, 3: frequency, e.g. "at most 1 automatic open per page".
+#: includes/Dashboard/Page.php:506
+#, php-format
+msgid "Theme %1$s detected · style %2$s · %3$s"
+msgstr ""
+
+#: includes/Dashboard/Page.php:507
+msgid "Pick a style and how often modals may open. It takes a minute."
+msgstr ""
+
+#: includes/Dashboard/Page.php:518
+msgid "Choose a default style"
+msgstr ""
+
+#. translators: %s: style name.
+#: includes/Dashboard/Page.php:521
+#, php-format
+msgid "%s. New modals start with it."
+msgstr ""
+
+#: includes/Dashboard/Page.php:522
+msgid "New modals start with it. You can change any modal’s style later."
+msgstr ""
+
+#: includes/Dashboard/Page.php:525
+msgid "Choose a style"
+msgstr ""
+
+#: includes/Dashboard/Page.php:533
+#: build/admin/wizard.js:2
+msgid "Create your first modal"
+msgstr ""
+
+#: includes/Dashboard/Page.php:534
+msgid "Start from a template made for your theme, or a blank modal."
+msgstr ""
+
+#: includes/Dashboard/Page.php:537
+msgid "Browse templates"
+msgstr ""
+
+#: includes/Dashboard/Page.php:549
+msgid "Choose when and where it opens"
+msgstr ""
+
+#: includes/Dashboard/Page.php:550
+msgid "Pick a trigger and the pages it shows on."
+msgstr ""
+
+#: includes/Dashboard/Page.php:553
+#: includes/Dashboard/Page.php:565
+msgid "Open your modal"
+msgstr ""
+
+#: includes/Dashboard/Page.php:561
+#: build/editor/index.js:6
+msgid "Publish"
+msgstr ""
+
+#: includes/Dashboard/Page.php:562
+msgid "Nothing shows to visitors until you publish."
+msgstr ""
+
+#: includes/Dashboard/Page.php:593
+#: build/admin/settings-classic.js:5
+#: build/admin/settings-classic.js:34
+#: build/admin/settings.js:12
+#: build/admin/settings.js:45
+#: build/admin/wizard.js:1
+#: build/blocks/modal/index.js:17
+msgid "Native"
+msgstr ""
+
+#: includes/Dashboard/Page.php:594
+#: build/admin/settings-classic.js:5
+#: build/admin/settings-classic.js:34
+#: build/admin/settings.js:12
+#: build/admin/settings.js:45
+#: build/admin/wizard.js:1
+#: build/blocks/modal/index.js:17
+msgid "Soft"
+msgstr ""
+
+#: includes/Dashboard/Page.php:595
+#: build/admin/settings-classic.js:5
+#: build/admin/settings-classic.js:34
+#: build/admin/settings.js:12
+#: build/admin/settings.js:45
+#: build/admin/wizard.js:1
+#: build/blocks/modal/index.js:17
+msgid "Editorial"
+msgstr ""
+
+#: includes/Dashboard/Page.php:616
+msgid "No limit on automatic opens"
+msgstr ""
+
+#: includes/Dashboard/Page.php:616
+msgid "no limit on automatic opens"
+msgstr ""
+
+#. translators: %d: number of modals.
+#: includes/Dashboard/Page.php:621
+#, php-format
+msgid "At most %d modal opens by itself per page"
+msgid_plural "At most %d modals open by themselves per page"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of modals.
+#: includes/Dashboard/Page.php:623
+#, php-format
+msgid "at most %d modal opens by itself per page"
+msgid_plural "at most %d modals open by themselves per page"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Dashboard/Page.php:639
+msgid "Focus on the heading"
+msgstr ""
+
+#: includes/Dashboard/Page.php:640
+msgid "Focus on the first field"
+msgstr ""
+
+#: includes/Dashboard/Page.php:641
+msgid "Focus on the first button"
+msgstr ""
+
+#: includes/Dashboard/Page.php:642
+msgid "Focus on the close button"
+msgstr ""
+
+#: includes/Dashboard/Page.php:648
+msgid "page behind can’t be reached"
+msgstr ""
+
+#: includes/Dashboard/Page.php:651
+msgid "reduced motion gets a fade"
+msgstr ""
+
+#: includes/Dashboard/Page.php:651
+msgid "no motion when reduced motion is asked for"
+msgstr ""
+
+#: includes/Dashboard/Page.php:657
+#: build/admin/settings-classic.js:3
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
+#: build/blocks/modal/index.js:22
+msgid "Theme"
+msgstr ""
+
+#: includes/Dashboard/Page.php:658
+msgid "block theme"
+msgstr ""
+
+#: includes/Dashboard/Page.php:658
+msgid "classic theme"
+msgstr ""
+
+#: includes/Dashboard/Page.php:663
+msgid "Default style"
+msgstr ""
+
+#: includes/Dashboard/Page.php:665
+msgid "Change"
+msgstr ""
+
+#: includes/Dashboard/Page.php:671
+#: build/editor/index.js:12
+msgid "Frequency"
+msgstr ""
+
+#: includes/Dashboard/Page.php:677
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
+#: build/editor/index.js:12
+msgid "Accessibility"
+msgstr ""
+
+#: includes/Dashboard/Page.php:687
+#: build/admin/wizard.js:1
+msgid "WooCommerce"
+msgstr ""
+
+#: includes/Dashboard/Page.php:688
+msgid "Detected · Woo templates are in Pro"
+msgstr ""
+
+#: includes/Dashboard/Page.php:703
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
+#: build/blocks/modal/index.js:22
+msgid "Centered dialog"
+msgstr ""
+
+#: includes/Dashboard/Page.php:704
+msgid "Split image"
+msgstr ""
+
+#: includes/Dashboard/Page.php:705
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:11
+#: build/admin/settings.js:14
+#: build/blocks/modal/index.js:22
+#: build/editor/index.js:2
+msgid "Full screen"
+msgstr ""
+
+#: includes/Dashboard/Panels.php:30
+#: build/admin/dashboard.js:42
+#: build/admin/dashboard.js:51
+#: build/admin/dashboard.js:56
+msgid "Summary tiles"
+msgstr ""
+
+#: includes/Dashboard/Panels.php:35
+#: build/admin/dashboard.js:42
+#: build/admin/dashboard.js:51
+msgid "Needs a look"
+msgstr ""
+
+#: includes/Dashboard/Panels.php:40
+#: build/admin/dashboard.js:42
+#: build/admin/dashboard.js:51
+msgid "Your modals"
+msgstr ""
+
+#: includes/Dashboard/Panels.php:45
+#: build/admin/dashboard.js:45
+msgid "Coming up"
+msgstr ""
+
+#: includes/Dashboard/Panels.php:50
+#: build/admin/dashboard.js:45
+msgid "Where they’re seen"
+msgstr ""
+
+#: includes/Dashboard/Panels.php:60
+#: build/admin/dashboard.js:45
+msgid "Pro note"
+msgstr ""
+
+#: includes/Dashboard/Widget.php:209
+msgid "live · paused"
+msgstr ""
+
+#: includes/Dashboard/Widget.php:209
+msgid "live"
+msgstr ""
+
+#: includes/Dashboard/Widget.php:213
+msgid "shown this week"
+msgstr ""
+
+#: includes/Dashboard/Widget.php:217
+msgid "click rate"
+msgstr ""
+
+#: includes/Dashboard/Widget.php:239
+msgid "Counting is off, so these numbers don’t grow."
+msgstr ""
+
+#: includes/Dashboard/Widget.php:242
+msgid "Turn it on"
+msgstr ""
+
+#: includes/Dashboard/Widget.php:248
+msgid "Top this week:"
+msgstr ""
+
+#. translators: %d: number of problems.
+#: includes/Dashboard/Widget.php:281
+#, php-format
+msgid "%d problem needs a look"
+msgid_plural "%d problems need a look"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Dashboard/Widget.php:286
+msgid "Open Dashboard"
+msgstr ""
+
+#: includes/Health/Checks/BrokenLink.php:46
+msgid "Broken links"
+msgstr ""
+
+#. translators: %s: modal title.
+#: includes/Health/Checks/BrokenLink.php:187
+#, php-format
+msgid "Broken link in %s"
+msgstr ""
+
+#. translators: %s: site path, e.g. /visit-2024/.
+#: includes/Health/Checks/BrokenLink.php:189
+#, php-format
+msgid "A link to %s now returns “Page not found”."
+msgstr ""
+
+#: includes/Health/Checks/BrokenLink.php:193
+msgid "Edit the link"
+msgstr ""
+
+#: includes/Health/Checks/BrokenLink.php:198
+msgid "Ignore"
+msgstr ""
+
+#: includes/Health/Checks/BrokenLink.php:211
+#: includes/Health/Checks/BrokenLink.php:222
+msgid "A broken link is fixed in the modal itself."
+msgstr ""
+
+#: includes/Health/Checks/Overlap.php:43
+msgid "Overlapping modals"
+msgstr ""
+
+#. translators: %s: where, e.g. "on the homepage".
+#: includes/Health/Checks/Overlap.php:122
+#, php-format
+msgid "Two modals open by themselves %s"
+msgstr ""
+
+#. translators: 1: number of modals, 2: where, e.g. "on the homepage".
+#: includes/Health/Checks/Overlap.php:124
+#, php-format
+msgid "%1$d modals open by themselves %2$s"
+msgstr ""
+
+#. translators: %d: number of modals.
+#: includes/Health/Checks/Overlap.php:128
+#: build/admin/dashboard.js:20
+#, php-format,js-format
+msgid "only %d modal opens by itself per page"
+msgid_plural "only %d modals open by themselves per page"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: two modal names, 2: "only 1 modal opens by itself per page".
+#: includes/Health/Checks/Overlap.php:135
+#, php-format
+msgid "%1$s both wait to open there, but %2$s, so whichever opens first can keep the other from ever appearing."
+msgstr ""
+
+#. translators: 1: two modal names, 2: "only 1 modal opens by itself per page".
+#: includes/Health/Checks/Overlap.php:137
+#, php-format
+msgid "%1$s both wait to open there, but %2$s, so whichever opens first holds the other back until a later page."
+msgstr ""
+
+#. translators: 1: modal names, 2: "only 2 modals open by themselves per page".
+#: includes/Health/Checks/Overlap.php:141
+#, php-format
+msgid "%1$s all wait to open there, but %2$s, so whichever open first can keep the others from ever appearing."
+msgstr ""
+
+#. translators: 1: modal names, 2: "only 2 modals open by themselves per page".
+#: includes/Health/Checks/Overlap.php:143
+#, php-format
+msgid "%1$s all wait to open there, but %2$s, so whichever open first hold the others back until a later page."
+msgstr ""
+
+#. translators: %s: modal title.
+#: includes/Health/Checks/Overlap.php:155
+#: build/admin/dashboard.js:27
+#, php-format,js-format
+msgid "Let %s show too"
+msgstr ""
+
+#. translators: %s: modal title.
+#: includes/Health/Checks/Overlap.php:162
+#: build/admin/dashboard.js:28
+#, php-format,js-format
+msgid "Edit where %s shows"
+msgstr ""
+
+#: includes/Health/Checks/Overlap.php:169
+#: build/admin/dashboard.js:31
+msgid "Bars, corners and inline modals can be allowed alongside other modals, because they don’t cover the page."
+msgstr ""
+
+#: includes/Health/Checks/Overlap.php:184
+msgid "None of these modals can show alongside the others."
+msgstr ""
+
+#: includes/Health/Checks/Overlap.php:188
+msgid "You can’t edit that modal."
+msgstr ""
+
+#: includes/Health/Checks/Overlap.php:209
+#: includes/Health/Checks/ThemeClash.php:195
+#: includes/Health/Checks/TriggerNeverFires.php:251
+#: includes/Health/Checks/TriggerNeverFires.php:286
+msgid "That modal no longer exists."
+msgstr ""
+
+#. translators: %s: modal title.
+#: includes/Health/Checks/Overlap.php:228
+#, php-format
+msgid "%s now shows alongside other modals."
+msgstr ""
+
+#: includes/Health/Checks/ThemeClash.php:53
+msgid "Theme restyles buttons"
+msgstr ""
+
+#. translators: %s: modal title.
+#: includes/Health/Checks/ThemeClash.php:135
+#, php-format
+msgid "Your theme restyles the buttons in %s"
+msgstr ""
+
+#. translators: %s: theme name.
+#: includes/Health/Checks/ThemeClash.php:138
+#, php-format
+msgid "%s’s button styles are overriding the modal’s, so its buttons don’t look like the style you picked."
+msgstr ""
+
+#: includes/Health/Checks/ThemeClash.php:141
+msgid "Checked when you preview a modal."
+msgstr ""
+
+#: includes/Health/Checks/ThemeClash.php:145
+msgid "Keep the modal’s style"
+msgstr ""
+
+#: includes/Health/Checks/ThemeClash.php:149
+msgid "Show me"
+msgstr ""
+
+#. translators: %s: modal title.
+#: includes/Health/Checks/ThemeClash.php:225
+#, php-format
+msgid "The buttons in %s now keep the modal’s style."
+msgstr ""
+
+#: includes/Health/Checks/TriggerNeverFires.php:58
+msgid "Trigger never fires"
+msgstr ""
+
+#. translators: %s: modal title.
+#: includes/Health/Checks/TriggerNeverFires.php:201
+#, php-format
+msgid "%s never opens"
+msgstr ""
+
+#. translators: 1: trigger, e.g. "Scroll 50%", 2: number of page views, 3: number of days.
+#: includes/Health/Checks/TriggerNeverFires.php:205
+#, php-format
+msgid "Its trigger (%1$s) was waiting on %2$s page views in the last %3$d day, and it opened on none of them."
+msgid_plural "Its trigger (%1$s) was waiting on %2$s page views in the last %3$d days, and it opened on none of them."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of page views, 2: number of days.
+#: includes/Health/Checks/TriggerNeverFires.php:217
+#, php-format
+msgid "It was waiting to open on %1$s page views in the last %2$d day, and it opened on none of them."
+msgid_plural "It was waiting to open on %1$s page views in the last %2$d days, and it opened on none of them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Health/Checks/TriggerNeverFires.php:229
+msgid "Open after 5 seconds instead"
+msgstr ""
+
+#: includes/Health/Checks/TriggerNeverFires.php:233
+msgid "Edit triggers"
+msgstr ""
+
+#. translators: %s: modal title.
+#: includes/Health/Checks/TriggerNeverFires.php:314
+#, php-format
+msgid "%s now opens 5 seconds after the page loads."
+msgstr ""
+
+#: includes/Health/Overlaps.php:93
+#: includes/Health/Overlaps.php:167
+msgid "on the homepage"
+msgstr ""
+
+#. translators: %s: page title.
+#. translators: %s: site path, e.g. /contact/.
+#: includes/Health/Overlaps.php:144
+#: includes/Health/Overlaps.php:167
+#, php-format
+msgid "on %s"
+msgstr ""
+
+#. translators: %s: site path, e.g. /shop/.
+#: includes/Health/Overlaps.php:166
+#, php-format
+msgid "under %s"
+msgstr ""
+
+#: includes/Health/Overlaps.php:264
+msgid "on the same pages"
+msgstr ""
+
+#: includes/Health/Overlaps.php:268
+msgid "on every page"
+msgstr ""
+
+#: includes/Health/Runner.php:381
+msgid "A fix can be undone for a day. Change the modal itself instead."
+msgstr ""
+
+#: includes/Health/Runner.php:445
+msgid "That problem is no longer listed. Check again to see what’s left."
+msgstr ""
+
+#: includes/Health/Runner.php:454
+msgid "You can’t change that modal."
+msgstr ""
+
+#: includes/Milestones.php:241
+msgid "Your first modal is live"
+msgstr ""
+
+#. translators: %s: modal title.
+#: includes/Milestones.php:243
+#, php-format
+msgid "%s is published. Its numbers appear here once visitors see it."
+msgstr ""
+
+#: includes/Milestones.php:245
+msgid "View it on your site"
+msgstr ""
+
+#. translators: 1: modal title, 2: number of views, e.g. 1,000.
+#: includes/Milestones.php:255
+#, php-format
+msgid "%1$s passed %2$s views"
+msgstr ""
+
+#. translators: %s: percentage, e.g. 7.4%.
+#: includes/Milestones.php:258
+#, php-format
+msgid "Visitors clicked one of its buttons %s of the times it showed."
+msgstr ""
+
+#: includes/Milestones.php:261
+msgid "See this modal"
 msgstr ""
 
 #: includes/Patterns.php:29
 #: patterns/monthly-letter.php:25
+#: build/admin/dashboard.js:51
 #: build/admin/wizard.js:1
 msgid "Newsletter"
 msgstr ""
@@ -311,7 +1032,122 @@ msgid "Announcement"
 msgstr ""
 
 #: includes/Patterns.php:32
+#: build/admin/pro-preview.js:1
 msgid "Exit offer"
+msgstr ""
+
+#: includes/Pause.php:117
+msgid "Choose a time to resume that’s still to come."
+msgstr ""
+
+#. translators: %s: time, e.g. 18:00.
+#: includes/Pause.php:276
+#, php-format
+msgid "today at %s"
+msgstr ""
+
+#. translators: %s: time, e.g. 09:00.
+#: includes/Pause.php:281
+#, php-format
+msgid "tomorrow at %s"
+msgstr ""
+
+#. translators: %s: time, e.g. 09:00.
+#: includes/Pause.php:286
+#, php-format
+msgid "yesterday at %s"
+msgstr ""
+
+#. translators: 1: date, e.g. Dec 5, 2: time, e.g. 18:00.
+#: includes/Pause.php:290
+#, php-format
+msgid "%1$s at %2$s"
+msgstr ""
+
+#. translators: 1: date, e.g. Dec 5, 2: time, e.g. 18:00.
+#: includes/Pause.php:290
+msgid "M j"
+msgstr ""
+
+#. translators: %s: time, e.g. 18:00.
+#: includes/Pause.php:372
+#, php-format
+msgid "Today %s"
+msgstr ""
+
+#. translators: %s: time, e.g. 09:00.
+#: includes/Pause.php:377
+#, php-format
+msgid "Tomorrow %s"
+msgstr ""
+
+#. translators: 1: day and date, e.g. Thu, Dec 11, 2: time, e.g. 09:00.
+#. translators: 1: device, e.g. Mobile, 2: number.
+#. translators: 1: device, e.g. Mobile, 2: share, e.g. 68%.
+#: includes/Pause.php:381
+#: build/admin/dashboard.js:32
+#: build/admin/dashboard.js:35
+#, php-format,js-format
+msgid "%1$s %2$s"
+msgstr ""
+
+#. translators: 1: day and date, e.g. Thu, Dec 11, 2: time, e.g. 09:00.
+#: includes/Pause.php:381
+msgid "D, M j"
+msgstr ""
+
+#: includes/Pause.php:393
+msgid "someone"
+msgstr ""
+
+#. translators: 1: user name, 2: when, e.g. "today at 13:40", 3: reason.
+#: includes/Pause.php:408
+#, php-format
+msgid "Paused by %1$s %2$s for “%3$s”."
+msgstr ""
+
+#. translators: 1: user name, 2: when, e.g. "today at 13:40".
+#: includes/Pause.php:410
+#, php-format
+msgid "Paused by %1$s %2$s."
+msgstr ""
+
+#: includes/Pause.php:412
+msgid "Visitors see no modals. Schedules keep running, so each modal comes back as its own schedule says."
+msgstr ""
+
+#. translators: %s: when, e.g. "today at 18:00".
+#: includes/Pause.php:416
+#, php-format
+msgid "Resumes on its own %s."
+msgstr ""
+
+#: includes/Pause.php:417
+msgid "Modals stay off until someone resumes them."
+msgstr ""
+
+#: includes/Pause.php:489
+#: build/admin/dashboard.js:6
+#: build/admin/settings.js:8
+msgid "Modals paused"
+msgstr ""
+
+#: includes/Pause.php:538
+#: build/admin/dashboard.js:6
+#: build/admin/settings.js:8
+msgid "All modals are paused"
+msgstr ""
+
+#: includes/Pause.php:545
+#: build/admin/dashboard.js:6
+#: build/admin/settings.js:8
+#: build/admin/settings.js:18
+#: build/commands/index.js:3
+msgid "Resume all now"
+msgstr ""
+
+#: includes/Pause.php:562
+msgid "Sorry, you aren’t allowed to resume modals."
 msgstr ""
 
 #: includes/PostType.php:41
@@ -336,11 +1172,6 @@ msgstr ""
 #: includes/PostType.php:132
 msgctxt "add new on admin bar"
 msgid "Modal"
-msgstr ""
-
-#: includes/PostType.php:133
-#: includes/PostType.php:134
-msgid "Add New Modal"
 msgstr ""
 
 #: includes/PostType.php:135
@@ -401,7 +1232,8 @@ msgstr ""
 
 #: includes/Preview.php:116
 #: includes/Preview.php:136
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 #: build/editor/index.js:3
 msgid "Preview"
 msgstr ""
@@ -420,29 +1252,49 @@ msgstr ""
 msgid "Button"
 msgstr ""
 
-#: includes/Render.php:283
+#: includes/Render.php:311
 #: includes/Video.php:217
 #: includes/VideoLinks.php:89
 msgid "Play video"
 msgstr ""
 
 #. translators: %s: video service, e.g. YouTube.
-#: includes/Render.php:286
+#: includes/Render.php:314
 #: includes/Video.php:212
 #, php-format
 msgid "Loads from %s, which may set cookies."
 msgstr ""
 
-#: includes/Render.php:287
+#: includes/Render.php:315
+#: build/admin/dashboard.js:6
+#: build/admin/settings.js:8
+#: build/commands/index.js:2
 msgid "Resume"
 msgstr ""
 
-#: includes/Render.php:288
+#: includes/Render.php:316
 msgid "Copied ✓"
 msgstr ""
 
-#: includes/Render.php:289
+#: includes/Render.php:317
 msgid "Couldn’t copy. Select the text and copy it yourself."
+msgstr ""
+
+#: includes/Rest/Dashboard.php:223
+#: includes/Rest/Health.php:143
+msgid "That modal doesn’t exist."
+msgstr ""
+
+#: includes/Rest/Dashboard.php:299
+msgid "This modal has no Modal block to change."
+msgstr ""
+
+#: includes/Rest/Events.php:115
+msgid "Usage counts are switched off on this site."
+msgstr ""
+
+#: includes/Rest/Events.php:123
+msgid "Too many requests. Try again later."
 msgstr ""
 
 #: includes/Rest/Modals.php:38
@@ -463,7 +1315,8 @@ msgstr ""
 
 #. translators: %d: number of modals.
 #: includes/Rest/StyleLibrary.php:282
-#: build/admin/settings.js:34
+#: build/admin/settings-classic.js:34
+#: build/admin/settings.js:45
 #, php-format,js-format
 msgid "%d modal uses this style. Choose the style it switches to."
 msgid_plural "%d modals use this style. Choose the style they switch to."
@@ -564,186 +1417,275 @@ msgstr ""
 msgid "What’s new"
 msgstr ""
 
-#: includes/Upsell.php:148
+#: includes/Upsell.php:153
 msgid "Make this button go to another step, so you can build offer → email → thank-you flows inside one modal."
 msgstr ""
 
-#: includes/Upsell.php:149
+#: includes/Upsell.php:154
 msgid "Collect emails right in the modal and send them to Kit, Mailchimp, HubSpot, GetResponse, Constant Contact, Keap, MailerLite, Brevo, Emma, MailPoet, FluentCRM, WPForms or a webhook."
 msgstr ""
 
-#: includes/Upsell.php:156
+#: includes/Upsell.php:161
 msgid "Next / previous step"
 msgstr ""
 
-#: includes/Upsell.php:157
-#: includes/Upsell.php:165
-#: build/admin/settings.js:43
+#: includes/Upsell.php:162
+#: includes/Upsell.php:170
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Multi-step modals"
 msgstr ""
 
-#: includes/Upsell.php:164
+#: includes/Upsell.php:169
 msgid "Go to step"
 msgstr ""
 
-#: includes/Upsell.php:172
+#: includes/Upsell.php:177
 msgid "Submit form"
 msgstr ""
 
-#: includes/Upsell.php:173
-#: includes/Upsell.php:249
+#: includes/Upsell.php:178
+#: includes/Upsell.php:254
 msgid "Forms"
 msgstr ""
 
-#: includes/Upsell.php:186
+#: includes/Upsell.php:191
 msgid "Events"
 msgstr ""
 
-#: includes/Upsell.php:190
+#: includes/Upsell.php:195
 msgid "Games"
 msgstr ""
 
-#: includes/Upsell.php:194
+#: includes/Upsell.php:199
 msgid "Popups"
 msgstr ""
 
-#: includes/Upsell.php:198
+#: includes/Upsell.php:203
 #: patterns/shipping-notice.php:32
 msgid "Shop"
 msgstr ""
 
-#: includes/Upsell.php:202
+#: includes/Upsell.php:207
 msgid "Studio"
 msgstr ""
 
-#: includes/Upsell.php:208
+#: includes/Upsell.php:213
+#: build/admin/dashboard.js:51
+#: build/admin/pro-preview.js:1
 msgid "Welcome offer"
 msgstr ""
 
-#: includes/Upsell.php:210
+#: includes/Upsell.php:215
 msgid "Want 15% off your first order?"
 msgstr ""
 
-#: includes/Upsell.php:211
+#: includes/Upsell.php:216
 msgid "Yes, please"
 msgstr ""
 
-#: includes/Upsell.php:212
+#: includes/Upsell.php:217
 msgid "Uses Multi-step and Form, which come with Modal Kit Pro."
 msgstr ""
 
-#: includes/Upsell.php:214
+#: includes/Upsell.php:219
 msgid "Monthly letter (one step, button links to your signup page)"
 msgstr ""
 
-#: includes/Upsell.php:217
+#: includes/Upsell.php:222
 #: build/admin/wizard.js:2
 msgid "Added-to-cart drawer"
 msgstr ""
 
-#: includes/Upsell.php:219
+#: includes/Upsell.php:224
 msgid "Added to your cart ✓"
 msgstr ""
 
-#: includes/Upsell.php:220
+#: includes/Upsell.php:225
 msgid "Checkout"
 msgstr ""
 
-#: includes/Upsell.php:221
+#: includes/Upsell.php:226
 msgid "Uses WooCommerce blocks and cart triggers, which come with Modal Kit Pro."
 msgstr ""
 
-#: includes/Upsell.php:223
+#: includes/Upsell.php:228
 msgid "Event announcement (a drawer with a link to your cart)"
 msgstr ""
 
-#: includes/Upsell.php:226
+#: includes/Upsell.php:231
 msgid "Countdown bar"
 msgstr ""
 
-#: includes/Upsell.php:228
+#: includes/Upsell.php:233
 msgid "Sale ends in 02:14:33"
 msgstr ""
 
-#: includes/Upsell.php:229
+#: includes/Upsell.php:234
 msgid "Shop now"
 msgstr ""
 
-#: includes/Upsell.php:230
+#: includes/Upsell.php:235
 msgid "Uses the Countdown block, which comes with Modal Kit Pro."
 msgstr ""
 
-#: includes/Upsell.php:232
+#: includes/Upsell.php:237
 msgid "Shipping notice (a bar without the timer)"
 msgstr ""
 
-#: includes/Upsell.php:235
+#: includes/Upsell.php:240
 msgid "Quick view"
 msgstr ""
 
-#: includes/Upsell.php:237
+#: includes/Upsell.php:242
 msgid "Field Notebook, A5"
 msgstr ""
 
-#: includes/Upsell.php:238
+#: includes/Upsell.php:243
 msgid "Add to cart"
 msgstr ""
 
-#: includes/Upsell.php:239
+#: includes/Upsell.php:244
 msgid "Uses WooCommerce product blocks, which come with Modal Kit Pro."
 msgstr ""
 
-#: includes/Upsell.php:241
+#: includes/Upsell.php:246
 msgid "Discount code (a split layout that links to the product)"
 msgstr ""
 
-#: includes/Upsell.php:257
+#: includes/Upsell.php:262
 msgid "Wait for a returning visitor"
 msgstr ""
 
-#: includes/Upsell.php:258
+#: includes/Upsell.php:263
 msgid "Show it from a visitor’s 2nd, 3rd or later visit (session), or only to new visitors, by referrer, cookie or country."
 msgstr ""
 
-#: includes/Upsell.php:265
+#: includes/Upsell.php:270
 msgid "Style editor"
 msgstr ""
 
-#: includes/Upsell.php:266
+#: includes/Upsell.php:271
 msgid "Change a style’s colours, fonts, corners and shadow with a live preview, or start a new style from scratch."
 msgstr ""
 
-#: includes/Upsell.php:282
-msgid "WooCommerce · detected"
-msgstr ""
-
 #: includes/Upsell.php:284
-msgid "Added to cart"
+msgid "Which modal sells the most?"
 msgstr ""
 
 #: includes/Upsell.php:285
-msgid "Cart total over…"
+msgid "Pro adds sign-ups, coupon revenue and A/B winners next to every modal here."
 msgstr ""
 
 #: includes/Upsell.php:286
+msgid "See what Pro adds"
+msgstr ""
+
+#: includes/Upsell.php:294
+#: includes/Upsell.php:313
+#: build/admin/pro-preview.js:8
+msgid "Sign-ups"
+msgstr ""
+
+#: includes/Upsell.php:295
+#: includes/Upsell.php:314
+#: build/admin/pro-preview.js:9
+msgid "Coupon revenue"
+msgstr ""
+
+#: includes/Upsell.php:296
+msgid "Running A/B tests"
+msgstr ""
+
+#: includes/Upsell.php:298
+msgid "Preview with sample data"
+msgstr ""
+
+#: includes/Upsell.php:306
+msgid "A/B test running"
+msgstr ""
+
+#: includes/Upsell.php:307
+msgid "Latest sign-ups"
+msgstr ""
+
+#: includes/Upsell.php:308
+#: build/admin/pro-preview.js:10
+msgid "Top modals by revenue"
+msgstr ""
+
+#: includes/Upsell.php:309
+msgid "Delivery problems"
+msgstr ""
+
+#: includes/Upsell.php:312
+#: build/admin/pro-preview.js:7
+msgid "Converted"
+msgstr ""
+
+#: includes/Upsell.php:315
+msgid "A/B tests"
+msgstr ""
+
+#: includes/Upsell.php:320
+msgid "Email service"
+msgstr ""
+
+#: includes/Upsell.php:321
+msgid "Not connected"
+msgstr ""
+
+#: includes/Upsell.php:322
+msgid "Connect"
+msgstr ""
+
+#: includes/Upsell.php:327
+msgid "Licence"
+msgstr ""
+
+#: includes/Upsell.php:328
+msgid "Free plan"
+msgstr ""
+
+#: includes/Upsell.php:329
+msgid "See plans"
+msgstr ""
+
+#: includes/Upsell.php:342
+msgid "WooCommerce · detected"
+msgstr ""
+
+#: includes/Upsell.php:344
+msgid "Added to cart"
+msgstr ""
+
+#: includes/Upsell.php:345
+msgid "Cart total over…"
+msgstr ""
+
+#: includes/Upsell.php:346
 msgid "Product or category in cart"
 msgstr ""
 
-#: includes/Upsell.php:288
+#: includes/Upsell.php:348
 msgid "Open this modal when the cart passes an amount, e.g. a free-shipping nudge at $30."
 msgstr ""
 
-#: includes/Upsell.php:349
+#: includes/Upsell.php:409
 msgid "Go Pro"
 msgstr ""
 
-#: includes/Upsell.php:372
+#: includes/Upsell.php:432
 msgid "Three modals live. Nice. Pro adds forms, multi-step flows and WooCommerce templates. This is the only time we’ll mention it here."
 msgstr ""
 
-#: includes/Upsell.php:374
-#: build/editor/index.js:8
+#: includes/Upsell.php:434
+#: build/editor/index.js:10
 msgid "See Pro"
+msgstr ""
+
+#: includes/Usage.php:311
+msgid "This site uses Modal Kit to count how often its pop-ups are shown and clicked. Counts are daily totals per pop-up and device type. No cookies are set and no personal data, IP address or identifier is stored."
 msgstr ""
 
 #: includes/Video.php:208
@@ -782,10 +1724,12 @@ msgid "20%"
 msgstr ""
 
 #: patterns/discount-code.php:50
+#: build/editor/index.js:6
 msgid "Autumn sale · ends Sunday"
 msgstr ""
 
 #: patterns/discount-code.php:56
+#: build/editor/index.js:6
 msgid "20% off every notebook and pen."
 msgstr ""
 
@@ -799,11 +1743,12 @@ msgid "AUTUMN20"
 msgstr ""
 
 #: patterns/discount-code.php:64
-#: build/editor/index.js:6
+#: build/editor/index.js:8
 msgid "Copy"
 msgstr ""
 
 #: patterns/discount-code.php:84
+#: build/editor/index.js:6
 msgid "Shop the sale"
 msgstr ""
 
@@ -936,6 +1881,7 @@ msgid "slide-in"
 msgstr ""
 
 #: patterns/product-drop.php:26
+#: build/admin/settings.js:58
 msgid "New"
 msgstr ""
 
@@ -1005,6 +1951,961 @@ msgstr ""
 msgid "Shop the notebooks"
 msgstr ""
 
+#: build/admin/dashboard.js:1
+msgid "This is taking longer than usual."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: build/admin/dashboard.js:2
+#, js-format
+msgid "The site didn’t answer in time (error %d)."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "The site couldn’t be reached. Check your connection."
+msgstr ""
+
+#: build/admin/dashboard.js:2
+msgid "You can’t see this part of the Dashboard."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: build/admin/dashboard.js:3
+#, js-format
+msgid "The site answered with an error (%d)."
+msgstr ""
+
+#: build/admin/dashboard.js:3
+msgid "Something went wrong while loading."
+msgstr ""
+
+#: build/admin/dashboard.js:3
+msgid "The rest of the Dashboard still works."
+msgstr ""
+
+#: build/admin/dashboard.js:3
+msgid "Try again"
+msgstr ""
+
+#: build/admin/dashboard.js:3
+msgid "Details"
+msgstr ""
+
+#. translators: %s: time, e.g. 13:40.
+#: build/admin/dashboard.js:4
+#: build/admin/settings.js:2
+#, js-format
+msgid "Since %s"
+msgstr ""
+
+#. translators: 1: "Since 13:40", 2: when, e.g. "today at 18:00".
+#: build/admin/dashboard.js:5
+#: build/admin/settings.js:3
+#, js-format
+msgid "%1$s · resumes %2$s"
+msgstr ""
+
+#: build/admin/dashboard.js:5
+#: build/admin/settings.js:7
+#: build/admin/settings.js:18
+#: build/commands/index.js:1
+#: build/commands/index.js:3
+msgid "Modals are showing again."
+msgstr ""
+
+#: build/admin/dashboard.js:5
+#: build/admin/settings.js:7
+#: build/commands/index.js:1
+msgid "Pause all modals?"
+msgstr ""
+
+#: build/admin/dashboard.js:5
+#: build/admin/settings.js:7
+#: build/admin/settings.js:18
+#: build/commands/index.js:1
+#: build/commands/index.js:3
+msgid "All modals are paused."
+msgstr ""
+
+#: build/admin/dashboard.js:5
+#: build/admin/settings.js:7
+#: build/commands/index.js:1
+msgid "Modals couldn’t be paused. Try again."
+msgstr ""
+
+#. translators: %d: number of live modals.
+#: build/admin/dashboard.js:6
+#: build/admin/settings.js:8
+#: build/commands/index.js:2
+#, js-format
+msgid "%d live modal stops showing straight away, on every page. Nothing is deleted, and schedules keep running."
+msgid_plural "%d live modals stop showing straight away, on every page. Nothing is deleted, and schedules keep running."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:6
+#: build/admin/settings.js:8
+#: build/commands/index.js:2
+msgid "No modal is live right now. While paused, none shows, even if one goes live. Nothing is deleted, and schedules keep running."
+msgstr ""
+
+#: build/admin/dashboard.js:6
+#: build/admin/settings.js:8
+#: build/commands/index.js:2
+msgid "Reason (optional)"
+msgstr ""
+
+#: build/admin/dashboard.js:6
+#: build/admin/settings.js:8
+#: build/commands/index.js:2
+msgid "Shown to your team in the banner."
+msgstr ""
+
+#: build/admin/dashboard.js:6
+#: build/admin/settings.js:8
+#: build/commands/index.js:2
+msgid "When I turn them back on"
+msgstr ""
+
+#: build/admin/dashboard.js:6
+#: build/admin/settings.js:8
+#: build/commands/index.js:2
+msgid "Automatically at a set time"
+msgstr ""
+
+#: build/admin/dashboard.js:6
+#: build/admin/settings.js:8
+#: build/commands/index.js:2
+msgid "Resume at"
+msgstr ""
+
+#: build/admin/dashboard.js:6
+#: build/admin/settings-classic.js:23
+#: build/admin/settings-classic.js:36
+#: build/admin/settings.js:8
+#: build/admin/settings.js:21
+#: build/admin/settings.js:34
+#: build/admin/settings.js:47
+#: build/blocks/modal/index.js:17
+#: build/commands/index.js:2
+#: build/editor/index.js:4
+msgid "Cancel"
+msgstr ""
+
+#: build/admin/dashboard.js:6
+#: build/admin/settings.js:8
+#: build/admin/settings.js:18
+#: build/admin/settings.js:54
+#: build/commands/index.js:2
+msgid "Pause all modals"
+msgstr ""
+
+#: build/admin/dashboard.js:6
+#: build/admin/settings.js:8
+msgid "Modals couldn’t be resumed. Try again."
+msgstr ""
+
+#: build/admin/dashboard.js:6
+msgid "Modals on"
+msgstr ""
+
+#. translators: %d: number of days.
+#: build/admin/dashboard.js:7
+#, js-format
+msgid "Last %d days"
+msgstr ""
+
+#: build/admin/dashboard.js:7
+msgid "Set up:"
+msgstr ""
+
+#: build/admin/dashboard.js:7
+msgid "Not set up:"
+msgstr ""
+
+#. translators: 1: steps done, 2: all steps.
+#: build/admin/dashboard.js:9
+#, js-format
+msgid "%1$d of %2$d done."
+msgstr ""
+
+#: build/admin/dashboard.js:9
+msgid "Your first modal takes about two minutes."
+msgstr ""
+
+#: build/admin/dashboard.js:9
+msgid "Done:"
+msgstr ""
+
+#: build/admin/dashboard.js:9
+msgid "Hide this checklist"
+msgstr ""
+
+#: build/admin/dashboard.js:9
+msgid "Start from a template"
+msgstr ""
+
+#: build/admin/dashboard.js:9
+msgid "All templates"
+msgstr ""
+
+#: build/admin/dashboard.js:9
+#: build/editor/index.js:4
+msgid "Pro collections"
+msgstr ""
+
+#: build/admin/dashboard.js:9
+msgid "More templates for events, games, shops and studios."
+msgstr ""
+
+#: build/admin/dashboard.js:9
+msgid "Browse"
+msgstr ""
+
+#: build/admin/dashboard.js:9
+#: build/admin/dashboard.js:42
+#: build/admin/pro-preview.js:1
+#: build/admin/settings-classic.js:24
+#: build/admin/settings.js:35
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: build/admin/dashboard.js:9
+msgid "No numbers yet"
+msgstr ""
+
+#: build/admin/dashboard.js:9
+msgid "Times shown and button clicks appear here once a modal opens for its first visitor."
+msgstr ""
+
+#: build/admin/dashboard.js:9
+msgid "Not checked yet"
+msgstr ""
+
+#: build/admin/dashboard.js:9
+msgid "Checked just now"
+msgstr ""
+
+#. translators: %d: number of minutes.
+#: build/admin/dashboard.js:10
+#, js-format
+msgid "Checked %d minute ago"
+msgid_plural "Checked %d minutes ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of hours.
+#: build/admin/dashboard.js:11
+#, js-format
+msgid "Checked %d hour ago"
+msgid_plural "Checked %d hours ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: date, e.g. Dec 3.
+#: build/admin/dashboard.js:12
+#, js-format
+msgid "Checked %s"
+msgstr ""
+
+#. translators: %s: time or date, e.g. 09:12 or Dec 1.
+#: build/admin/dashboard.js:13
+#, js-format
+msgid "since %s"
+msgstr ""
+
+#. translators: %s: time or date, e.g. 09:12 or Dec 1.
+#: build/admin/dashboard.js:14
+#, js-format
+msgid "found %s"
+msgstr ""
+
+#. translators: 1: date, e.g. Dec 20, 2: time, e.g. 00:00, 3: e.g. "17 days".
+#: build/admin/dashboard.js:15
+#, js-format
+msgid "Goes live %1$s at %2$s · %3$s"
+msgstr ""
+
+#. translators: %d: number of days.
+#: build/admin/dashboard.js:16
+#, js-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: first day, e.g. Dec 20, 2: last day, e.g. 24 or Jan 2.
+#: build/admin/dashboard.js:17
+#, js-format
+msgid "%1$s – %2$s"
+msgstr ""
+
+#: build/admin/dashboard.js:17
+msgid "Draft · no dates set"
+msgstr ""
+
+#: build/admin/dashboard.js:17
+#, js-format
+msgid "From %s"
+msgstr ""
+
+#: build/admin/dashboard.js:17
+#, js-format
+msgid "Ends %s"
+msgstr ""
+
+#: build/admin/dashboard.js:17
+msgid "Live · no end date"
+msgstr ""
+
+#. translators: %s: dates, e.g. Dec 10 – 24.
+#: build/admin/dashboard.js:19
+#, js-format
+msgid "Draft · %s"
+msgstr ""
+
+#. translators: 1: two modal names, 2: where, e.g. "on the homepage", 3: "only 1 modal opens by itself per page".
+#: build/admin/dashboard.js:21
+#, js-format
+msgid "%1$s both wait to open %2$s, but %3$s, so whichever opens first can keep the other from ever appearing."
+msgstr ""
+
+#. translators: 1: two modal names, 2: where, e.g. "on the homepage", 3: "only 1 modal opens by itself per page".
+#: build/admin/dashboard.js:22
+#, js-format
+msgid "%1$s both wait to open %2$s, but %3$s, so whichever opens first holds the other back until a later page."
+msgstr ""
+
+#. translators: 1: modal names, 2: where, e.g. "on the homepage", 3: "only 2 modals open by themselves per page".
+#: build/admin/dashboard.js:23
+#, js-format
+msgid "%1$s all wait to open %2$s, but %3$s, so whichever open first can keep the others from ever appearing."
+msgstr ""
+
+#. translators: 1: modal names, 2: where, e.g. "on the homepage", 3: "only 2 modals open by themselves per page".
+#: build/admin/dashboard.js:24
+#, js-format
+msgid "%1$s all wait to open %2$s, but %3$s, so whichever open first hold the others back until a later page."
+msgstr ""
+
+#. translators: %s: click rate, e.g. 5.9%.
+#: build/admin/dashboard.js:25
+#, js-format
+msgid "%s on mobile"
+msgstr ""
+
+#. translators: %s: click rate, e.g. 10.2%.
+#: build/admin/dashboard.js:26
+#, js-format
+msgid "%s on desktop"
+msgstr ""
+
+#: build/admin/dashboard.js:26
+msgid ":"
+msgstr ""
+
+#: build/admin/dashboard.js:28
+msgid "Couldn’t load what’s coming up"
+msgstr ""
+
+#: build/admin/dashboard.js:28
+msgid "Still loading what’s coming up"
+msgstr ""
+
+#. translators: %s: modal title.
+#: build/admin/dashboard.js:29
+#: build/admin/dashboard.js:31
+#, js-format
+msgid "%s can now show alongside other modals."
+msgstr ""
+
+#. translators: %s: date, e.g. Dec 3.
+#: build/admin/dashboard.js:30
+#, js-format
+msgid "Today, %s"
+msgstr ""
+
+#: build/admin/dashboard.js:31
+#: build/admin/dashboard.js:37
+#: build/admin/dashboard.js:38
+msgid "Undone."
+msgstr ""
+
+#: build/admin/dashboard.js:31
+#: build/admin/dashboard.js:37
+#: build/admin/dashboard.js:38
+msgid "Undo"
+msgstr ""
+
+#: build/admin/dashboard.js:31
+msgid "Nothing is live or scheduled for the next 30 days."
+msgstr ""
+
+#: build/admin/dashboard.js:31
+#: build/admin/settings-classic.js:7
+#: build/editor/index.js:3
+#: build/editor/index.js:10
+msgid "Mobile"
+msgstr ""
+
+#: build/admin/dashboard.js:31
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
+#: build/editor/index.js:3
+#: build/editor/index.js:10
+msgid "Desktop"
+msgstr ""
+
+#: build/admin/dashboard.js:31
+#: build/editor/index.js:10
+msgid "Tablet"
+msgstr ""
+
+#. translators: 1: modal title, 2: click rate on mobile, 3: click rate on desktop.
+#: build/admin/dashboard.js:33
+#, js-format
+msgid "%1$s gets less than half the clicks on mobile (%2$s) that it gets on desktop (%3$s). A bottom sheet keeps its buttons within reach of a thumb."
+msgstr ""
+
+#. translators: %s: modal title.
+#: build/admin/dashboard.js:34
+#: build/admin/dashboard.js:37
+#, js-format
+msgid "%s now uses a bottom sheet on mobile."
+msgstr ""
+
+#: build/admin/dashboard.js:34
+msgid "Use a bottom sheet on mobile"
+msgstr ""
+
+#: build/admin/dashboard.js:34
+msgid "Couldn’t load where modals are seen"
+msgstr ""
+
+#: build/admin/dashboard.js:34
+msgid "Still loading where modals are seen"
+msgstr ""
+
+#: build/admin/dashboard.js:34
+msgid "Nothing was shown in this period, so there’s no split by device yet."
+msgstr ""
+
+#. translators: %s: e.g. "Mobile 1,204, Desktop 512, Tablet 40".
+#: build/admin/dashboard.js:36
+#, js-format
+msgid "Times shown by device: %s"
+msgstr ""
+
+#: build/admin/dashboard.js:36
+#: build/admin/dashboard.js:42
+#: build/admin/pro-preview.js:10
+msgid "Modal"
+msgstr ""
+
+#: build/admin/dashboard.js:36
+msgid "Times shown by device"
+msgstr ""
+
+#: build/admin/dashboard.js:36
+#: build/admin/dashboard.js:42
+msgid "Click rate"
+msgstr ""
+
+#: build/admin/dashboard.js:37
+msgid "error"
+msgid_plural "errors"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:37
+msgid "warning"
+msgid_plural "warnings"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of problems.
+#: build/admin/dashboard.js:38
+#, js-format
+msgid "Checked. %d thing needs a look."
+msgid_plural "Checked. %d things need a look."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:38
+msgid "Checked. Nothing needs a look."
+msgstr ""
+
+#: build/admin/dashboard.js:38
+#: build/admin/settings.js:49
+msgid "Check now"
+msgstr ""
+
+#: build/admin/dashboard.js:38
+msgid "Error:"
+msgstr ""
+
+#: build/admin/dashboard.js:38
+msgid "Warning:"
+msgstr ""
+
+#: build/admin/dashboard.js:38
+msgid "Fixed."
+msgstr ""
+
+#: build/admin/dashboard.js:38
+msgid "Ignored."
+msgstr ""
+
+#: build/admin/dashboard.js:38
+msgid "Fixed:"
+msgstr ""
+
+#: build/admin/dashboard.js:38
+msgid "Couldn’t load the checks"
+msgstr ""
+
+#: build/admin/dashboard.js:38
+msgid "Still loading the checks"
+msgstr ""
+
+#: build/admin/dashboard.js:38
+msgid "Nothing needs a look."
+msgstr ""
+
+#: build/admin/dashboard.js:38
+msgid "Going live soon"
+msgstr ""
+
+#: build/admin/dashboard.js:38
+#: build/admin/settings-classic.js:28
+#: build/admin/settings.js:39
+msgid "Edit"
+msgstr ""
+
+#. translators: %d: number of problems fixed.
+#: build/admin/dashboard.js:39
+#: build/admin/dashboard.js:40
+#, js-format
+msgid "%d fixed this month"
+msgid_plural "%d fixed this month"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:40
+msgid "Button styles are checked when you preview a modal."
+msgstr ""
+
+#: build/admin/dashboard.js:40
+#: build/admin/dashboard.js:51
+msgid "Live"
+msgstr ""
+
+#. translators: %s: date, e.g. Dec 20.
+#: build/admin/dashboard.js:41
+#, js-format
+msgid "Scheduled · %s"
+msgstr ""
+
+#: build/admin/dashboard.js:41
+msgid "Scheduled"
+msgstr ""
+
+#: build/admin/dashboard.js:41
+msgid "Ended"
+msgstr ""
+
+#: build/admin/dashboard.js:41
+msgid "Private"
+msgstr ""
+
+#: build/admin/dashboard.js:41
+msgid "Draft"
+msgstr ""
+
+#. translators: 1: modal title, 2: comma-separated numbers.
+#: build/admin/dashboard.js:42
+#, js-format
+msgid "%1$s, times shown each day for 14 days: %2$s"
+msgstr ""
+
+#: build/admin/dashboard.js:42
+msgid "Couldn’t load your modals"
+msgstr ""
+
+#: build/admin/dashboard.js:42
+msgid "Still loading your modals"
+msgstr ""
+
+#: build/admin/dashboard.js:42
+#: build/admin/dashboard.js:51
+msgid "Shown"
+msgstr ""
+
+#: build/admin/dashboard.js:42
+msgid "Click rate = clicks on any button or link in the modal ÷ times shown"
+msgstr ""
+
+#: build/admin/dashboard.js:42
+msgid "14 days"
+msgstr ""
+
+#: build/admin/dashboard.js:42
+#: build/admin/pro-preview.js:10
+msgid "Status"
+msgstr ""
+
+#: build/admin/dashboard.js:42
+#: build/editor/index.js:9
+msgid "(no title)"
+msgstr ""
+
+#: build/admin/dashboard.js:42
+msgid "No modals yet."
+msgstr ""
+
+#: build/admin/dashboard.js:42
+msgid "View all modals"
+msgstr ""
+
+#: build/admin/dashboard.js:42
+#: build/editor/index.js:4
+#: build/editor/index.js:10
+msgid "Not now"
+msgstr ""
+
+#: build/admin/dashboard.js:42
+msgid "Up"
+msgstr ""
+
+#: build/admin/dashboard.js:42
+msgid "Down"
+msgstr ""
+
+#: build/admin/dashboard.js:42
+msgid "Couldn’t load the numbers"
+msgstr ""
+
+#: build/admin/dashboard.js:42
+msgid "Usage counts are off, so these numbers aren’t growing."
+msgstr ""
+
+#: build/admin/dashboard.js:42
+msgid "Turn them on"
+msgstr ""
+
+#. translators: %d: number of modals.
+#: build/admin/dashboard.js:43
+#, js-format
+msgid "%d live"
+msgstr ""
+
+#. translators: %d: number of modals.
+#: build/admin/dashboard.js:44
+#: build/admin/dashboard.js:49
+#, js-format
+msgid "%d scheduled"
+msgstr ""
+
+#. translators: %d: number of drafts.
+#: build/admin/dashboard.js:45
+#: build/admin/dashboard.js:50
+#, js-format
+msgid "%d draft"
+msgid_plural "%d drafts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js:45
+msgid "Next 30 days"
+msgstr ""
+
+#: build/admin/dashboard.js:45
+msgid "nothing counted while paused"
+msgstr ""
+
+#. translators: %s: date, e.g. Dec 3.
+#: build/admin/dashboard.js:46
+#, js-format
+msgid "Counting since %s"
+msgstr ""
+
+#. translators: 1: change in percent, 2: number of days.
+#: build/admin/dashboard.js:47
+#, js-format
+msgid "%1$d%% on previous %2$d days"
+msgstr ""
+
+#: build/admin/dashboard.js:47
+msgid "Live modals"
+msgstr ""
+
+#. translators: %s: number of live modals.
+#: build/admin/dashboard.js:48
+#, js-format
+msgid "0 of %s"
+msgstr ""
+
+#: build/admin/dashboard.js:48
+msgid "paused"
+msgstr ""
+
+#: build/admin/dashboard.js:50
+#: build/admin/pro-preview.js:6
+msgid "Times shown"
+msgstr ""
+
+#: build/admin/dashboard.js:50
+msgid "Button clicks"
+msgstr ""
+
+#. translators: %s: percentage.
+#: build/admin/dashboard.js:51
+#, js-format
+msgid "%s of times shown"
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "Closed straight away"
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "within 3 seconds of opening"
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "Mobile share"
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "of times shown were on phones"
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "Clicks"
+msgstr ""
+
+#: build/admin/dashboard.js:51
+#: build/admin/pro-preview.js:1
+#: build/admin/wizard.js:1
+msgid "Autumn sale"
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "Screen Options"
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "Two modals on the homepage"
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "Autumn sale and Welcome offer both wait to open there."
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "About the Modal Kit Dashboard"
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "Got it"
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "Everything at a glance"
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "What’s live, how often each modal is shown and how often people click its buttons. Numbers start the first time a visitor sees a modal."
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "Make it yours"
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "Open Screen Options (Customise on a phone) to choose the panels and numbers you want here, and to move them around. Each person sets up their own."
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "We’ll flag anything odd"
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "If two modals compete for the same page, a trigger never fires, or a modal is about to go live, it shows up under “Needs a look”."
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "Milestone"
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "Dismiss this milestone"
+msgstr ""
+
+#: build/admin/dashboard.js:51
+msgid "Milestone dismissed."
+msgstr ""
+
+#. translators: %s: panel title.
+#: build/admin/dashboard.js:52
+#: build/admin/dashboard.js:55
+#, js-format
+msgid "Move %s up"
+msgstr ""
+
+#. translators: %s: panel title.
+#: build/admin/dashboard.js:53
+#: build/admin/dashboard.js:56
+#, js-format
+msgid "Move %s down"
+msgstr ""
+
+#. translators: %s: panel title.
+#: build/admin/dashboard.js:54
+#, js-format
+msgid "More options for %s"
+msgstr ""
+
+#: build/admin/dashboard.js:54
+msgid "Move to the main column"
+msgstr ""
+
+#: build/admin/dashboard.js:54
+msgid "Move to the side column"
+msgstr ""
+
+#: build/admin/dashboard.js:54
+#: build/editor/index.js:10
+msgid "Hide this panel"
+msgstr ""
+
+#: build/admin/dashboard.js:54
+msgid "Panels"
+msgstr ""
+
+#: build/admin/dashboard.js:54
+msgid "Show, hide and move panels."
+msgstr ""
+
+#: build/admin/dashboard.js:54
+msgid "Show, hide and drag to reorder."
+msgstr ""
+
+#: build/admin/dashboard.js:56
+#: build/admin/dashboard.js:57
+msgid "With Pro"
+msgstr ""
+
+#: build/admin/dashboard.js:56
+msgid "Move panels on the page"
+msgstr ""
+
+#. translators: %d: most tiles.
+#: build/admin/dashboard.js:57
+#, js-format
+msgid "Pick up to %d numbers for the top row."
+msgstr ""
+
+#: build/admin/dashboard.js:57
+msgid "Pro items are listed so you know they exist. Turning on Pro adds them here. They disappear when Pro tips are turned off in Settings → Pro."
+msgstr ""
+
+#: build/admin/dashboard.js:57
+msgid "Saved for you only. Each person can set up their own Dashboard."
+msgstr ""
+
+#: build/admin/dashboard.js:57
+msgid "Reset to default"
+msgstr ""
+
+#: build/admin/dashboard.js:57
+msgid "Summary tiles loaded."
+msgstr ""
+
+#: build/admin/dashboard.js:57
+msgid "Couldn’t load the summary tiles."
+msgstr ""
+
+#: build/admin/dashboard.js:57
+msgid "Your modals loaded."
+msgstr ""
+
+#: build/admin/dashboard.js:57
+msgid "Couldn’t load your modals."
+msgstr ""
+
+#: build/admin/dashboard.js:57
+msgid "Your layout couldn’t be saved."
+msgstr ""
+
+#. translators: 1: panel title, 2: position, 3: number of panels, 4: column name.
+#: build/admin/dashboard.js:58
+#, js-format
+msgid "%1$s moved to position %2$d of %3$d in the %4$s."
+msgstr ""
+
+#: build/admin/dashboard.js:58
+msgid "side column"
+msgstr ""
+
+#: build/admin/dashboard.js:58
+msgid "main column"
+msgstr ""
+
+#: build/admin/dashboard.js:58
+msgid "Checklist hidden."
+msgstr ""
+
+#. translators: %s: panel title.
+#: build/admin/dashboard.js:59
+#, js-format
+msgid "%s hidden. Show it again from Screen Options."
+msgstr ""
+
+#: build/admin/dashboard.js:59
+msgid "Dashboard reset to the default."
+msgstr ""
+
+#. translators: %s: e.g. "last 7 days".
+#: build/admin/dashboard.js:60
+#, js-format
+msgid "Updating for the %s…"
+msgstr ""
+
+#: build/admin/dashboard.js:60
+msgid "Customise"
+msgstr ""
+
+#: build/admin/dashboard.js:60
+msgid "Date range"
+msgstr ""
+
+#: build/admin/dashboard.js:60
+msgid "Moving panels. Use the Move up and Move down buttons on each panel, or drag a panel by its header."
+msgstr ""
+
+#: build/admin/dashboard.js:60
+msgid "Customise Dashboard"
+msgstr ""
+
+#: build/admin/dashboard.js:60
+msgid "Done"
+msgstr ""
+
+#: build/admin/dashboard.js:60
+msgid "Your layout couldn’t be saved. Try again in a moment."
+msgstr ""
+
+#: build/admin/dashboard.js:60
+msgid "Drag a panel by its header, or use ▲ ▼ to move it with the keyboard. The order is saved for you only."
+msgstr ""
+
+#. translators: %s: panel title.
+#: build/admin/dashboard.js:61
+#, js-format
+msgid "Drop “%s” here"
+msgstr ""
+
 #: build/admin/list.js:1
 msgid "Modal turned on."
 msgstr ""
@@ -1018,7 +2919,7 @@ msgid "Couldn’t save. Try again."
 msgstr ""
 
 #: build/admin/list.js:1
-#: build/editor/index.js:6
+#: build/editor/index.js:8
 msgid "Copied"
 msgstr ""
 
@@ -1026,199 +2927,422 @@ msgstr ""
 msgid "Link copied."
 msgstr ""
 
-#: build/admin/settings.js:1
+#: build/admin/pro-preview.js:1
+msgid "Sample data"
+msgstr ""
+
+#: build/admin/pro-preview.js:1
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: build/admin/pro-preview.js:1
+msgid "Autumn spin"
+msgstr ""
+
+#: build/admin/pro-preview.js:1
+msgid "Field Notes newsletter"
+msgstr ""
+
+#: build/admin/pro-preview.js:1
+msgid "Bookbinding workshop"
+msgstr ""
+
+#: build/admin/pro-preview.js:1
+msgid "headline"
+msgstr ""
+
+#: build/admin/pro-preview.js:1
+msgid "layout"
+msgstr ""
+
+#: build/admin/pro-preview.js:1
+msgid "reward"
+msgstr ""
+
+#: build/admin/pro-preview.js:1
+msgid "“20% off everything”"
+msgstr ""
+
+#: build/admin/pro-preview.js:1
+msgid "“Your notebook, 20% off”"
+msgstr ""
+
+#: build/admin/pro-preview.js:1
+#: build/admin/settings.js:11
+#: build/blocks/modal/index.js:22
+#: build/editor/index.js:2
+msgid "Slide-in"
+msgstr ""
+
+#: build/admin/pro-preview.js:1
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:11
+#: build/admin/settings.js:14
+#: build/blocks/modal/index.js:22
+#: build/editor/index.js:2
+msgid "Bottom sheet"
+msgstr ""
+
+#: build/admin/pro-preview.js:1
+msgid "10% off"
+msgstr ""
+
+#: build/admin/pro-preview.js:1
+msgid "15% off"
+msgstr ""
+
+#: build/admin/pro-preview.js:1
+msgid "Free shipping"
+msgstr ""
+
+#. translators: %s: date.
+#: build/admin/pro-preview.js:2
+#, js-format
+msgid "Finished %s"
+msgstr ""
+
+#. translators: %d: number of days.
+#: build/admin/pro-preview.js:3
+#, js-format
+msgid "Running · %d days"
+msgstr ""
+
+#. translators: 1: variant letter, 2: lift in percent, 3: confidence in percent.
+#: build/admin/pro-preview.js:4
+#, js-format
+msgid "%1$s leads by %2$d%% · %3$d%% confident"
+msgstr ""
+
+#. translators: %s: variant letter.
+#: build/admin/pro-preview.js:5
+#, js-format
+msgid "%s won · now shown to everyone"
+msgstr ""
+
+#. translators: %d: confidence in percent.
+#: build/admin/pro-preview.js:6
+#, js-format
+msgid "Too close to call · %d%% confident"
+msgstr ""
+
+#: build/admin/pro-preview.js:6
+msgid "All modals"
+msgstr ""
+
+#: build/admin/pro-preview.js:6
+msgid "Last 30 days"
+msgstr ""
+
+#: build/admin/pro-preview.js:6
+msgid "Export CSV"
+msgstr ""
+
+#. translators: %s: number of visitors.
+#: build/admin/pro-preview.js:7
+#, js-format
+msgid "to %s visitors"
+msgstr ""
+
+#. translators: %s: percentage points.
+#: build/admin/pro-preview.js:8
+#, js-format
+msgid "%s pts"
+msgstr ""
+
+#. translators: %s: number delivered.
+#: build/admin/pro-preview.js:9
+#, js-format
+msgid "%s delivered"
+msgstr ""
+
+#. translators: 1: number of orders, 2: average order.
+#: build/admin/pro-preview.js:10
+#, js-format
+msgid "%1$s orders · %2$s avg"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "Per day"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "Modal Kit Pro"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "See what every modal earns"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "Results turns times shown into outcomes: who signed up, who used the code, and what they spent."
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "Conversions and sign-ups per modal"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "Coupon revenue from WooCommerce orders"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "Daily chart, date ranges and CSV export"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+#: build/editor/index.js:5
+msgid "Compare plans"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "You’re looking at sample data."
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "Already bought Pro?"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "Download the add-on"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "A/B testing is part of Pro"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "Test up to 4 versions of any modal. The winner can be shown to everyone once the result is clear. Below is an example."
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+#: build/admin/settings-classic.js:24
+#: build/admin/settings.js:35
+msgid "Learn more"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "New test"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "Delivered"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "Retrying"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "Time"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "Email"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "Service"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "Collect emails inside your modals"
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "Form blocks send sign-ups to Kit, Mailchimp, MailPoet and more. Every one is logged here, and failed deliveries retry on their own."
+msgstr ""
+
+#: build/admin/pro-preview.js:10
+msgid "See the form block"
+msgstr ""
+
+#: build/admin/settings-classic.js:1
 msgid "Links"
 msgstr ""
 
-#: build/admin/settings.js:1
+#: build/admin/settings-classic.js:1
+#: build/admin/settings.js:11
+#: build/admin/settings.js:54
 msgid "Modal links"
 msgstr ""
 
-#: build/admin/settings.js:1
+#: build/admin/settings-classic.js:1
 msgid "#slug anchors"
 msgstr ""
 
-#: build/admin/settings.js:1
+#: build/admin/settings-classic.js:1
 msgid "?modal=slug query"
 msgstr ""
 
 #. translators: 1: example anchor link, 2: example query link.
-#: build/admin/settings.js:2
+#: build/admin/settings-classic.js:2
 #, js-format
 msgid "Example: %1$s or %2$s"
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings-classic.js:2
+#: build/admin/settings.js:11
+#: build/admin/settings.js:54
 msgid "Link prefix"
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings-classic.js:2
 msgid "Avoids clashes with heading anchors. Leave empty for #autumn-sale."
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings-classic.js:2
 msgid "This site"
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings-classic.js:2
 msgid "Modals"
 msgstr ""
 
 #. translators: 1: number of modals, 2: number active.
-#: build/admin/settings.js:3
+#: build/admin/settings-classic.js:3
 #, js-format
 msgid "%1$d modal · %2$d active"
 msgid_plural "%1$d modals · %2$d active"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/settings.js:3
-#: build/admin/settings.js:7
-#: build/blocks/modal/index.js:22
-msgid "Theme"
-msgstr ""
-
 #. translators: %s: theme name.
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
 #, js-format
 msgid "%s (block theme)"
 msgstr ""
 
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
 msgid "Frequency across all modals"
 msgstr ""
 
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
+#: build/admin/settings.js:11
+#: build/admin/settings.js:54
 msgid "Auto-open limit"
 msgstr ""
 
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
 msgid "1 modal per page view"
 msgstr ""
 
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
 msgid "2 modals per page view"
 msgstr ""
 
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
 msgid "3 modals per page view"
 msgstr ""
 
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
+#: build/admin/settings.js:11
 #: build/admin/wizard.js:2
 msgid "No limit"
 msgstr ""
 
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
 msgid "Click-triggered modals are never limited."
 msgstr ""
 
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
 msgid "Cool-down"
 msgstr ""
 
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
 msgid "seconds between auto-opening modals"
 msgstr ""
 
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
 msgid "Remember dismissals"
 msgstr ""
 
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
 msgid "In the browser (localStorage, no cookies)"
 msgstr ""
 
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
 msgid "Don’t remember (show every time)"
 msgstr ""
 
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
 msgid "Nothing personal is stored. Changing a modal’s content resets its “seen” state."
 msgstr ""
 
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
 msgid "Don’t show to"
 msgstr ""
 
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
+#: build/admin/settings.js:11
 msgid "Roles"
 msgstr ""
 
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
 msgid "Add role…"
 msgstr ""
 
-#: build/admin/settings.js:4
+#: build/admin/settings-classic.js:4
 msgid "Logged-in users with these roles still see modals in previews, and links still open them."
 msgstr ""
 
 #. translators: %s: color name or value.
-#: build/admin/settings.js:5
+#: build/admin/settings-classic.js:5
+#: build/admin/settings.js:12
 #: build/blocks/modal/index.js:2
 #, js-format
 msgid "Overlay color: %s"
 msgstr ""
 
-#: build/admin/settings.js:5
+#: build/admin/settings-classic.js:5
+#: build/admin/settings.js:12
 #: build/blocks/modal/index.js:2
 msgid "Overlay color: text color"
 msgstr ""
 
-#: build/admin/settings.js:5
+#: build/admin/settings-classic.js:5
+#: build/admin/settings.js:12
 #: build/blocks/modal/index.js:2
 #: build/blocks/modal/index.js:24
 msgid "Color"
 msgstr ""
 
-#: build/admin/settings.js:5
-#: build/admin/settings.js:34
-#: build/admin/wizard.js:1
-#: build/blocks/modal/index.js:17
-msgid "Native"
-msgstr ""
-
-#: build/admin/settings.js:5
-#: build/admin/settings.js:34
-#: build/admin/wizard.js:1
-#: build/blocks/modal/index.js:17
-msgid "Soft"
-msgstr ""
-
-#: build/admin/settings.js:5
-#: build/admin/settings.js:34
-#: build/admin/wizard.js:1
-#: build/blocks/modal/index.js:17
-msgid "Editorial"
-msgstr ""
-
-#: build/admin/settings.js:5
+#: build/admin/settings-classic.js:5
+#: build/admin/settings.js:12
 #: build/blocks/modal/index.js:17
 msgid "Follows your theme"
 msgstr ""
 
-#: build/admin/settings.js:5
+#: build/admin/settings-classic.js:5
+#: build/admin/settings.js:12
 #: build/blocks/modal/index.js:17
 msgid "Modal Kit styles"
 msgstr ""
 
-#: build/admin/settings.js:5
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:5
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:12
+#: build/admin/settings.js:21
 #: build/blocks/modal/index.js:2
 #: build/blocks/modal/index.js:4
 msgid "Aa"
 msgstr ""
 
-#: build/admin/settings.js:5
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:5
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:12
+#: build/admin/settings.js:14
 #: build/blocks/modal/index.js:2
 #: build/blocks/modal/index.js:4
 msgid "Accent"
 msgstr ""
 
-#: build/admin/settings.js:5
-#: build/admin/settings.js:7
-#: build/admin/settings.js:25
+#: build/admin/settings-classic.js:5
+#: build/admin/settings-classic.js:7
+#: build/admin/settings-classic.js:25
+#: build/admin/settings.js:12
+#: build/admin/settings.js:14
+#: build/admin/settings.js:36
+#: build/admin/settings.js:54
 #: build/admin/wizard.js:2
 #: build/blocks/modal/index.js:2
 #: build/blocks/modal/index.js:21
@@ -1226,571 +3350,650 @@ msgstr ""
 msgid "Style"
 msgstr ""
 
-#: build/admin/settings.js:5
+#: build/admin/settings-classic.js:5
+#: build/admin/settings.js:12
 #: build/blocks/modal/index.js:2
 msgid "Theme primary"
 msgstr ""
 
-#: build/admin/settings.js:5
+#: build/admin/settings-classic.js:5
+#: build/admin/settings.js:12
 #: build/blocks/modal/index.js:2
 #: build/blocks/modal/index.js:22
 msgid "Custom"
 msgstr ""
 
 #. translators: %s: contrast ratio, e.g. 5.4.
-#: build/admin/settings.js:6
+#: build/admin/settings-classic.js:6
+#: build/admin/settings.js:13
 #: build/blocks/modal/index.js:3
 #, js-format
 msgid "Text %s:1 ✓"
 msgstr ""
 
 #. translators: %s: contrast ratio, e.g. 3.2.
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 #: build/blocks/modal/index.js:4
 #, js-format
 msgid "This accent is hard to read: %s:1 against its button text or the panel. Text needs at least 4.5:1."
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 #: build/blocks/modal/index.js:4
 msgid "Fonts"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 #: build/blocks/modal/index.js:4
 msgid "Style fonts"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 #: build/blocks/modal/index.js:4
 msgid "Theme fonts"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 #: build/blocks/modal/index.js:22
 msgid "Automatic"
 msgstr ""
 
-#: build/admin/settings.js:7
-#: build/blocks/modal/index.js:22
-msgid "Bottom sheet"
-msgstr ""
-
-#: build/admin/settings.js:7
-#: build/blocks/modal/index.js:22
-msgid "Full screen"
-msgstr ""
-
-#: build/admin/settings.js:7
-#: build/blocks/modal/index.js:22
-msgid "Centered dialog"
-msgstr ""
-
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 #: build/admin/wizard.js:2
 #: build/blocks/modal/index.js:22
 msgid "Same as desktop"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 #: build/blocks/modal/index.js:22
 msgid "S"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 #: build/blocks/modal/index.js:22
 msgid "M"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 #: build/blocks/modal/index.js:22
 msgid "L"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 #: build/blocks/modal/index.js:22
 msgid "Wide"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 msgid "Device"
 msgstr ""
 
-#: build/admin/settings.js:7
-#: build/editor/index.js:3
-#: build/editor/index.js:8
-msgid "Desktop"
-msgstr ""
-
-#: build/admin/settings.js:7
-#: build/editor/index.js:3
-#: build/editor/index.js:8
-msgid "Mobile"
-msgstr ""
-
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 msgid "Preview of a modal with these defaults"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 msgid "Defaults for new modals"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 #: build/blocks/modal/index.js:24
 msgid "On mobile"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
+#: build/admin/settings.js:54
 #: build/blocks/modal/index.js:24
 msgid "Size"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 msgid "S / M / L map to your theme’s content and wide sizes."
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
+#: build/admin/settings.js:54
 #: build/blocks/modal/index.js:24
 msgid "Overlay"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 #: build/blocks/modal/index.js:24
 msgid "Opacity"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 msgid "Your theme’s colors, or any color with the picker. Leave empty to use the style’s overlay color."
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 msgid "Your theme’s colors, or any color with the picker. Leave empty to use the text color."
 msgstr ""
 
-#: build/admin/settings.js:7
-#: build/editor/index.js:8
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
+#: build/admin/settings.js:54
+#: build/editor/index.js:10
 msgid "Close button"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 msgid "Icon (×) with screen-reader label"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 msgid "Icon + visible “Close” label"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
+#: build/admin/settings.js:54
 #: build/blocks/modal/index.js:24
 msgid "Animation"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 #: build/blocks/modal/index.js:24
 msgid "Fade + rise"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 #: build/blocks/modal/index.js:24
 msgid "Fade"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 #: build/blocks/modal/index.js:24
 msgid "None"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 #: build/blocks/modal/index.js:24
 msgid "Always replaced by a simple fade when the visitor prefers reduced motion."
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 msgid "Advanced"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 msgid "Mobile breakpoint"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 msgid "Below this width modals switch to their mobile layout."
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
+#: build/admin/settings.js:54
 msgid "Stacking (z-index)"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 msgid "Raise this if your theme’s sticky header sits on top of modals."
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 msgid "Defaults for every modal"
 msgstr ""
 
-#: build/admin/settings.js:7
-#: build/editor/index.js:10
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
+#: build/admin/settings.js:54
+#: build/editor/index.js:12
 msgid "Accessible name"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 msgid "The modal’s first heading"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 msgid "The modal’s title"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 msgid "Used as the dialog’s label for screen readers."
 msgstr ""
 
-#: build/admin/settings.js:7
-#: build/editor/index.js:12
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
+#: build/admin/settings.js:54
+#: build/editor/index.js:14
 msgid "Focus when opened"
 msgstr ""
 
-#: build/admin/settings.js:7
-#: build/editor/index.js:8
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
+#: build/editor/index.js:10
 msgid "The heading"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 msgid "The first button"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 msgid "The close button"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 msgid "Fields and buttons can be chosen per modal."
 msgstr ""
 
-#: build/admin/settings.js:7
-#: build/editor/index.js:13
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
+#: build/admin/settings.js:54
+#: build/editor/index.js:15
 msgid "Close button label"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
 msgid "Read aloud for the × button. Leave empty for “Close” in the visitor’s language."
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
+#: build/admin/settings.js:14
+#: build/admin/settings.js:54
 msgid "Page behind"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 msgid "Lock scrolling for layouts with an overlay"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 msgid "Make it inert while open"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 msgid "Per-modal overrides"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings-classic.js:7
 msgid "Any modal can change these in its sidebar under Accessibility. Overridden modals are marked with a blue dot."
 msgstr ""
 
 #. translators: %d: number of modals.
-#: build/admin/settings.js:8
+#: build/admin/settings-classic.js:8
 #, js-format
 msgid "%d modal currently overrides defaults."
 msgid_plural "%d modals currently override defaults."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/settings.js:8
+#: build/admin/settings-classic.js:8
 msgid "Motion & timing"
 msgstr ""
 
-#: build/admin/settings.js:8
+#: build/admin/settings-classic.js:8
+#: build/admin/settings.js:14
+#: build/admin/settings.js:54
 msgid "Reduced motion"
 msgstr ""
 
-#: build/admin/settings.js:8
+#: build/admin/settings-classic.js:8
 msgid "Use a simple fade (recommended)"
 msgstr ""
 
-#: build/admin/settings.js:8
+#: build/admin/settings-classic.js:8
+#: build/admin/settings.js:14
 msgid "No animation at all"
 msgstr ""
 
-#: build/admin/settings.js:8
+#: build/admin/settings-classic.js:8
 msgid "Applies when the visitor’s device asks for reduced motion."
 msgstr ""
 
-#: build/admin/settings.js:8
+#: build/admin/settings-classic.js:8
+#: build/admin/settings.js:14
+#: build/admin/settings.js:54
 msgid "Auto-close"
 msgstr ""
 
-#: build/admin/settings.js:8
+#: build/admin/settings-classic.js:8
+#: build/admin/settings.js:14
 msgid "Allow modals to close on a timer"
 msgstr ""
 
-#: build/admin/settings.js:8
+#: build/admin/settings-classic.js:8
+#: build/admin/settings.js:14
 msgid "Off by default. When allowed, visitors get a pause button (WCAG 2.2.1)."
 msgstr ""
 
 #. translators: 1: created, 2: updated, 3: skipped.
-#: build/admin/settings.js:9
+#: build/admin/settings-classic.js:9
+#: build/admin/settings.js:19
 #, js-format
 msgid "Imported: %1$d new, %2$d updated, %3$d skipped."
 msgstr ""
 
-#: build/admin/settings.js:9
+#: build/admin/settings-classic.js:9
+#: build/admin/settings.js:19
 msgid "Settings imported. Reload to see them."
 msgstr ""
 
-#: build/admin/settings.js:9
+#: build/admin/settings-classic.js:9
+#: build/admin/settings.js:19
 msgid "That file isn’t valid JSON."
 msgstr ""
 
-#: build/admin/settings.js:9
-#: build/admin/settings.js:28
+#: build/admin/settings-classic.js:9
+#: build/admin/settings-classic.js:28
+#: build/admin/settings.js:19
+#: build/admin/settings.js:39
+#: build/admin/settings.js:54
 msgid "Export"
 msgstr ""
 
-#: build/admin/settings.js:9
+#: build/admin/settings-classic.js:9
+#: build/admin/settings.js:19
 msgid "Download modals with their triggers and rules, to move them between sites."
 msgstr ""
 
 #. translators: %d: number of modals.
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:20
 #, js-format
 msgid "All modals (%d)"
 msgid_plural "All modals (%d)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:20
 msgid "Include settings"
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:20
 msgid "Download .json"
 msgstr ""
 
-#: build/admin/settings.js:10
-#: build/admin/settings.js:24
+#: build/admin/settings-classic.js:10
+#: build/admin/settings-classic.js:24
+#: build/admin/settings.js:20
+#: build/admin/settings.js:21
+#: build/admin/settings.js:35
+#: build/admin/settings.js:54
 #: build/blocks/modal/index.js:4
 msgid "Import"
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:20
 msgid "Drop a Modal Kit .json file here, or"
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:20
 msgid "choose a file"
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:20
 msgid "Replace modals with the same slug"
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:20
 msgid "Testing"
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:20
 msgid "This browser will see every modal again as a first-time visitor."
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:20
 msgid "Reset “already seen” for my browser"
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:20
 msgid "Shows every modal again as a first-time visitor, so you can test frequency rules."
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:20
+#: build/admin/settings.js:54
 msgid "Debug mode"
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:20
 msgid "Log why each modal did or didn’t open"
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:20
 msgid "Admins only. Messages appear in the browser console as [modal-kit]."
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:20
+#: build/admin/settings.js:54
 msgid "Setup wizard"
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:20
 msgid "Run setup again"
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:20
 msgid "Walks through the look, behaviour and a first modal again. It only changes the settings you confirm."
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
 msgid "Uninstall"
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
 msgid "Delete all modals and settings when the plugin is deleted"
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
 msgid "Off by default, so deactivating or reinstalling never loses your work."
 msgstr ""
 
-#: build/admin/settings.js:10
+#: build/admin/settings-classic.js:10
+#: build/admin/settings.js:21
 #: build/blocks/modal/index.js:4
 #: build/blocks/modal/index.js:22
 msgid "Import a style"
 msgstr ""
 
 #. translators: 1: file name, 2: size in KB.
-#: build/admin/settings.js:11
+#: build/admin/settings-classic.js:11
+#: build/admin/settings.js:22
 #: build/blocks/modal/index.js:5
 #, js-format
 msgid "%1$s · %2$s KB"
 msgstr ""
 
-#: build/admin/settings.js:11
+#: build/admin/settings-classic.js:11
+#: build/admin/settings.js:22
 #: build/blocks/modal/index.js:5
 msgid "A .json file exported from Modal Kit."
 msgstr ""
 
-#: build/admin/settings.js:11
+#: build/admin/settings-classic.js:11
+#: build/admin/settings.js:22
 #: build/blocks/modal/index.js:5
 msgid "This file isn’t a Modal Kit style. Choose a .json file exported from Modal Kit."
 msgstr ""
 
-#: build/admin/settings.js:11
+#: build/admin/settings-classic.js:11
+#: build/admin/settings.js:22
 #: build/blocks/modal/index.js:5
 msgid "Choose another"
 msgstr ""
 
-#: build/admin/settings.js:11
+#: build/admin/settings-classic.js:11
+#: build/admin/settings.js:22
 #: build/blocks/modal/index.js:5
 msgid "Choose a file"
 msgstr ""
 
-#: build/admin/settings.js:11
-#: build/admin/settings.js:32
+#: build/admin/settings-classic.js:11
+#: build/admin/settings-classic.js:32
+#: build/admin/settings.js:22
+#: build/admin/settings.js:43
 #: build/blocks/modal/index.js:5
 #: build/blocks/modal/index.js:22
 msgid "Name"
 msgstr ""
 
-#: build/admin/settings.js:11
-#: build/admin/settings.js:32
+#: build/admin/settings-classic.js:11
+#: build/admin/settings-classic.js:32
+#: build/admin/settings.js:22
+#: build/admin/settings.js:43
 #: build/blocks/modal/index.js:5
 #: build/blocks/modal/index.js:22
 msgid "Description"
 msgstr ""
 
-#: build/admin/settings.js:11
+#: build/admin/settings-classic.js:11
+#: build/admin/settings.js:22
 #: build/blocks/modal/index.js:5
 msgid "Used by search. Optional."
 msgstr ""
 
-#: build/admin/settings.js:11
+#: build/admin/settings-classic.js:11
+#: build/admin/settings.js:22
 #: build/blocks/modal/index.js:5
 msgid "Checks"
 msgstr ""
 
 #. translators: 1: colours found, 2: corner sizes found.
-#: build/admin/settings.js:12
+#: build/admin/settings-classic.js:12
+#: build/admin/settings.js:23
 #: build/blocks/modal/index.js:6
 #, js-format
 msgid "%1$d of 13 colours and %2$d of 3 corner sizes found"
 msgstr ""
 
 #. translators: %s: list of missing tokens.
-#: build/admin/settings.js:13
+#: build/admin/settings-classic.js:13
+#: build/admin/settings.js:24
 #: build/blocks/modal/index.js:7
 #, js-format
 msgid "Missing, so Fieldnote’s is used: %s"
 msgstr ""
 
 #. translators: %s: list of tokens.
-#: build/admin/settings.js:14
+#: build/admin/settings-classic.js:14
+#: build/admin/settings.js:25
 #: build/blocks/modal/index.js:8
 #, js-format
 msgid "Not a colour or length, so Fieldnote’s is used: %s"
 msgstr ""
 
 #. translators: %s: list of keys.
-#: build/admin/settings.js:15
+#: build/admin/settings-classic.js:15
+#: build/admin/settings.js:26
 #: build/blocks/modal/index.js:9
 #, js-format
 msgid "Ignored: %s"
 msgstr ""
 
-#: build/admin/settings.js:15
+#: build/admin/settings-classic.js:15
+#: build/admin/settings.js:26
 #: build/blocks/modal/index.js:9
 msgid "Contrast passes"
 msgstr ""
 
-#: build/admin/settings.js:15
+#: build/admin/settings-classic.js:15
+#: build/admin/settings.js:26
 #: build/blocks/modal/index.js:9
 msgid "Some text may be hard to read. You can still import it."
 msgstr ""
 
 #. translators: 1: body text ratio, 2: button text ratio, 3: muted text ratio.
-#: build/admin/settings.js:16
+#: build/admin/settings-classic.js:16
+#: build/admin/settings.js:27
 #: build/blocks/modal/index.js:10
 #, js-format
 msgid "Body text %1$s:1 · button text %2$s:1 · muted text %3$s:1"
 msgstr ""
 
 #. translators: 1: text colour token, 2: background token, 3: ratio, 4: minimum.
-#: build/admin/settings.js:17
+#: build/admin/settings-classic.js:17
+#: build/admin/settings.js:28
 #: build/blocks/modal/index.js:11
 #, js-format
 msgid "%1$s on %2$s: %3$s:1 (needs %4$s:1)"
 msgstr ""
 
-#: build/admin/settings.js:17
+#: build/admin/settings-classic.js:17
+#: build/admin/settings.js:28
 #: build/blocks/modal/index.js:11
 msgid "Adjust it in Manage styles"
 msgstr ""
 
 #. translators: %s: font family.
-#: build/admin/settings.js:18
+#: build/admin/settings-classic.js:18
+#: build/admin/settings.js:29
 #: build/blocks/modal/index.js:12
 #, js-format
 msgid "Font “%s” isn’t on this site"
 msgstr ""
 
 #. translators: %s: fallback font family.
-#: build/admin/settings.js:19
+#: build/admin/settings-classic.js:19
+#: build/admin/settings.js:30
 #: build/blocks/modal/index.js:13
 #, js-format
 msgid "%s is used until you upload it in Appearance → Fonts."
 msgstr ""
 
 #. translators: %s: style name.
-#: build/admin/settings.js:20
+#: build/admin/settings-classic.js:20
+#: build/admin/settings.js:31
 #: build/blocks/modal/index.js:14
 #, js-format
 msgid "A style called “%s” already exists"
 msgstr ""
 
 #. translators: %s: new style name.
-#: build/admin/settings.js:21
+#: build/admin/settings-classic.js:21
+#: build/admin/settings.js:32
 #: build/blocks/modal/index.js:15
 #, js-format
 msgid "Import as “%s”"
 msgstr ""
 
 #. translators: %d: number of modals.
-#: build/admin/settings.js:22
+#: build/admin/settings-classic.js:22
+#: build/admin/settings.js:33
 #: build/blocks/modal/index.js:16
 #, js-format
 msgid "Replace it (%d modal uses it)"
@@ -1799,439 +4002,1531 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: new style name.
-#: build/admin/settings.js:23
+#: build/admin/settings-classic.js:23
+#: build/admin/settings.js:34
 #: build/blocks/modal/index.js:17
 #, js-format
 msgid "It’s imported as “%s”."
 msgstr ""
 
-#: build/admin/settings.js:23
-#: build/admin/settings.js:36
-#: build/blocks/modal/index.js:17
-#: build/editor/index.js:4
-msgid "Cancel"
-msgstr ""
-
-#: build/admin/settings.js:23
+#: build/admin/settings-classic.js:23
+#: build/admin/settings.js:34
 msgid "Built in"
 msgstr ""
 
-#: build/admin/settings.js:23
+#: build/admin/settings-classic.js:23
+#: build/admin/settings.js:34
 msgid "Yours"
 msgstr ""
 
-#: build/admin/settings.js:23
+#: build/admin/settings-classic.js:23
+#: build/admin/settings.js:34
 msgid "Imported"
 msgstr ""
 
-#: build/admin/settings.js:23
+#: build/admin/settings-classic.js:23
+#: build/admin/settings.js:34
 msgid "Added by a plugin"
 msgstr ""
 
 #. translators: %s: style name.
-#: build/admin/settings.js:24
+#: build/admin/settings-classic.js:24
+#: build/admin/settings.js:35
 #, js-format
 msgid "“%s” deleted."
 msgstr ""
 
-#: build/admin/settings.js:24
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:24
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:35
+#: build/admin/settings.js:54
 msgid "Styles"
 msgstr ""
 
-#: build/admin/settings.js:24
+#: build/admin/settings-classic.js:24
+#: build/admin/settings.js:35
 msgid "Styles that bring their own colours, fonts and corners. Import one from a .json file, or export yours to use on another site."
 msgstr ""
 
-#: build/admin/settings.js:24
-msgid "Learn more"
-msgstr ""
-
-#: build/admin/settings.js:24
-msgid "(opens in a new tab)"
-msgstr ""
-
-#: build/admin/settings.js:24
+#: build/admin/settings-classic.js:24
+#: build/admin/settings.js:35
 msgid "New style"
 msgstr ""
 
 #. translators: %d: number of styles.
-#: build/admin/settings.js:25
+#: build/admin/settings-classic.js:25
+#: build/admin/settings.js:36
 #, js-format
 msgid "%d selected"
 msgid_plural "%d selected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/settings.js:25
+#: build/admin/settings-classic.js:25
+#: build/admin/settings.js:36
 msgid "Export selected (.zip)"
 msgstr ""
 
-#: build/admin/settings.js:25
+#: build/admin/settings-classic.js:25
+#: build/admin/settings.js:36
 msgid "Export selected (.json)"
 msgstr ""
 
-#: build/admin/settings.js:25
+#: build/admin/settings-classic.js:25
+#: build/admin/settings.js:36
 msgid "Select"
 msgstr ""
 
-#: build/admin/settings.js:25
+#: build/admin/settings-classic.js:25
+#: build/admin/settings.js:36
+#: build/admin/settings.js:38
 msgid "Source"
 msgstr ""
 
-#: build/admin/settings.js:25
+#: build/admin/settings-classic.js:25
+#: build/admin/settings.js:36
+#: build/admin/settings.js:38
 msgid "Used by"
 msgstr ""
 
-#: build/admin/settings.js:25
+#: build/admin/settings-classic.js:25
+#: build/admin/settings.js:36
 msgid "Actions"
 msgstr ""
 
 #. translators: %s: style name.
-#: build/admin/settings.js:26
+#: build/admin/settings-classic.js:26
+#: build/admin/settings.js:37
 #, js-format
 msgid "Select %s"
 msgstr ""
 
 #. translators: %s: style name.
-#: build/admin/settings.js:27
+#: build/admin/settings-classic.js:27
+#: build/admin/settings.js:38
 #, js-format
 msgid "Duplicated from %s"
 msgstr ""
 
 #. translators: %d: number of modals.
-#: build/admin/settings.js:28
+#: build/admin/settings-classic.js:28
+#: build/admin/settings.js:39
 #, js-format
 msgid "%d modal"
 msgid_plural "%d modals"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/settings.js:28
-msgid "Edit"
-msgstr ""
-
-#: build/admin/settings.js:28
+#: build/admin/settings-classic.js:28
+#: build/admin/settings.js:39
 msgid "Delete"
 msgstr ""
 
 #. translators: %s: style name.
-#: build/admin/settings.js:29
-#: build/admin/settings.js:30
+#: build/admin/settings-classic.js:29
+#: build/admin/settings-classic.js:30
+#: build/admin/settings.js:40
+#: build/admin/settings.js:41
 #: build/blocks/modal/index.js:20
 #, js-format
 msgid "%s copy"
 msgstr ""
 
-#: build/admin/settings.js:29
+#: build/admin/settings-classic.js:29
+#: build/admin/settings.js:40
 msgid "Edit a copy"
 msgstr ""
 
 #. translators: %s: style name.
-#: build/admin/settings.js:31
+#: build/admin/settings-classic.js:31
+#: build/admin/settings.js:42
 #, js-format
 msgid "“%s” saved."
 msgstr ""
 
-#: build/admin/settings.js:31
+#: build/admin/settings-classic.js:31
+#: build/admin/settings.js:42
 msgid "Export options"
 msgstr ""
 
-#: build/admin/settings.js:31
+#: build/admin/settings-classic.js:31
+#: build/admin/settings.js:42
 msgid "Include font files"
 msgstr ""
 
-#: build/admin/settings.js:31
+#: build/admin/settings-classic.js:31
+#: build/admin/settings.js:42
 msgid "Adds the .woff2 files the style uses. Leave off for fonts that can’t be shared."
 msgstr ""
 
-#: build/admin/settings.js:31
+#: build/admin/settings-classic.js:31
+#: build/admin/settings.js:42
 msgid "JSON copied."
 msgstr ""
 
-#: build/admin/settings.js:31
+#: build/admin/settings-classic.js:31
+#: build/admin/settings.js:42
 msgid "Copy JSON to clipboard"
 msgstr ""
 
-#: build/admin/settings.js:31
+#: build/admin/settings-classic.js:31
+#: build/admin/settings.js:42
 msgid "One style: .json · several or with fonts: .zip"
 msgstr ""
 
 #. translators: %s: style name.
-#: build/admin/settings.js:32
+#: build/admin/settings-classic.js:32
+#: build/admin/settings.js:43
 #, js-format
 msgid "“%s” imported."
 msgstr ""
 
-#: build/admin/settings.js:32
+#: build/admin/settings-classic.js:32
+#: build/admin/settings.js:43
 msgid "Duplicate style"
 msgstr ""
 
 #. translators: %s: style name.
-#: build/admin/settings.js:33
+#: build/admin/settings-classic.js:33
+#: build/admin/settings.js:44
 #, js-format
 msgid "Delete “%s”?"
 msgstr ""
 
-#: build/admin/settings.js:34
+#: build/admin/settings-classic.js:34
+#: build/admin/settings.js:45
 msgid "Switch them to"
 msgstr ""
 
-#: build/admin/settings.js:34
+#: build/admin/settings-classic.js:34
+#: build/admin/settings.js:45
 #: build/blocks/modal/index.js:17
 msgid "Your theme’s colours, fonts and corners"
 msgstr ""
 
-#: build/admin/settings.js:34
+#: build/admin/settings-classic.js:34
+#: build/admin/settings.js:45
 #: build/blocks/modal/index.js:17
 msgid "Theme colours, tinted, rounder"
 msgstr ""
 
-#: build/admin/settings.js:34
+#: build/admin/settings-classic.js:34
+#: build/admin/settings.js:45
 #: build/blocks/modal/index.js:17
 msgid "Theme’s dark colour, big type"
 msgstr ""
 
-#: build/admin/settings.js:34
+#: build/admin/settings-classic.js:34
+#: build/admin/settings.js:45
 msgid "Switch and delete"
 msgstr ""
 
-#: build/admin/settings.js:34
+#: build/admin/settings-classic.js:34
+#: build/admin/settings.js:45
 msgid "Earlier version"
 msgstr ""
 
-#: build/admin/settings.js:34
+#: build/admin/settings-classic.js:34
+#: build/admin/settings.js:45
+#: build/admin/settings.js:54
 msgid "Roll back"
 msgstr ""
 
 #. translators: %s: version.
-#: build/admin/settings.js:35
+#: build/admin/settings-classic.js:35
+#: build/admin/settings.js:46
 #, js-format
 msgid "Roll back to %s?"
 msgstr ""
 
 #. translators: 1: installed version, 2: earlier version.
-#: build/admin/settings.js:36
+#: build/admin/settings-classic.js:36
+#: build/admin/settings.js:47
 #, js-format
 msgid "Modal Kit %1$s will be replaced with %2$s. Your modals and settings stay as they are."
 msgstr ""
 
-#: build/admin/settings.js:36
+#: build/admin/settings-classic.js:36
+#: build/admin/settings.js:47
 msgid "Updates are paused for a week, so the site isn’t updated again straight away. You can resume them at any time."
 msgstr ""
 
 #. translators: %s: version.
-#: build/admin/settings.js:37
+#: build/admin/settings-classic.js:37
+#: build/admin/settings.js:48
 #, js-format
 msgid "Modal Kit was rolled back to %s."
 msgstr ""
 
 #. translators: %s: version.
-#: build/admin/settings.js:38
+#: build/admin/settings-classic.js:38
+#: build/admin/settings.js:49
 #, js-format
 msgid "Roll back to %s"
 msgstr ""
 
-#: build/admin/settings.js:38
+#: build/admin/settings-classic.js:38
+#: build/admin/settings.js:49
 msgid "There are no earlier versions to roll back to."
 msgstr ""
 
-#: build/admin/settings.js:38
+#: build/admin/settings-classic.js:38
+#: build/admin/settings.js:49
 msgid "Roll back to an earlier version…"
 msgstr ""
 
-#: build/admin/settings.js:38
+#: build/admin/settings-classic.js:38
+#: build/admin/settings.js:49
 msgid "On a network, Modal Kit’s updates are managed on the main site."
 msgstr ""
 
-#: build/admin/settings.js:38
+#: build/admin/settings-classic.js:38
+#: build/admin/settings.js:49
 msgid "Modal Kit’s updates come from our package server, packages.cocartheadless.com, not WordPress.org. They’re free and need no license key."
 msgstr ""
 
-#: build/admin/settings.js:38
+#: build/admin/settings-classic.js:38
+#: build/admin/settings.js:52
 msgid "Only people who can update plugins can change these settings."
 msgstr ""
 
-#: build/admin/settings.js:38
+#: build/admin/settings-classic.js:38
+#: build/admin/settings.js:52
 msgid "Install Modal Kit updates automatically"
 msgstr ""
 
 #. translators: 1: installed version, 2: new version.
-#: build/admin/settings.js:39
+#: build/admin/settings-classic.js:39
+#: build/admin/settings.js:50
 #, js-format
 msgid "Version %1$s installed · %2$s is available in Plugins."
 msgstr ""
 
 #. translators: %s: installed version.
-#: build/admin/settings.js:40
+#: build/admin/settings-classic.js:40
+#: build/admin/settings.js:51
 #, js-format
 msgid "Version %s installed · up to date"
 msgstr ""
 
 #. translators: 1: previous version, 2: date.
-#: build/admin/settings.js:41
+#: build/admin/settings-classic.js:41
+#: build/admin/settings.js:52
 #, js-format
 msgid "changed from %1$s on %2$s"
 msgstr ""
 
-#: build/admin/settings.js:41
+#: build/admin/settings-classic.js:41
+#: build/admin/settings.js:52
 msgid "The update server couldn’t be reached on the last check. It’s tried again within the hour."
 msgstr ""
 
-#: build/admin/settings.js:41
+#: build/admin/settings-classic.js:41
+#: build/admin/settings.js:52
+#: build/admin/settings.js:54
 msgid "Release channel"
 msgstr ""
 
-#: build/admin/settings.js:41
+#: build/admin/settings-classic.js:41
+#: build/admin/settings.js:52
 msgid "Release channel changed."
 msgstr ""
 
 #. translators: %s: date.
-#: build/admin/settings.js:42
+#: build/admin/settings-classic.js:42
+#: build/admin/settings.js:53
 #, js-format
 msgid "Updates are paused until %s."
 msgstr ""
 
-#: build/admin/settings.js:42
+#: build/admin/settings-classic.js:42
+#: build/admin/settings.js:53
 msgid "Updates resumed."
 msgstr ""
 
-#: build/admin/settings.js:42
+#: build/admin/settings-classic.js:42
+#: build/admin/settings.js:53
 msgid "Resume updates"
 msgstr ""
 
-#: build/admin/settings.js:42
+#: build/admin/settings-classic.js:42
+#: build/admin/settings.js:53
 msgid "Pause updates for"
 msgstr ""
 
 #. translators: %d: number of weeks.
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 #, js-format
 msgid "%d week"
 msgid_plural "%d weeks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Updates paused."
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:52
+#: build/admin/settings.js:54
 msgid "Pause updates"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "9 layouts, 8 triggers, all rules"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Form blocks + 13 integrations"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "WooCommerce templates & triggers"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Pro template collections"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Games: spin, scratch, pick a gift, slots"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Results and analytics services"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "What Pro adds"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Feature"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Free"
 msgstr ""
 
-#: build/admin/settings.js:43
-msgid "Pro"
-msgstr ""
-
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Included"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Not included"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 #: build/editor/index.js:5
 msgid "Get Pro"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Already bought it?"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Download the add-on from your account"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
 msgid "Pro tips in the editor"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Pro tips"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Show Pro features in menus and pickers"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Turn off to hide every PRO badge, popover and Pro collection, for all users."
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "General"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Display"
 msgstr ""
 
-#: build/admin/settings.js:43
-#: build/editor/index.js:10
-msgid "Accessibility"
-msgstr ""
-
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Tools"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:54
 msgid "Updates"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:57
 msgid "Settings sections"
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:55
 msgid "Settings saved."
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
+#: build/admin/settings.js:55
 msgid "Couldn’t save the settings."
 msgstr ""
 
-#: build/admin/settings.js:43
+#: build/admin/settings-classic.js:43
 msgid "Save Changes"
+msgstr ""
+
+#. translators: %s: when, e.g. "today at 18:00".
+#: build/admin/settings.js:4
+#, js-format
+msgid "Resumed on its own %s"
+msgstr ""
+
+#. translators: 1: user name, 2: when.
+#: build/admin/settings.js:5
+#, js-format
+msgid "Resumed by %1$s %2$s"
+msgstr ""
+
+#. translators: 1: user name, 2: when, 3: reason.
+#: build/admin/settings.js:6
+#, js-format
+msgid "Paused by %1$s %2$s for “%3$s”"
+msgstr ""
+
+#. translators: 1: user name, 2: when.
+#: build/admin/settings.js:7
+#, js-format
+msgid "Paused by %1$s %2$s"
+msgstr ""
+
+#: build/admin/settings.js:8
+msgid "See Dashboard & results"
+msgstr ""
+
+#: build/admin/settings.js:8
+msgid "Create & edit modals"
+msgstr ""
+
+#: build/admin/settings.js:8
+msgid "Publish modals"
+msgstr ""
+
+#: build/admin/settings.js:8
+#: build/admin/settings.js:18
+msgid "Pause all"
+msgstr ""
+
+#: build/admin/settings.js:8
+msgid "Change settings"
+msgstr ""
+
+#: build/admin/settings.js:8
+msgid "New in 1.1.0"
+msgstr ""
+
+#: build/admin/settings.js:8
+msgid "Recommended"
+msgstr ""
+
+#. translators: %d: number of modals.
+#: build/admin/settings.js:9
+#, js-format
+msgid "Visitors get at most %d modal that opens by itself per page view"
+msgid_plural "Visitors get at most %d modals that open by themselves per page view"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/settings.js:9
+msgid "Visitors get every modal that opens by itself on a page, as its triggers allow"
+msgstr ""
+
+#. translators: 1: the sentence so far, 2: number of seconds.
+#: build/admin/settings.js:10
+#, js-format
+msgid "%1$s, at least %2$d second apart."
+msgid_plural "%1$s, at least %2$d seconds apart."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: the sentence so far.
+#: build/admin/settings.js:11
+#, js-format
+msgid "%s."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Each modal’s Frequency rule decides when one they’ve seen opens again."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Modals ignore their Frequency rule, so one they’ve closed can open again on the next page view."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Modals opened from a link or button always open."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "How often modals open"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Applies to modals that open by themselves (on a timer, scroll or exit). Modals opened from a link or button always open."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Use recommended"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Visitors may see the same modal on every page."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "There’s no limit, and closed modals aren’t remembered. Recommended: 1 per page view, remembered in the browser."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "1 per page view (recommended)"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "2 per page view"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "3 per page view"
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/admin/settings.js:54
+msgid "Time between modals"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "seconds"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Stops two modals from opening one after the other, on any page."
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/admin/settings.js:54
+msgid "Remember closed modals"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "In the browser"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Uses localStorage. No cookies, nothing personal."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Don’t remember"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Modals can open again on every page view. Useful only for testing."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Changing a modal’s content resets what browsers remember about it."
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/admin/settings.js:54
+msgid "Who doesn’t see modals"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Logged-in people with these roles don’t get modals that open by themselves. Previews and links still work for them."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Links that open a modal"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Any link or button on your site can open a modal by its slug."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "#anchor links"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "?modal= in the address"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Lets you link to a modal from emails and other sites."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Modals only open from their triggers."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Avoids clashes with heading anchors. Leave empty to use the slug alone."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Milestones and guides"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Milestones"
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/admin/settings.js:54
+msgid "Celebrate milestones"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "A short notice on the Dashboard when your first modal goes live, or one passes 1,000 views. Each shows once per person."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Guides"
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/admin/settings.js:54
+msgid "Show short guides the first time"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "On someone’s first visit to the Dashboard, and the first time they start a modal from a template or blank."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Just for you"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Your guides will show again the next time you open the Dashboard or start a modal."
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/admin/settings.js:54
+msgid "Show my guides again"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Your Dashboard is back to its default panels."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Reset my Dashboard panels"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "These act straight away and change only what you see."
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/admin/settings.js:54
+msgid "WordPress Dashboard widget"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Live modals, times shown this week, the click rate, the top modal and any problems, on the main WordPress Dashboard."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Widget"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Offer it"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Each person turns it on in the WordPress Dashboard’s Screen Options. It starts off."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Don’t offer it"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Privacy policy text copied."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Usage counts"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Feeds the Dashboard: times shown, button clicks, quick closes and device. Daily totals per modal only."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Counting"
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/admin/settings.js:54
+msgid "Count how modals are used"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "No cookies, IP addresses or anything personal. Counting needs a live site, so static exports aren’t counted."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "The Dashboard keeps its past numbers but stops adding new ones."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Don’t count logged-in administrators"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "So your own testing doesn’t change the numbers."
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/admin/settings.js:54
+msgid "Keep counts for"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "3 months"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "6 months"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "13 months (compare year on year)"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "25 months"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Older daily totals are deleted every night."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Privacy policy"
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/editor/index.js:10
+msgid "Copy text"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Also offered in WordPress’s Settings → Privacy policy guide."
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/admin/settings.js:54
+msgid "Problem checks"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "What Needs a look on the Dashboard looks for. Nothing changes on the site until someone presses a fix."
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/editor/index.js:6
+#: build/editor/index.js:12
+msgid "Schedule"
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/admin/settings.js:54
+msgid "Check every hour"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Broken links are checked once a day. Check now on the Dashboard runs every check straight away."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Checks run only when someone presses Check now on the Dashboard."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Look for"
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Theme restyles buttons is checked when you preview a modal on the site."
+msgstr ""
+
+#: build/admin/settings.js:11
+msgid "Another plugin counts how modals are used on this site, so its own settings decide what is counted and for how long."
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/blocks/modal/index.js:22
+#: build/editor/index.js:2
+msgid "Popup"
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/blocks/modal/index.js:22
+#: build/editor/index.js:2
+msgid "Fly-in"
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/blocks/modal/index.js:22
+#: build/editor/index.js:2
+msgid "Banner"
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/blocks/modal/index.js:22
+#: build/editor/index.js:2
+msgid "Takeover"
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/blocks/modal/index.js:22
+#: build/editor/index.js:2
+msgid "Popup with image"
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/blocks/modal/index.js:22
+#: build/editor/index.js:2
+msgid "In-content"
+msgstr ""
+
+#: build/admin/settings.js:11
+#: build/blocks/modal/index.js:22
+#: build/editor/index.js:2
+msgid "Lightbox"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Automatic (recommended)"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Small"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Medium"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Large"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Replay"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Phone"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Drawn by your site, with your theme’s fonts and colors."
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Each modal can change these in its sidebar. Changing a default doesn’t change existing modals."
+msgstr ""
+
+#: build/admin/settings.js:14
+#: build/blocks/modal/index.js:24
+msgid "Dims the page"
+msgstr ""
+
+#: build/admin/settings.js:14
+#: build/blocks/modal/index.js:24
+msgid "Page stays usable"
+msgstr ""
+
+#: build/admin/settings.js:14
+#: build/admin/settings.js:54
+#: build/admin/wizard.js:2
+msgid "On phones"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Each layout uses its own phone version: a split becomes a bottom sheet, a corner a small toast, and a bar sits at the bottom. The others keep their layout."
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Medium is your theme’s content width and Wide its wide width. Small is narrower, and Large sits between the two."
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Icon (×)"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Screen readers hear the label from Accessibility."
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Icon and the word “Close”"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Easier to spot for some visitors."
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Fade and rise"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Visitors who ask for reduced motion get the Reduced motion choice from Accessibility instead."
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Breakpoint and stacking"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Only if something looks wrong"
+msgstr ""
+
+#: build/admin/settings.js:14
+#: build/admin/settings.js:54
+msgid "Phone breakpoint"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "px"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Below this width, modals use their phone layout."
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Raise this only if your theme’s sticky header covers modals."
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Any modal can change these under Accessibility in its sidebar."
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "What screen readers announce when the modal opens."
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Stop the page scrolling"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "For layouts with an overlay."
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Make the page inert while open"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Keyboard and screen reader users can’t reach the page behind."
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Motion and timing"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "A simple fade"
+msgstr ""
+
+#: build/admin/settings.js:14
+msgid "Used when the visitor’s device asks for reduced motion."
+msgstr ""
+
+#. translators: %d: number of modals.
+#: build/admin/settings.js:15
+#, js-format
+msgid "%d modal changes these defaults in its sidebar. Changed modals are marked with a blue dot."
+msgid_plural "%d modals change these defaults in their sidebars. Changed modals are marked with a blue dot."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: a WordPress capability, such as edit_posts.
+#: build/admin/settings.js:16
+#, js-format
+msgid "Needs %s"
+msgstr ""
+
+#. translators: 1: roles that can only draft, 2: roles that can publish.
+#: build/admin/settings.js:17
+#, js-format
+msgid "Can draft modals: %1$s. Can publish them: %2$s."
+msgstr ""
+
+#: build/admin/settings.js:17
+#: build/admin/settings.js:54
+msgid "Who can do what"
+msgstr ""
+
+#: build/admin/settings.js:17
+msgid "Lets someone run your shop’s modals or read results without full admin rights. Uses WordPress capabilities, so role editor plugins see them too."
+msgstr ""
+
+#: build/admin/settings.js:17
+msgid "Modal Kit is still updating this site’s data, so these permissions aren’t checked yet. Reload this page in a minute."
+msgstr ""
+
+#: build/admin/settings.js:17
+msgid "Role"
+msgstr ""
+
+#: build/admin/settings.js:17
+msgid "Always has every permission"
+msgstr ""
+
+#. translators: %s: role name.
+#: build/admin/settings.js:18
+#, js-format
+msgid "for %s"
+msgstr ""
+
+#: build/admin/settings.js:18
+msgid "Stops every modal on the site at once without changing any of them. It acts straight away, so there’s nothing to save."
+msgstr ""
+
+#: build/admin/settings.js:18
+msgid "Modals are showing."
+msgstr ""
+
+#: build/admin/settings.js:18
+msgid "Pause all…"
+msgstr ""
+
+#: build/admin/settings.js:18
+msgid "Also on the Dashboard, next to Screen Options, and in the command palette (Ctrl+K or ⌘K)."
+msgstr ""
+
+#: build/admin/settings.js:18
+msgid "Recently"
+msgstr ""
+
+#: build/admin/settings.js:19
+msgid "Move modals between sites"
+msgstr ""
+
+#: build/admin/settings.js:20
+msgid "Modals with the same slug are overwritten."
+msgstr ""
+
+#: build/admin/settings.js:20
+msgid "Modals with the same slug are skipped."
+msgstr ""
+
+#: build/admin/settings.js:20
+#: build/admin/settings.js:54
+msgid "Already seen"
+msgstr ""
+
+#: build/admin/settings.js:20
+msgid "Danger zone"
+msgstr ""
+
+#: build/admin/settings.js:20
+#: build/admin/settings.js:54
+msgid "When the plugin is deleted"
+msgstr ""
+
+#: build/admin/settings.js:20
+msgid "Delete all modals and settings"
+msgstr ""
+
+#: build/admin/settings.js:20
+msgid "On: deleting Modal Kit from Plugins removes every modal, style and setting for good. Deactivating is still safe."
+msgstr ""
+
+#: build/admin/settings.js:20
+msgid "Off, so deactivating or reinstalling never loses your work."
+msgstr ""
+
+#: build/admin/settings.js:20
+msgid "Delete everything on uninstall?"
+msgstr ""
+
+#. translators: %d: number of modals.
+#: build/admin/settings.js:21
+#, js-format
+msgid "When you delete Modal Kit from Plugins, %d modal, your styles and every setting will be removed for good. Deactivating is still safe."
+msgid_plural "When you delete Modal Kit from Plugins, %d modals, your styles and every setting will be removed for good. Deactivating is still safe."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/settings.js:21
+msgid "This takes effect when you save."
+msgstr ""
+
+#: build/admin/settings.js:21
+msgid "Turn on"
+msgstr ""
+
+#: build/admin/settings.js:49
+msgid "Version"
+msgstr ""
+
+#: build/admin/settings.js:52
+msgid "How updates install"
+msgstr ""
+
+#: build/admin/settings.js:52
+#: build/admin/settings.js:54
+msgid "Automatic updates"
+msgstr ""
+
+#: build/admin/settings.js:52
+msgid "Uses WordPress’s own automatic updates, so it shows on the Plugins screen too."
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "Holds back new versions during a launch or a busy week."
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "Go back to an earlier version if an update causes a problem. Your modals and settings are kept."
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "In the admin"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "How often modals open, links, who is left out"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "frequency how many per page popups"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "cool-down cooldown seconds delay"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "dismissals seen localStorage cookies"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "roles exclude hide logged-in users"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "anchor hash query url address"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "anchor slug clash"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "Usage counts, problem checks, widget, guides"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "usage stats statistics tracking views clicks privacy beacon"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "retention months delete"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "Privacy policy text"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "gdpr policy suggested text"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "problem checks needs a look health cron schedule"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "needs a look broken links overlapping trigger never fires theme buttons"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "first modal live views notice"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "welcome tour onboarding help"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "reset dashboard panels layout tour"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "wp-admin home screen options at a glance"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "Defaults for new modals, with a live preview"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "default centered corner bar drawer sheet split full-screen inline position"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "mobile responsive sheet"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "width small medium large wide"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "look accent color fonts"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "backdrop dim color opacity"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "x label visible"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "fade rise motion"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "mobile width advanced"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "z-index sticky header on top advanced"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "Names, focus, motion and timing"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "screen reader label aria"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "keyboard"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "screen reader"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "scroll lock inert"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "animation vestibular"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "timer pause wcag"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "Access"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "Which roles can edit, publish and pause"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "roles permissions capabilities shop manager editor author publish"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "Colors, fonts and corners you can reuse"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "import export duplicate delete fonts"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "Pause all, import, export and testing"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "stop disable turn off resume maintenance"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "download json backup move"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "upload json"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "reset testing frequency"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "console log why"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "run again onboarding"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "uninstall delete data remove"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "Version, channel and rollback"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "auto update"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "beta stable"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "hold resume"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "downgrade earlier version"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "What Pro adds, and Pro tips"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "hide badges upgrade"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "Search settings"
+msgstr ""
+
+#: build/admin/settings.js:54
+msgid "Matching settings"
+msgstr ""
+
+#. translators: %s: what was typed.
+#: build/admin/settings.js:55
+#, js-format
+msgid "No settings match “%s”."
+msgstr ""
+
+#: build/admin/settings.js:55
+msgid "This part of the Settings page couldn’t load."
+msgstr ""
+
+#. translators: %s: version number.
+#: build/admin/settings.js:56
+#, js-format
+msgid "Modal Kit %s"
+msgstr ""
+
+#. translators: %d: number of unsaved changes.
+#: build/admin/settings.js:57
+#: build/admin/settings.js:59
+#, js-format
+msgid "%d unsaved change"
+msgid_plural "%d unsaved changes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/settings.js:57
+msgid "All changes saved"
+msgstr ""
+
+#: build/admin/settings.js:57
+msgid "Section"
+msgstr ""
+
+#. translators: %s: section name.
+#: build/admin/settings.js:58
+#, js-format
+msgid "%s (unsaved)"
+msgstr ""
+
+#: build/admin/settings.js:58
+msgid "Unsaved changes"
+msgstr ""
+
+#. translators: %s: list of section names.
+#: build/admin/settings.js:60
+#, js-format
+msgid "in %s"
+msgstr ""
+
+#. translators: 1: list so far, 2: next item.
+#: build/admin/settings.js:61
+#, js-format
+msgctxt "list of items"
+msgid "%1$s, %2$s"
+msgstr ""
+
+#: build/admin/settings.js:61
+msgid "Discard"
+msgstr ""
+
+#: build/admin/settings.js:61
+msgid "Saving…"
+msgstr ""
+
+#: build/admin/settings.js:61
+msgid "Save changes"
 msgstr ""
 
 #: build/admin/wizard.js:1
@@ -2299,19 +5594,11 @@ msgid "Play tours and product clips in a lightbox."
 msgstr ""
 
 #: build/admin/wizard.js:1
-msgid "WooCommerce"
-msgstr ""
-
-#: build/admin/wizard.js:1
 msgid "Quick view, cart drawer and cart offers."
 msgstr ""
 
 #: build/admin/wizard.js:1
 msgid "WooCommerce detected."
-msgstr ""
-
-#: build/admin/wizard.js:1
-msgid "Autumn sale"
 msgstr ""
 
 #: build/admin/wizard.js:1
@@ -2382,10 +5669,6 @@ msgstr ""
 
 #: build/admin/wizard.js:2
 msgid "Brings its own colors and fonts."
-msgstr ""
-
-#: build/admin/wizard.js:2
-msgid "On phones"
 msgstr ""
 
 #: build/admin/wizard.js:2
@@ -2465,10 +5748,6 @@ msgid "Recommended. You can change this later in Settings → Accessibility."
 msgstr ""
 
 #: build/admin/wizard.js:2
-msgid "Create your first modal"
-msgstr ""
-
-#: build/admin/wizard.js:2
 msgid "Picked for what you told us. It opens in the editor as a draft, so nothing goes live yet."
 msgstr ""
 
@@ -2496,7 +5775,7 @@ msgstr ""
 #: build/admin/wizard.js:2
 #: build/editor/index.js:3
 #: build/editor/index.js:4
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "PRO"
 msgstr ""
 
@@ -2506,11 +5785,6 @@ msgstr ""
 
 #: build/admin/wizard.js:2
 msgid "Blank modal"
-msgstr ""
-
-#: build/admin/wizard.js:2
-#: build/editor/index.js:5
-msgid "Start blank"
 msgstr ""
 
 #: build/admin/wizard.js:2
@@ -2776,7 +6050,7 @@ msgid "Click outside"
 msgstr ""
 
 #: build/blocks/modal/index.js:24
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Modal heading"
 msgstr ""
 
@@ -2786,6 +6060,40 @@ msgstr ""
 
 #: build/blocks/modal/index.js:24
 msgid "Your homepage, behind the modal"
+msgstr ""
+
+#. translators: %s: modal title.
+#: build/commands/index.js:3
+#, js-format
+msgid "Edit modal: %s"
+msgstr ""
+
+#: build/commands/index.js:3
+msgid "All modals are paused, so visitors see none of them. Previews still work."
+msgstr ""
+
+#: build/commands/index.js:3
+msgid "Modal Kit: Add new modal"
+msgstr ""
+
+#: build/commands/index.js:3
+msgid "Modal Kit: Open Dashboard"
+msgstr ""
+
+#: build/commands/index.js:3
+msgid "Modal Kit: Resume all modals"
+msgstr ""
+
+#: build/commands/index.js:3
+msgid "Modal Kit: Pause all modals"
+msgstr ""
+
+#: build/commands/index.js:3
+msgid "Modal Kit: Show the guide"
+msgstr ""
+
+#: build/commands/index.js:3
+msgid "Modal Kit: Settings"
 msgstr ""
 
 #. translators: %s: style name, e.g. Fieldnote.
@@ -2875,15 +6183,6 @@ msgid "Features"
 msgstr ""
 
 #: build/editor/index.js:4
-msgid "Pro collections"
-msgstr ""
-
-#: build/editor/index.js:4
-#: build/editor/index.js:8
-msgid "Not now"
-msgstr ""
-
-#: build/editor/index.js:4
 msgid "Starters pick up your theme’s colors, fonts and spacing."
 msgstr ""
 
@@ -2910,10 +6209,6 @@ msgid "No starters match."
 msgstr ""
 
 #: build/editor/index.js:5
-msgid "Compare plans"
-msgstr ""
-
-#: build/editor/index.js:5
 msgid "Free look-alike:"
 msgstr ""
 
@@ -2936,481 +6231,613 @@ msgid "Choose a starter"
 msgstr ""
 
 #: build/editor/index.js:6
-#: build/editor/index.js:13
+msgid "No thanks"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Type / to choose a block"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Heading"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Paragraph"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Buttons"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Image"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "And more · change it any time"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "After 8 seconds"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Scroll 50%"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Inactive 30s"
+msgstr ""
+
+#: build/editor/index.js:6
+#: build/editor/index.js:12
+msgid "Pages"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "All except Checkout"
+msgstr ""
+
+#: build/editor/index.js:6
+#: build/editor/index.js:12
+msgid "Devices"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Desktop and mobile"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "How often"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Once a week"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Until Sunday 23:59"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Save draft"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "A blank modal"
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Type / to add a heading, text, buttons or an image. Or open the inserter’s patterns to start from a ready-made section."
+msgstr ""
+
+#: build/editor/index.js:6
+msgid "Your modal is ready"
+msgstr ""
+
+#. translators: %s: template name.
+#: build/editor/index.js:7
+#, js-format
+msgid "This is the %s template, built from normal blocks. Click any text or image to change it, just like a post."
+msgstr ""
+
+#: build/editor/index.js:7
+msgid "It’s built from normal blocks. Click any text or image to change it, just like a post."
+msgstr ""
+
+#: build/editor/index.js:7
+msgid "In Display rules, limit the pages, devices and dates, and how often one visitor sees it."
+msgstr ""
+
+#: build/editor/index.js:7
+msgid "Pick how it appears"
+msgstr ""
+
+#: build/editor/index.js:7
+msgid "A dialog, a corner, a drawer, a bottom sheet and more. Change it any time from the layout button above the modal. On phones, it switches to a layout that fits unless you choose otherwise."
+msgstr ""
+
+#: build/editor/index.js:7
+msgid "Choose when it opens"
+msgstr ""
+
+#: build/editor/index.js:7
+msgid "After a few seconds, on scroll, when someone is leaving, or when they click a link to it. Set this in Triggers."
+msgstr ""
+
+#: build/editor/index.js:7
+msgid "Decide who sees it"
+msgstr ""
+
+#. translators: %d: number of modals.
+#: build/editor/index.js:8
+#, js-format
+msgid "The site-wide limit of %d modal opening by itself per page still applies."
+msgid_plural "The site-wide limit of %d modals opening by themselves per page still applies."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/editor/index.js:8
+msgid "Publish when it’s ready"
+msgstr ""
+
+#: build/editor/index.js:8
+msgid "Visitors see nothing until you publish. The canvas shows the modal the way visitors will see it, in your theme’s colors and fonts."
+msgstr ""
+
+#: build/editor/index.js:8
+#: build/editor/index.js:15
 msgid "Seconds"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:8
 msgid "Percent of the page"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:8
 msgid "On touch devices"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:8
 msgid "Fast scroll up"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:8
 msgid "Don’t open"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:8
 msgid "Query or hash"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:8
 msgid "Block anchor"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:8
 msgid "Set it in the block’s Advanced panel (HTML anchor)."
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:8
 msgid "Link or button click"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:8
 msgid "Always on"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:8
 msgid "Link any block to this address:"
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:8
 msgid "Save the modal to get its link address."
 msgstr ""
 
-#: build/editor/index.js:6
+#: build/editor/index.js:8
 msgid "Homepage"
 msgstr ""
 
 #. translators: 1: post title, 2: post type, e.g. "About — Page".
-#: build/editor/index.js:7
+#: build/editor/index.js:9
 #, js-format
 msgid "%1$s — %2$s"
 msgstr ""
 
-#: build/editor/index.js:7
-msgid "(no title)"
-msgstr ""
-
 #. translators: 1: label such as "About — Page", 2: its path.
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 #, js-format
 msgid "%1$s (%2$s)"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Search, or type a path…"
 msgstr ""
 
-#: build/editor/index.js:8
-msgid "Tablet"
-msgstr ""
-
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Chrome"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Safari"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Firefox"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Edge"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Opera"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Samsung Internet"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "In-app browsers"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Other"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Modal title"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Custom text"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "First field"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "First button"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Text to copy"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "For example a discount code. Visitors see “Copied” after clicking."
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "See what’s in Pro"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Open link"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Close modal"
 msgstr ""
 
-#: build/editor/index.js:8
-msgid "Copy text"
-msgstr ""
-
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Action"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "When clicked"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "More with Pro"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Learn about Pro for WooCommerce"
 msgstr ""
 
-#: build/editor/index.js:8
-msgid "Hide this panel"
-msgstr ""
-
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Page load + delay"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Open after N seconds on the page"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Scroll depth"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Open once the visitor scrolls this far"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "The pointer leaves the window (desktop)"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Time on site"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Total time across pages this visit"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Inactivity"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "No scroll, click or keypress for N seconds"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "URL hash or query"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Arrive with a query like utm_campaign=autumn, or a #hash"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "Element in view"
 msgstr ""
 
-#: build/editor/index.js:8
+#: build/editor/index.js:10
 msgid "When a block with an anchor scrolls into view"
 msgstr ""
 
 #. translators: %d: number of automatic triggers.
-#: build/editor/index.js:9
+#: build/editor/index.js:11
 #, js-format
 msgid "Triggers (%d)"
 msgstr ""
 
-#: build/editor/index.js:9
+#: build/editor/index.js:11
 msgid "The modal opens when any one of these happens."
 msgstr ""
 
 #. translators: %s: trigger name.
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 #, js-format
 msgid "%s options"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Remove"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Add trigger"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Already added"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Display rules"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Show on"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Only these pages"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Everywhere except"
 msgstr ""
 
-#: build/editor/index.js:10
-msgid "Pages"
-msgstr ""
-
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Except"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Pages inside those sections to leave out."
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Except these pages"
 msgstr ""
 
-#: build/editor/index.js:10
-msgid "Frequency"
-msgstr ""
-
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Once per visit"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Once every few days"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Every time"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Days"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Stop after the visitor clicks a button"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "At most this many times in total"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "0 means no limit. Counts the times it opened by itself; links and buttons always open it."
 msgstr ""
 
-#: build/editor/index.js:10
-msgid "Devices"
+#: build/editor/index.js:12
+msgid "Can show alongside other modals"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
+msgid "Opens by itself even after another modal has opened on this page, and doesn’t count toward the site’s limit. It doesn’t cover the page, so both can be seen."
+msgstr ""
+
+#: build/editor/index.js:12
 msgid "Browsers"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "All browsers"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Only these"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "All except these"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Checked in the visitor’s browser. Brave counts as Chrome; in-app browsers are the ones inside Facebook, Instagram, TikTok and similar apps."
 msgstr ""
 
-#: build/editor/index.js:10
-msgid "Schedule"
-msgstr ""
-
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Start"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "End"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Checked in the visitor’s browser, so it works on static sites. The modal is already in the page, so this won’t keep a code secret until the start date."
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Visitors"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Hide for logged-in users"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Not shown to logged-in users at all, not even from links. Check it with ?modal=preview."
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Only after this many page views"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "0 shows it from the first page."
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Overrides site defaults"
 msgstr ""
 
-#: build/editor/index.js:10
+#: build/editor/index.js:12
 msgid "Uses the site defaults from Settings → Accessibility. Change only what this modal needs."
 msgstr ""
 
 #. translators: %s: option name.
-#: build/editor/index.js:11
+#: build/editor/index.js:13
 #, js-format
 msgid "%s (default)"
 msgstr ""
 
 #. translators: %s: site default.
-#: build/editor/index.js:12
-#: build/editor/index.js:13
+#: build/editor/index.js:14
+#: build/editor/index.js:15
 #, js-format
 msgid "Overridden · site default is %s"
 msgstr ""
 
-#: build/editor/index.js:12
+#: build/editor/index.js:14
 msgid "Name read aloud"
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Overridden"
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Lock page scroll"
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Auto-close after a delay"
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "If turned on, visitors get a pause button."
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Reset to defaults"
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Always on, not settings: native dialog focus trap, Esc to close, focus returns to the trigger, page behind made inert, 44px targets, reduced-motion fade."
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Aspect ratio"
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Autoplay when opened (muted)"
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Resume where they left off"
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Close when the video ends"
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Load video"
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "When the modal opens"
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "With the page"
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Always pauses when the modal closes."
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Privacy"
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Click-to-load screen for embeds"
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Use youtube-nocookie.com"
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Click-to-load message"
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Loads from YouTube, which may set cookies."
 msgstr ""
 
-#: build/editor/index.js:13
+#: build/editor/index.js:15
 msgid "Captions come from the Video block’s own text tracks. Visitors who prefer reduced motion press play themselves."
+msgstr ""
+
+#: build/editor/index.js:15
+msgid "Show the Modal Kit guide"
+msgstr ""
+
+#: build/editor/index.js:15
+msgid "Getting started with your modal"
+msgstr ""
+
+#: build/editor/index.js:15
+msgid "Start editing"
+msgstr ""
+
+#: build/editor/index.js:15
+msgid "Guide closed. Bring it back from ⋮ Options any time."
+msgstr ""
+
+#: build/editor/index.js:15
+msgid "Show again"
 msgstr ""
 
 #: build/extensions/video-lightbox.js:1

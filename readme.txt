@@ -167,3 +167,8 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 
 = 1.0.0 - 2026-11-27 =
 * First release.
+
+== Upgrade Notice ==
+
+= 1.1.0 =
+Adds the Dashboard, Pause all, Access and a rebuilt Settings page. Every modal and setting is kept. Usage counts start with this version and store no personal data.
