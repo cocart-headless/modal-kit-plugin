@@ -9,10 +9,21 @@ const paths = JSON.parse( process.env.STATIC_PATHS ?? '{}' );
 
 test.describe( 'Static export', () => {
 	let wordpressRequests = [];
+	let consoleErrors = [];
 
 	test.beforeEach( async ( { page } ) => {
 		// Any request back to WordPress is a failure on a static site.
 		wordpressRequests = [];
+		consoleErrors = [];
+		// Nothing on a static page may log an error, or throw.
+		page.on( 'console', ( message ) => {
+			if ( message.type() === 'error' ) {
+				consoleErrors.push( message.text() );
+			}
+		} );
+		page.on( 'pageerror', ( error ) =>
+			consoleErrors.push( error.message )
+		);
 		page.on( 'request', ( request ) => {
 			if (
 				/wp-admin|admin-ajax|wp-json|\?rest_route=/.test(
@@ -26,6 +37,7 @@ test.describe( 'Static export', () => {
 
 	test.afterEach( () => {
 		expect( wordpressRequests ).toEqual( [] );
+		expect( consoleErrors ).toEqual( [] );
 	} );
 
 	test( 'the script modules and import map are exported', async ( {
