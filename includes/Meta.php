@@ -26,6 +26,11 @@ final class Meta {
 	const KEYS = array( 'enabled', 'allow_concurrent', 'triggers', 'rules', 'overrides' );
 
 	/**
+	 * Meta key: where the modal started (template:{pattern} or blank).
+	 */
+	const SOURCE = '_modal_kit_source';
+
+	/**
 	 * Decoded schema cache.
 	 *
 	 * @var array<string, array<string, mixed>>|null
@@ -70,6 +75,28 @@ final class Meta {
 				)
 			);
 		}
+
+		// Where the modal started, for the editor guide's first page. Not a
+		// setting: exports and copies leave it out.
+		register_post_meta(
+			PostType::NAME,
+			self::SOURCE,
+			array(
+				'type'              => 'string',
+				'description'       => 'Where the modal started: template:{pattern name} or blank.',
+				'single'            => true,
+				'default'           => '',
+				'sanitize_callback' => static function ( $value ) {
+					$value = (string) $value;
+
+					return 'blank' === $value || preg_match( '#^template:[a-z0-9/_-]{1,190}$#', $value ) ? $value : '';
+				},
+				'auth_callback'     => static function ( $allowed, $meta_key, $post_id ) {
+					return current_user_can( 'edit_post', $post_id );
+				},
+				'show_in_rest'      => true,
+			)
+		);
 	}
 
 	/**

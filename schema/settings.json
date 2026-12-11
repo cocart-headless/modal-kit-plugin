@@ -230,11 +230,16 @@
 		"additionalProperties": false,
 		"default": {
 			"milestones": true,
+			"guides": true,
 			"widget": "offer"
 		},
 		"properties": {
 			"milestones": {
 				"description": "Celebrate milestones on the Dashboard.",
+				"type": "boolean"
+			},
+			"guides": {
+				"description": "Show short guides the first time someone opens the Dashboard or the modal editor.",
 				"type": "boolean"
 			},
 			"widget": {

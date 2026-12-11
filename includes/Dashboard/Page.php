@@ -755,6 +755,9 @@ final class Page {
 			'dismissed'   => (object) Upsell::dismissed(),
 			'pause'       => Pause::data(),
 			'milestone'   => Milestones::current( get_current_user_id() ),
+			'guides'      => (bool) Settings::value( 'dashboard_settings', 'guides' ),
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Opens the guide; changes nothing.
+			'openGuide'   => isset( $_GET['guide'] ),
 			'can'         => array(
 				'create'   => $create,
 				'settings' => SettingsPage::can_manage(),

@@ -27,6 +27,36 @@ final class Editor {
 	public function register_hooks() {
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_everywhere' ) );
+		add_action( 'wp_insert_post', array( __CLASS__, 'note_source' ), 10, 3 );
+	}
+
+	/**
+	 * A modal opened from a link that names its start (Add New Modal with
+	 * ?mk_pattern=…, from the Dashboard or the setup wizard) notes it as it's
+	 * created, so the editor guide knows without marking the new modal as
+	 * changed.
+	 *
+	 * @param int      $post_id Post ID.
+	 * @param \WP_Post $post    Post.
+	 * @param bool     $update  Whether it's an update.
+	 * @return void
+	 */
+	public static function note_source( $post_id, $post, $update ) {
+		global $pagenow;
+
+		if ( $update || 'post-new.php' !== $pagenow || ! $post instanceof \WP_Post || PostType::NAME !== $post->post_type || 'auto-draft' !== $post->post_status ) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Opening the editor; nothing is changed but the new draft's own note.
+		$pattern = isset( $_GET['mk_pattern'] ) ? sanitize_text_field( wp_unslash( $_GET['mk_pattern'] ) ) : '';
+
+		if ( '' === $pattern ) {
+			return;
+		}
+
+		// The registered meta's sanitising keeps only blank or template:{name}.
+		update_post_meta( (int) $post_id, Meta::SOURCE, 'blank' === $pattern ? 'blank' : 'template:' . $pattern );
 	}
 
 	/**
@@ -120,6 +150,9 @@ final class Editor {
 			'fonts'           => Styles::available_fonts(),
 			'canManageStyles' => Admin\SettingsPage::can_manage(),
 			'stylesUrl'       => Admin\SettingsPage::url( 'styles' ),
+			// The editor guide.
+			'guides'          => (bool) Settings::value( 'dashboard_settings', 'guides' ),
+			'autoOpenLimit'   => (int) Settings::value( 'general', 'autoOpenLimit' ),
 		);
 	}
 

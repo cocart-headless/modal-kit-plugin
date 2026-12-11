@@ -533,6 +533,43 @@ add_filter(
 	}
 );
 
+// Modal Kit's guides count as seen unless a test says otherwise, so they
+// don't cover the screens every other test uses. tests/e2e/guides.spec.js
+// sets them to false to see them, and resets the preferences after.
+add_filter(
+	'get_user_metadata',
+	static function ( $value, $user_id, $meta_key ) {
+		static $reading = false;
+		global $wpdb;
+
+		if ( $reading || $wpdb->get_blog_prefix() . 'persisted_preferences' !== $meta_key ) {
+			return $value;
+		}
+
+		$reading     = true;
+		$preferences = get_user_meta( $user_id, $meta_key, true );
+		$reading     = false;
+		$preferences = is_array( $preferences ) ? $preferences : array();
+		$guides      = isset( $preferences['modal-kit'] ) && is_array( $preferences['modal-kit'] ) ? $preferences['modal-kit'] : array();
+
+		foreach ( array( 'dashboardGuide', 'editorGuide', 'proGuide' ) as $key ) {
+			if ( ! array_key_exists( $key, $guides ) ) {
+				$guides[ $key ] = true;
+			}
+		}
+
+		$preferences['modal-kit'] = $guides;
+
+		if ( ! isset( $preferences['_modified'] ) ) {
+			$preferences['_modified'] = gmdate( 'c', 0 );
+		}
+
+		return array( $preferences );
+	},
+	10,
+	3
+);
+
 // Milestone notices stay off unless a spec turns them on with the option
 // modal_kit_e2e_milestones, so the first modal a spec publishes doesn't put
 // one above every Dashboard after it.

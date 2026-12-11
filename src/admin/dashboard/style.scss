@@ -7,6 +7,7 @@
 
 @use "../components/style" as loading;
 @use "../pause/style" as pause;
+@use "../../components/guide/style" as guide;
 @use "../components/targets";
 
 $border: #dcdcde;

@@ -138,4 +138,55 @@ class MetaTest extends WP_UnitTestCase {
 
 		$this->assertFalse( current_user_can( 'edit_post_meta', $post_id, Meta::PREFIX . 'rules' ) );
 	}
+
+	public function test_the_start_note_keeps_only_blank_or_a_template_name() {
+		$post_id = self::factory()->post->create( array( 'post_type' => PostType::NAME ) );
+
+		$this->assertArrayHasKey( Meta::SOURCE, get_registered_meta_keys( 'post', PostType::NAME ) );
+
+		foreach ( array(
+			'blank'                          => 'blank',
+			'template:modal-kit/autumn-sale' => 'template:modal-kit/autumn-sale',
+			'template:'                      => '',
+			'template:<script>'              => '',
+			'Template:modal-kit/autumn-sale' => '',
+			'somewhere'                      => '',
+		) as $value => $kept ) {
+			update_post_meta( $post_id, Meta::SOURCE, $value );
+			$this->assertSame( $kept, get_post_meta( $post_id, Meta::SOURCE, true ), $value );
+		}
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
+		$this->assertFalse( current_user_can( 'edit_post_meta', $post_id, Meta::SOURCE ) );
+		wp_set_current_user( self::$editor );
+		$this->assertTrue( current_user_can( 'edit_post_meta', $post_id, Meta::SOURCE ) );
+	}
+
+	public function test_a_new_modal_from_the_chooser_link_notes_its_start() {
+		global $pagenow;
+
+		$previous = $pagenow;
+		$draft    = function ( $pattern ) {
+			$_GET['mk_pattern'] = $pattern;
+			$post_id            = self::factory()->post->create(
+				array(
+					'post_type'   => PostType::NAME,
+					'post_status' => 'auto-draft',
+				)
+			);
+			unset( $_GET['mk_pattern'] );
+
+			return get_post_meta( $post_id, Meta::SOURCE, true );
+		};
+
+		$pagenow = 'post-new.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$this->assertSame( 'template:modal-kit/autumn-sale', $draft( 'modal-kit/autumn-sale' ) );
+		$this->assertSame( 'blank', $draft( 'blank' ) );
+		$this->assertSame( '', $draft( '' ) );
+
+		// Saving an existing modal, or anywhere else, leaves it alone.
+		$pagenow = 'post.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$this->assertSame( '', $draft( 'blank' ) );
+		$pagenow = $previous; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+	}
 }

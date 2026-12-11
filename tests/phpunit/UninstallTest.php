@@ -198,13 +198,24 @@ class UninstallTest extends WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function test_pause_milestones_and_widget_go() {
+	public function test_pause_milestones_widget_and_guides_go() {
+		global $wpdb;
+
 		$user = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		$key  = $wpdb->get_blog_prefix() . 'persisted_preferences';
 
 		\ModalKit\Pause::pause( '', time() + HOUR_IN_SECONDS, $user );
 		\ModalKit\Milestones::reach( 'first-live', 1 );
 		\ModalKit\Milestones::dismiss( $user, 'first-live' );
 		update_user_meta( $user, \ModalKit\Dashboard\Widget::CHOICE, 'on' );
+		update_user_meta(
+			$user,
+			$key,
+			array(
+				'core'      => array( 'welcomeGuide' => false ),
+				'modal-kit' => array( 'editorGuide' => true ),
+			)
+		);
 
 		$this->install_plugin_requiring( 'modal-kit-other' );
 		$this->uninstall();
@@ -214,6 +225,7 @@ class UninstallTest extends WP_UnitTestCase {
 		$this->assertFalse( get_option( \ModalKit\Milestones::OPTION ) );
 		$this->assertFalse( metadata_exists( 'user', $user, \ModalKit\Milestones::USER_META ) );
 		$this->assertSame( '', get_user_meta( $user, \ModalKit\Dashboard\Widget::CHOICE, true ) );
+		$this->assertSame( array( 'core' => array( 'welcomeGuide' => false ) ), get_user_meta( $user, $key, true ), 'WordPress’s own preferences stay.' );
 	}
 
 	/**
