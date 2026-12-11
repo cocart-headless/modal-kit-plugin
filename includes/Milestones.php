@@ -7,6 +7,7 @@
 
 namespace ModalKit;
 
+use ModalKit\Health\Checks\ThemeClash;
 use WP_Post;
 
 defined( 'ABSPATH' ) || exit;
@@ -242,7 +243,7 @@ final class Milestones {
 				'text'   => sprintf( __( '%s is published. Its numbers appear here once visitors see it.', 'modal-kit' ), $title ),
 				'action' => array(
 					'label' => __( 'View it on your site', 'modal-kit' ),
-					'url'   => self::preview_url( $modal ),
+					'url'   => ThemeClash::preview_url( $modal ),
 				),
 				'tone'   => 'live',
 			);
@@ -288,36 +289,6 @@ final class Milestones {
 			'tone'   => (string) ( $notice['tone'] ?? 'live' ),
 			'pro'    => ! empty( $notice['pro'] ),
 		);
-	}
-
-	/**
-	 * Where to see a modal on the site: the first page it's shown on, with
-	 * ?modal=preview.
-	 *
-	 * @param int $id Modal ID.
-	 * @return string
-	 */
-	private static function preview_url( $id ) {
-		$rules = Meta::get( $id, 'rules' );
-		$url   = home_url( '/' );
-
-		if ( 'include' === $rules['showOn']['mode'] ) {
-			foreach ( (array) $rules['showOn']['include'] as $entry ) {
-				$entry = trim( (string) $entry );
-
-				if ( preg_match( '/^post:(\d+)$/', $entry, $match ) && get_permalink( (int) $match[1] ) ) {
-					$url = (string) get_permalink( (int) $match[1] );
-					break;
-				}
-
-				if ( '' !== $entry && '/' === $entry[0] ) {
-					$url = home_url( rtrim( $entry, '*' ) );
-					break;
-				}
-			}
-		}
-
-		return add_query_arg( 'modal', 'preview', $url );
 	}
 
 	/**

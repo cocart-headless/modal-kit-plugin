@@ -30,5 +30,6 @@ require_once MODAL_KIT_PATH . 'includes/autoload.php';
 register_activation_hook( __FILE__, array( 'ModalKit\Wizard', 'activate' ) );
 register_activation_hook( __FILE__, array( 'ModalKit\Upgrade\Runner', 'activate' ) );
 register_deactivation_hook( __FILE__, array( 'ModalKit\Usage', 'deactivate' ) );
+register_deactivation_hook( __FILE__, array( 'ModalKit\Health\Runner', 'deactivate' ) );
 
 ModalKit\Plugin::instance()->boot();

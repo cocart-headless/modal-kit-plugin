@@ -300,6 +300,9 @@ final class Render {
 			'breakpoint'    => (int) Settings::value( 'display', 'breakpoint' ),
 			// Where usage counts go ('' when this page sends none).
 			'usage'         => Usage::endpoint(),
+			// Where the theme button check reports (only for people who see
+			// the Dashboard, never for visitors or a static export).
+			'clash'         => Health\Runner::clash_report(),
 			'i18n'          => array(
 				'pause'      => __( 'Pause', 'modal-kit' ),
 				'playVideo'  => __( 'Play video', 'modal-kit' ),
@@ -416,6 +419,12 @@ final class Render {
 
 		if ( 'none' === $a11y['reducedMotion'] ) {
 			$classes[] = 'modal-kit--rm-none';
+		}
+
+		// A fixed style whose buttons the theme restyles anyway gets the last
+		// word (Needs a look → Keep the modal's style).
+		if ( '' !== $resolved['style']['slug'] && get_post_meta( $post->ID, Health\Checks\ThemeClash::STRONG_META, true ) ) {
+			$classes[] = 'mk-style--strong-buttons';
 		}
 
 		$attributes = array(

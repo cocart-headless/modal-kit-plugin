@@ -1,11 +1,17 @@
 /**
- * Dashboard: what feeds the Dashboard page (usage counts), milestones, and
- * the widget on the WordPress Dashboard.
+ * Dashboard: what feeds the Dashboard page (usage counts and the problem
+ * checks behind Needs a look), milestones, and the widget on the WordPress
+ * Dashboard.
  */
 import { __ } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 import { useState } from '@wordpress/element';
-import { Button, SelectControl, ToggleControl } from '@wordpress/components';
+import {
+	Button,
+	CheckboxControl,
+	SelectControl,
+	ToggleControl,
+} from '@wordpress/components';
 import { useCopyToClipboard } from '@wordpress/compose';
 import { applyFilters } from '@wordpress/hooks';
 
@@ -253,6 +259,80 @@ function UsageCounts( { notify } ) {
 }
 
 /**
+ * Which checks feed Needs a look, and whether they run every hour.
+ */
+function ProblemChecks() {
+	const [ health, update ] = useSettingsTab( 'health_settings' );
+	const checks = window.modalKitSettings?.health?.checks ?? [];
+	const enabled = health.checks ?? {};
+
+	return (
+		<Section
+			id="modal-kit-card-health"
+			title={ __( 'Problem checks', 'modal-kit' ) }
+			description={ __(
+				'What Needs a look on the Dashboard looks for. Nothing changes on the site until someone presses a fix.',
+				'modal-kit'
+			) }
+			isNew
+		>
+			<Row
+				label={ __( 'Schedule', 'modal-kit' ) }
+				anchor="modal-kit-row-health-hourly"
+			>
+				<ToggleControl
+					__nextHasNoMarginBottom
+					label={ __( 'Check every hour', 'modal-kit' ) }
+					help={
+						health.hourly
+							? __(
+									'Broken links are checked once a day. Check now on the Dashboard runs every check straight away.',
+									'modal-kit'
+								)
+							: __(
+									'Checks run only when someone presses Check now on the Dashboard.',
+									'modal-kit'
+								)
+					}
+					checked={ !! health.hourly }
+					onChange={ ( hourly ) => update( { hourly } ) }
+				/>
+			</Row>
+			<Row
+				label={ __( 'Look for', 'modal-kit' ) }
+				anchor="modal-kit-row-health-checks"
+			>
+				<fieldset>
+					<legend className="screen-reader-text">
+						{ __( 'Problem checks', 'modal-kit' ) }
+					</legend>
+					{ checks.map( ( check ) => (
+						<CheckboxControl
+							__nextHasNoMarginBottom
+							key={ check.id }
+							label={ check.label }
+							// A check the settings don't list runs.
+							checked={ enabled[ check.id ] !== false }
+							onChange={ ( on ) =>
+								update( {
+									checks: { ...enabled, [ check.id ]: on },
+								} )
+							}
+						/>
+					) ) }
+				</fieldset>
+				<Help>
+					{ __(
+						'Theme restyles buttons is checked when you preview a modal on the site.',
+						'modal-kit'
+					) }
+				</Help>
+			</Row>
+		</Section>
+	);
+}
+
+/**
  * Shown instead when another plugin does the counting.
  */
 function CountedElsewhere() {
@@ -295,6 +375,7 @@ export default function Dashboard( { notify } ) {
 	return (
 		<>
 			{ usageCard }
+			<ProblemChecks />
 			<Milestones notify={ notify } />
 			<WidgetCard />
 		</>

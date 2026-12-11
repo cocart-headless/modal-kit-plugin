@@ -1,5 +1,5 @@
 {
-	"$comment": "Site settings, one option per Settings tab (and, since 1.1.0, one per Dashboard settings card: usage, dashboard_settings). Registered with register_setting (show_in_rest) and read by the settings app through core-data.",
+	"$comment": "Site settings, one option per Settings tab (and, since 1.1.0, one per Dashboard settings card: usage, health_settings, dashboard_settings). Registered with register_setting (show_in_rest) and read by the settings app through core-data.",
 	"general": {
 		"type": "object",
 		"additionalProperties": false,
@@ -198,6 +198,30 @@
 				"description": "Months of daily counts to keep.",
 				"type": "integer",
 				"enum": [ 3, 6, 13, 25 ]
+			}
+		}
+	},
+	"health_settings": {
+		"type": "object",
+		"additionalProperties": false,
+		"default": {
+			"hourly": true,
+			"checks": {
+				"trigger-never-fires": true,
+				"overlap": true,
+				"broken-link": true,
+				"theme-clash": true
+			}
+		},
+		"properties": {
+			"hourly": {
+				"description": "Run the problem checks every hour (they also run on Check now).",
+				"type": "boolean"
+			},
+			"checks": {
+				"description": "Which checks run, by id. Add-ons add their own checks; a check missing here runs.",
+				"type": "object",
+				"additionalProperties": { "type": "boolean" }
 			}
 		}
 	},

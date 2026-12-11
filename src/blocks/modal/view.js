@@ -423,6 +423,27 @@ on( 'close', ( entry ) => {
 	}
 } );
 
+// The theme button check: loaded only for people who see the Dashboard,
+// when a modal with a fixed style opens.
+let clashModule = null;
+
+on( 'open', ( entry ) => {
+	if (
+		! state.clash?.url ||
+		! ( entry.config.id > 0 ) ||
+		! entry.dialog.classList.contains( 'mk-style' )
+	) {
+		return;
+	}
+
+	clashModule ??= import(
+		/* webpackChunkName: "clash" */ '../../runtime/clash'
+	);
+	clashModule
+		.then( ( clash ) => clash.check( entry, state.clash ) )
+		.catch( () => {} );
+} );
+
 // Video: loaded only for modals that have it.
 let videoModule = null;
 function loadVideoModule() {
