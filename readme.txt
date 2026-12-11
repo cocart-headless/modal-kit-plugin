@@ -146,6 +146,7 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 * New: Choose and reorder Dashboard panels in Screen Options, by dragging them, or with Customise on a phone.
 * New: Short guides for the Dashboard and the modal editor.
 * New: Optional Modal Kit widget for the WordPress Dashboard.
+* New: Modal Kit commands in the Ctrl/⌘+K command palette.
 * New: Settings → Dashboard for usage counts, problem checks, milestones, guides and the WordPress Dashboard widget.
 * New: Settings → Access to choose which roles can view results, edit, publish, pause and change settings.
 * New: Mobile layouts for every Modal Kit admin screen.

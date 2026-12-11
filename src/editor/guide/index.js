@@ -1,8 +1,8 @@
 /**
  * The editor guide: five short pages the first time someone starts a modal
  * from a template or blank (page one differs for each), shown once per
- * person and opened again from ⋮ Options. Add-ons add pages through the JS
- * filter `modalKit.editorGuide.pages`.
+ * person and opened again from ⋮ Options or the command palette. Add-ons add
+ * pages through the JS filter `modalKit.editorGuide.pages`.
  */
 import { Guide } from '@wordpress/components';
 import { useDispatch, useSelect } from '@wordpress/data';

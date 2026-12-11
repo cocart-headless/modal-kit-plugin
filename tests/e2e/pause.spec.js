@@ -1,7 +1,7 @@
 /**
  * Pause all: from the Dashboard switch, Settings → Tools, the banner on
- * other Modal Kit screens; what visitors see while paused; and the admin
- * bar item.
+ * other Modal Kit screens and the command palette; what visitors see while
+ * paused; and the admin bar item.
  */
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
 const {
@@ -219,6 +219,45 @@ test.describe( 'Pause all', () => {
 		await expect(
 			page.locator( '#wp-admin-bar-modal-kit-paused' )
 		).toBeVisible();
+	} );
+
+	test( 'the command palette pauses and resumes', async ( {
+		admin,
+		page,
+	} ) => {
+		await admin.visitAdminPage( ...DASHBOARD );
+
+		const palette = async ( command ) => {
+			await page.keyboard.press( 'ControlOrMeta+k' );
+			const search = page.getByRole( 'combobox', {
+				name: 'Search commands and settings',
+			} );
+			await search.fill( command );
+			await page
+				.getByRole( 'option' )
+				.filter( { hasText: command } )
+				.click();
+		};
+
+		await palette( 'Modal Kit: Pause all modals' );
+
+		const dialog = page.getByRole( 'dialog', {
+			name: 'Pause all modals?',
+		} );
+		await expect( dialog ).toContainText( '1 live modal' );
+		await dialog
+			.getByRole( 'button', { name: 'Pause all modals' } )
+			.click();
+
+		// Modal Kit's screens reload to show the new state.
+		await expect(
+			page.getByRole( 'region', { name: 'Modals paused' } )
+		).toBeVisible();
+
+		await palette( 'Modal Kit: Resume all modals' );
+		await expect(
+			page.getByRole( 'region', { name: 'Modals paused' } )
+		).toBeHidden();
 	} );
 
 	test( 'a modal’s editor says modals are paused, and resumes them', async ( {

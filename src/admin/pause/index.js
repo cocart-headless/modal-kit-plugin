@@ -1,7 +1,7 @@
 /**
  * Pause all: the state, the confirmation, the banner and the switch. The
- * Dashboard and Settings → Tools each bundle a copy; they keep each other
- * (and the admin bar) up to date with a window event.
+ * Dashboard, Settings → Tools and the command palette each bundle a copy;
+ * they keep each other (and the admin bar) up to date with a window event.
  * Each bundle's own stylesheet pulls in ./style.scss.
  */
 import { speak } from '@wordpress/a11y';

@@ -14,6 +14,7 @@ const ENTRIES = {
 	'admin/wizard': './src/admin/wizard/index.js',
 	'admin/dashboard': './src/admin/dashboard/index.js',
 	'admin/pro-preview': './src/admin/pro-preview/index.js',
+	'commands/index': './src/commands/index.js',
 };
 
 const [ scriptConfig, ...moduleConfigs ] = Array.isArray( defaultConfig )

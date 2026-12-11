@@ -93,7 +93,7 @@ function PauseAll( { notify } ) {
 				) }
 				<Help>
 					{ __(
-						'Also on the Dashboard, next to Screen Options.',
+						'Also on the Dashboard, next to Screen Options, and in the command palette (Ctrl+K or ⌘K).',
 						'modal-kit'
 					) }
 				</Help>
