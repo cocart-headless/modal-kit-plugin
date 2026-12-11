@@ -198,9 +198,10 @@ class UninstallTest extends WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
-	public function test_milestones_and_widget_go() {
+	public function test_pause_milestones_and_widget_go() {
 		$user = self::factory()->user->create( array( 'role' => 'administrator' ) );
 
+		\ModalKit\Pause::pause( '', time() + HOUR_IN_SECONDS, $user );
 		\ModalKit\Milestones::reach( 'first-live', 1 );
 		\ModalKit\Milestones::dismiss( $user, 'first-live' );
 		update_user_meta( $user, \ModalKit\Dashboard\Widget::CHOICE, 'on' );
@@ -208,8 +209,29 @@ class UninstallTest extends WP_UnitTestCase {
 		$this->install_plugin_requiring( 'modal-kit-other' );
 		$this->uninstall();
 
+		$this->assertFalse( wp_next_scheduled( \ModalKit\Pause::HOOK ) );
+		$this->assertFalse( get_option( \ModalKit\Pause::OPTION ) );
 		$this->assertFalse( get_option( \ModalKit\Milestones::OPTION ) );
 		$this->assertFalse( metadata_exists( 'user', $user, \ModalKit\Milestones::USER_META ) );
 		$this->assertSame( '', get_user_meta( $user, \ModalKit\Dashboard\Widget::CHOICE, true ) );
+	}
+
+	/**
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 *
+	 * @return void
+	 */
+	public function test_the_resume_event_always_goes() {
+		\ModalKit\Pause::pause( '', time() + HOUR_IN_SECONDS, 1 );
+
+		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+			define( 'WP_UNINSTALL_PLUGIN', 'modal-kit/modal-kit.php' );
+		}
+		include MODAL_KIT_PATH . 'uninstall.php';
+
+		$this->assertFalse( wp_next_scheduled( \ModalKit\Pause::HOOK ) );
+		// The pause itself stays while "delete everything" is off.
+		$this->assertTrue( \ModalKit\Pause::is_paused() );
 	}
 }

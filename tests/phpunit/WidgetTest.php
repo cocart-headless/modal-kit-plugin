@@ -7,6 +7,7 @@
 
 use ModalKit\Dashboard\Widget;
 use ModalKit\Meta;
+use ModalKit\Pause;
 use ModalKit\PostType;
 use ModalKit\Settings;
 use ModalKit\Usage;
@@ -127,6 +128,7 @@ class WidgetTest extends WP_UnitTestCase {
 
 		$data = Widget::data();
 		$this->assertSame( 2, $data['live'] );
+		$this->assertFalse( $data['paused'] );
 		$this->assertSame( 250, $data['shown'] );
 		$this->assertSame( 15, $data['clicks'] );
 		$this->assertSame( 'Autumn sale', $data['top']['title'] );
@@ -139,6 +141,11 @@ class WidgetTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( '<strong>6.0%</strong><span>click rate</span>', $html );
 		$this->assertStringContainsString( 'Top this week:', $html );
 		$this->assertStringContainsString( '7.5%', $html );
+
+		Pause::pause( '', 0, self::$admin );
+		ob_start();
+		Widget::render();
+		$this->assertStringContainsString( '<strong>0</strong><span>live · paused</span>', (string) ob_get_clean() );
 	}
 
 	public function test_add_ons_change_the_numbers() {

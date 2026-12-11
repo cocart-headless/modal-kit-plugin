@@ -9,6 +9,7 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - Dashboard, the first page under Modal Kit, with times shown, button clicks, quick closes and your setup at a glance.
 - Needs a look finds modals that never open, overlapping modals, broken links and theme button clashes, with one-click fixes you can undo.
 - Coming up shows the next 30 days of scheduled modals and where they overlap.
+- Pause all modals at once, with a reason and an automatic resume time.
 - Choose and reorder Dashboard panels in Screen Options, by dragging them, or with Customise on a phone.
 - Optional Modal Kit widget for the WordPress Dashboard.
 - Settings → Dashboard for usage counts, problem checks, milestones and the WordPress Dashboard widget.

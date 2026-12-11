@@ -9,6 +9,7 @@ namespace ModalKit\Dashboard;
 
 use ModalKit\Admin\SettingsPage;
 use ModalKit\Health\Runner;
+use ModalKit\Pause;
 use ModalKit\PostType;
 use ModalKit\Settings;
 use ModalKit\Usage;
@@ -162,6 +163,7 @@ final class Widget {
 
 		$data = array(
 			'live'     => (int) $counts['live'],
+			'paused'   => Pause::is_paused(),
 			'shown'    => (int) $totals['shown'],
 			'clicks'   => (int) $totals['clicks'],
 			'top'      => $top,
@@ -203,8 +205,8 @@ final class Widget {
 		$data  = self::data();
 		$stats = array(
 			array(
-				'value' => number_format_i18n( $data['live'] ),
-				'label' => __( 'live', 'modal-kit' ),
+				'value' => $data['paused'] ? '0' : number_format_i18n( $data['live'] ),
+				'label' => $data['paused'] ? __( 'live · paused', 'modal-kit' ) : __( 'live', 'modal-kit' ),
 			),
 			array(
 				'value' => number_format_i18n( $data['shown'] ),

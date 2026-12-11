@@ -11,6 +11,7 @@ use ModalKit\Accessibility;
 use ModalKit\Editor;
 use ModalKit\Dashboard\Page;
 use ModalKit\Health\Runner;
+use ModalKit\Pause;
 use ModalKit\Admin\ModalList;
 use ModalKit\Plugin;
 use ModalKit\PostType;
@@ -255,6 +256,8 @@ final class SettingsPage {
 			'health'       => array(
 				'checks' => Runner::labels(),
 			),
+			// Settings → Tools → Pause all modals.
+			'pause'        => Pause::data(),
 			'dashboardUrl' => Page::url(),
 		);
 	}

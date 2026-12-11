@@ -142,6 +142,7 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 * New: Dashboard, the first page under Modal Kit, with times shown, button clicks, quick closes and your setup at a glance.
 * New: Needs a look finds modals that never open, overlapping modals, broken links and theme button clashes, with one-click fixes you can undo.
 * New: Coming up shows the next 30 days of scheduled modals and where they overlap.
+* New: Pause all modals at once, with a reason and an automatic resume time.
 * New: Choose and reorder Dashboard panels in Screen Options, by dragging them, or with Customise on a phone.
 * New: Optional Modal Kit widget for the WordPress Dashboard.
 * New: Settings → Dashboard for usage counts, problem checks, milestones and the WordPress Dashboard widget.

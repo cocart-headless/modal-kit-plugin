@@ -8,6 +8,7 @@
 @use "../../components/overlay-color/style" as overlay-color;
 @use "../../components/style-options/style" as style-options;
 @use "../../components/style-picker/style" as style-picker;
+@use "../pause/style" as pause;
 @use "../components/style" as loading;
 @use "cards";
 @use "../components/targets";

@@ -10,13 +10,19 @@ import { change, daysBetween, number, percent, shortDay } from './format';
 
 /**
  * Under the times-shown number: "Counting since Dec 3" for the first 30
- * days, then the change on the previous period.
+ * days, then the change on the previous period. While modals are paused,
+ * says nothing is counted.
  *
- * @param {Object} summary Summary from the REST route.
+ * @param {Object} summary   Summary from the REST route.
+ * @param {Object} [context] Dashboard context.
  * @return {Object|string} { text, trend } or ''.
  */
-function shownNote( summary ) {
+function shownNote( summary, context ) {
 	const { since, range, totals, previous } = summary;
+
+	if ( context?.pause?.paused ) {
+		return __( 'nothing counted while paused', 'modal-kit' );
+	}
 
 	if ( since && daysBetween( since, range.to ) <= 30 ) {
 		return sprintf(
@@ -53,10 +59,18 @@ function ownTiles() {
 		{
 			id: 'live',
 			label: __( 'Live modals', 'modal-kit' ),
-			value: ( summary ) => number( summary.modals.live ),
-			note: ( summary ) => {
+			value: ( summary, context ) =>
+				context?.pause?.paused
+					? sprintf(
+							/* translators: %s: number of live modals. */
+							__( '0 of %s', 'modal-kit' ),
+							number( summary.modals.live )
+						)
+					: number( summary.modals.live ),
+			note: ( summary, context ) => {
 				const { scheduled, drafts } = summary.modals;
-				const parts = [];
+				const paused = context?.pause?.paused;
+				const parts = paused ? [ __( 'paused', 'modal-kit' ) ] : [];
 
 				if ( scheduled ) {
 					parts.push(
@@ -78,7 +92,9 @@ function ownTiles() {
 					);
 				}
 
-				return parts.join( ' · ' );
+				return paused
+					? { tone: 'alert', text: parts.join( ' · ' ) }
+					: parts.join( ' · ' );
 			},
 		},
 		{

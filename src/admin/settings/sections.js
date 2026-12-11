@@ -264,9 +264,17 @@ function ownSections() {
 		{
 			name: 'tools',
 			title: __( 'Tools', 'modal-kit' ),
-			hint: __( 'Import, export and testing', 'modal-kit' ),
+			hint: __( 'Pause all, import, export and testing', 'modal-kit' ),
 			Component: Tools,
 			search: [
+				entry(
+					'modal-kit-row-pause-all',
+					__( 'Pause all modals', 'modal-kit' ),
+					__(
+						'stop disable turn off resume maintenance',
+						'modal-kit'
+					)
+				),
 				entry(
 					'modal-kit-row-export',
 					__( 'Export', 'modal-kit' ),

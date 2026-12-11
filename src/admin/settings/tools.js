@@ -16,7 +16,118 @@ import { applyFilters } from '@wordpress/hooks';
 import { useState } from '@wordpress/element';
 
 import { clearAll } from '../../runtime/storage';
+import { PauseDialog, resumeAll, usePauseState } from '../pause';
+import { historyLine } from '../pause/words';
 import { Help, Row, Section, useSettingsTab } from './components';
+
+/**
+ * Pause all modals: acts at once, so it isn't part of the save bar.
+ *
+ * @param {Object}                                    props        Props.
+ * @param {(status: string, message: string) => void} props.notify Shows a message.
+ * @return {Element|null} Card.
+ */
+function PauseAll( { notify } ) {
+	const [ pause, setPause ] = usePauseState( window.modalKitSettings?.pause );
+	const [ asking, setAsking ] = useState( false );
+	const [ busy, setBusy ] = useState( false );
+
+	if ( ! pause?.canPause ) {
+		return null;
+	}
+
+	const resume = async () => {
+		setBusy( true );
+
+		try {
+			setPause( await resumeAll() );
+			notify( 'success', __( 'Modals are showing again.', 'modal-kit' ) );
+		} catch ( error ) {
+			notify( 'error', error.message );
+		}
+
+		setBusy( false );
+	};
+
+	const history = ( pause.history ?? [] ).slice( 0, 5 );
+
+	return (
+		<Section
+			id="modal-kit-card-pause"
+			title={ __( 'Pause all modals', 'modal-kit' ) }
+			description={ __(
+				'Stops every modal on the site at once without changing any of them. It acts straight away, so there’s nothing to save.',
+				'modal-kit'
+			) }
+			isNew
+		>
+			<Row
+				label={ __( 'Pause all', 'modal-kit' ) }
+				anchor="modal-kit-row-pause-all"
+			>
+				<p>
+					{ pause.paused
+						? pause.sentence
+						: __( 'Modals are showing.', 'modal-kit' ) }
+				</p>
+				{ pause.paused ? (
+					<Button
+						variant="primary"
+						onClick={ resume }
+						isBusy={ busy }
+						disabled={ busy }
+						accessibleWhenDisabled
+						__next40pxDefaultSize
+					>
+						{ __( 'Resume all now', 'modal-kit' ) }
+					</Button>
+				) : (
+					<Button
+						variant="secondary"
+						isDestructive
+						onClick={ () => setAsking( true ) }
+						__next40pxDefaultSize
+					>
+						{ __( 'Pause all…', 'modal-kit' ) }
+					</Button>
+				) }
+				<Help>
+					{ __(
+						'Also on the Dashboard, next to Screen Options.',
+						'modal-kit'
+					) }
+				</Help>
+			</Row>
+			{ history.length > 0 && (
+				<Row
+					label={ __( 'Recently', 'modal-kit' ) }
+					anchor="modal-kit-row-pause-history"
+				>
+					<ul className="modal-kit-pause-history">
+						{ history.map( ( entry ) => (
+							<li key={ `${ entry.action }-${ entry.at }` }>
+								{ historyLine( entry ) }
+							</li>
+						) ) }
+					</ul>
+				</Row>
+			) }
+			{ asking && (
+				<PauseDialog
+					state={ pause }
+					onClose={ () => setAsking( false ) }
+					onDone={ ( next ) => {
+						setPause( next );
+						notify(
+							'success',
+							__( 'All modals are paused.', 'modal-kit' )
+						);
+					} }
+				/>
+			) }
+		</Section>
+	);
+}
 
 export default function Tools( { notify } ) {
 	const [ tools, update ] = useSettingsTab( 'tools' );
@@ -97,6 +208,8 @@ export default function Tools( { notify } ) {
 
 	return (
 		<>
+			<PauseAll notify={ notify } />
+
 			<Section
 				id="modal-kit-card-move"
 				title={ __( 'Move modals between sites', 'modal-kit' ) }
