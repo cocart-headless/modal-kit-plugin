@@ -1,55 +1,261 @@
 /**
- * General tab: links, site-wide frequency, who never sees modals.
+ * General: how often modals open by themselves, who never gets them, and
+ * the links that open a modal.
  */
-import { __, _n, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 import {
+	Button,
 	CheckboxControl,
-	FormTokenField,
-	RadioControl,
+	Notice,
 	SelectControl,
 	TextControl,
 } from '@wordpress/components';
 
-import { Help, Row, Section, useSettingsTab } from './components';
+import { Choices, Help, Row, Section, useSettingsTab } from './components';
+import { RECOMMENDED, frequencySummary, isRisky } from './model';
 
 export default function General() {
 	const [ general, update ] = useSettingsTab( 'general' );
-	const data = window.modalKitSettings ?? {};
-	const roles = data.roles ?? [];
-	const roleName = ( slug ) =>
-		roles.find( ( role ) => role.slug === slug )?.name ?? slug;
-	const roleSlug = ( name ) =>
-		roles.find( ( role ) => role.name === name || role.slug === name )
-			?.slug;
+	const roles = window.modalKitSettings?.roles ?? [];
+	const risky = isRisky( general );
+	const examples = [
+		general.linkHash && `/shop/#${ general.linkPrefix }autumn-sale`,
+		general.linkQuery && '/shop/?modal=autumn-sale',
+	].filter( Boolean );
 
 	return (
 		<>
-			<Section title={ __( 'Links', 'modal-kit' ) }>
-				<Row label={ __( 'Modal links', 'modal-kit' ) }>
+			<Section
+				id="modal-kit-card-frequency"
+				title={ __( 'How often modals open', 'modal-kit' ) }
+				description={ __(
+					'Applies to modals that open by themselves (on a timer, scroll or exit). Modals opened from a link or button always open.',
+					'modal-kit'
+				) }
+			>
+				{ risky && (
+					<Notice
+						status="warning"
+						isDismissible={ false }
+						className="modal-kit-recommend"
+						actions={ [
+							{
+								label: __( 'Use recommended', 'modal-kit' ),
+								onClick: () => update( RECOMMENDED ),
+								variant: 'secondary',
+							},
+						] }
+					>
+						<strong>
+							{ __(
+								'Visitors may see the same modal on every page.',
+								'modal-kit'
+							) }
+						</strong>{ ' ' }
+						{ __(
+							'There’s no limit, and closed modals aren’t remembered. Recommended: 1 per page view, remembered in the browser.',
+							'modal-kit'
+						) }
+					</Notice>
+				) }
+				<Row
+					label={ __( 'Auto-open limit', 'modal-kit' ) }
+					htmlFor="modal-kit-limit"
+					anchor="modal-kit-row-limit"
+				>
+					<SelectControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						id="modal-kit-limit"
+						value={ String( general.autoOpenLimit ) }
+						options={ [
+							{
+								value: '1',
+								label: __(
+									'1 per page view (recommended)',
+									'modal-kit'
+								),
+							},
+							{
+								value: '2',
+								label: __( '2 per page view', 'modal-kit' ),
+							},
+							{
+								value: '3',
+								label: __( '3 per page view', 'modal-kit' ),
+							},
+							{
+								value: '0',
+								label: __( 'No limit', 'modal-kit' ),
+							},
+						] }
+						onChange={ ( limit ) =>
+							update( { autoOpenLimit: parseInt( limit, 10 ) } )
+						}
+					/>
+				</Row>
+				<Row
+					label={ __( 'Time between modals', 'modal-kit' ) }
+					htmlFor="modal-kit-cooldown"
+					anchor="modal-kit-row-cooldown"
+				>
+					<div className="modal-kit-inline-field">
+						<TextControl
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+							id="modal-kit-cooldown"
+							type="number"
+							min={ 0 }
+							max={ 3600 }
+							className="small-text"
+							aria-describedby="modal-kit-cooldown-help"
+							value={ general.cooldown }
+							onChange={ ( cooldown ) =>
+								update( {
+									cooldown: Math.min(
+										3600,
+										Math.max(
+											0,
+											parseInt( cooldown, 10 ) || 0
+										)
+									),
+								} )
+							}
+						/>
+						<span>{ __( 'seconds', 'modal-kit' ) }</span>
+					</div>
+					<p className="description" id="modal-kit-cooldown-help">
+						{ __(
+							'Stops two modals from opening one after the other, on any page.',
+							'modal-kit'
+						) }
+					</p>
+				</Row>
+				<Row
+					label={ __( 'Remember closed modals', 'modal-kit' ) }
+					anchor="modal-kit-row-remember"
+				>
+					<Choices
+						label={ __( 'Remember closed modals', 'modal-kit' ) }
+						name="modal-kit-remember"
+						selected={ general.remember }
+						options={ [
+							{
+								value: 'browser',
+								label: __( 'In the browser', 'modal-kit' ),
+								help: __(
+									'Uses localStorage. No cookies, nothing personal.',
+									'modal-kit'
+								),
+								recommended: true,
+							},
+							{
+								value: 'none',
+								label: __( 'Don’t remember', 'modal-kit' ),
+								help: __(
+									'Modals can open again on every page view. Useful only for testing.',
+									'modal-kit'
+								),
+							},
+						] }
+						onChange={ ( remember ) => update( { remember } ) }
+					/>
+					<Help>
+						{ __(
+							'Changing a modal’s content resets what browsers remember about it.',
+							'modal-kit'
+						) }
+					</Help>
+				</Row>
+				<div className="modal-kit-summary" aria-live="polite">
+					{ frequencySummary( general ) }
+				</div>
+			</Section>
+
+			<Section
+				id="modal-kit-card-roles"
+				title={ __( 'Who doesn’t see modals', 'modal-kit' ) }
+				description={ __(
+					'Logged-in people with these roles don’t get modals that open by themselves. Previews and links still work for them.',
+					'modal-kit'
+				) }
+			>
+				<Row
+					label={ __( 'Roles', 'modal-kit' ) }
+					anchor="modal-kit-row-roles"
+				>
+					<div
+						className="modal-kit-chips"
+						role="group"
+						aria-label={ __( 'Roles', 'modal-kit' ) }
+					>
+						{ roles.map( ( role ) => {
+							const on = general.hideForRoles.includes(
+								role.slug
+							);
+
+							return (
+								<Button
+									key={ role.slug }
+									className="modal-kit-chip"
+									aria-pressed={ on }
+									isPressed={ on }
+									onClick={ () =>
+										update( {
+											hideForRoles: on
+												? general.hideForRoles.filter(
+														( slug ) =>
+															slug !== role.slug
+													)
+												: [
+														...general.hideForRoles,
+														role.slug,
+													],
+										} )
+									}
+									__next40pxDefaultSize
+								>
+									{ role.name }
+								</Button>
+							);
+						} ) }
+					</div>
+				</Row>
+			</Section>
+
+			<Section
+				id="modal-kit-card-links"
+				title={ __( 'Links that open a modal', 'modal-kit' ) }
+				description={ __(
+					'Any link or button on your site can open a modal by its slug.',
+					'modal-kit'
+				) }
+			>
+				<Row
+					label={ __( 'Modal links', 'modal-kit' ) }
+					anchor="modal-kit-row-links"
+				>
 					<CheckboxControl
 						__nextHasNoMarginBottom
-						label={ __( '#slug anchors', 'modal-kit' ) }
+						label={ __( '#anchor links', 'modal-kit' ) }
 						checked={ general.linkHash }
 						onChange={ ( linkHash ) => update( { linkHash } ) }
 					/>
 					<CheckboxControl
 						__nextHasNoMarginBottom
-						label={ __( '?modal=slug query', 'modal-kit' ) }
+						label={ __( '?modal= in the address', 'modal-kit' ) }
+						help={ __(
+							'Lets you link to a modal from emails and other sites.',
+							'modal-kit'
+						) }
 						checked={ general.linkQuery }
 						onChange={ ( linkQuery ) => update( { linkQuery } ) }
 					/>
-					<Help>
-						{ sprintf(
-							/* translators: 1: example anchor link, 2: example query link. */
-							__( 'Example: %1$s or %2$s', 'modal-kit' ),
-							`/shop/#${ general.linkPrefix }autumn-sale`,
-							'/shop/?modal=autumn-sale'
-						) }
-					</Help>
 				</Row>
 				<Row
 					label={ __( 'Link prefix', 'modal-kit' ) }
 					htmlFor="modal-kit-prefix"
+					anchor="modal-kit-row-prefix"
 				>
 					<TextControl
 						__next40pxDefaultSize
@@ -65,179 +271,19 @@ export default function General() {
 							} )
 						}
 					/>
-					<Help>
-						{ __(
-							'Avoids clashes with heading anchors. Leave empty for #autumn-sale.',
-							'modal-kit'
-						) }
-					</Help>
-				</Row>
-			</Section>
-
-			<Section title={ __( 'This site', 'modal-kit' ) }>
-				<Row label={ __( 'Modals', 'modal-kit' ) }>
-					<p>
-						{ sprintf(
-							/* translators: 1: number of modals, 2: number active. */
-							_n(
-								'%1$d modal · %2$d active',
-								'%1$d modals · %2$d active',
-								data.site?.modals ?? 0,
-								'modal-kit'
-							),
-							data.site?.modals ?? 0,
-							data.site?.active ?? 0
-						) }
+					<p className="modal-kit-examples">
+						{ examples.length
+							? examples.map( ( example ) => (
+									<code key={ example }>{ example }</code>
+								) )
+							: __(
+									'Modals only open from their triggers.',
+									'modal-kit'
+								) }
 					</p>
-				</Row>
-				<Row label={ __( 'Theme', 'modal-kit' ) }>
-					<p>
-						{ data.site?.blockTheme
-							? sprintf(
-									/* translators: %s: theme name. */
-									__( '%s (block theme)', 'modal-kit' ),
-									data.site?.theme
-								)
-							: data.site?.theme }
-					</p>
-				</Row>
-			</Section>
-
-			<Section title={ __( 'Frequency across all modals', 'modal-kit' ) }>
-				<Row
-					label={ __( 'Auto-open limit', 'modal-kit' ) }
-					htmlFor="modal-kit-limit"
-				>
-					<SelectControl
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-						id="modal-kit-limit"
-						value={ String( general.autoOpenLimit ) }
-						options={ [
-							{
-								value: '1',
-								label: __(
-									'1 modal per page view',
-									'modal-kit'
-								),
-							},
-							{
-								value: '2',
-								label: __(
-									'2 modals per page view',
-									'modal-kit'
-								),
-							},
-							{
-								value: '3',
-								label: __(
-									'3 modals per page view',
-									'modal-kit'
-								),
-							},
-							{
-								value: '0',
-								label: __( 'No limit', 'modal-kit' ),
-							},
-						] }
-						onChange={ ( limit ) =>
-							update( { autoOpenLimit: parseInt( limit, 10 ) } )
-						}
-					/>
 					<Help>
 						{ __(
-							'Click-triggered modals are never limited.',
-							'modal-kit'
-						) }
-					</Help>
-				</Row>
-				<Row
-					label={ __( 'Cool-down', 'modal-kit' ) }
-					htmlFor="modal-kit-cooldown"
-				>
-					<div className="modal-kit-inline-field">
-						<TextControl
-							__next40pxDefaultSize
-							__nextHasNoMarginBottom
-							id="modal-kit-cooldown"
-							type="number"
-							min={ 0 }
-							max={ 3600 }
-							className="small-text"
-							value={ general.cooldown }
-							onChange={ ( cooldown ) =>
-								update( {
-									cooldown: Math.min(
-										3600,
-										Math.max(
-											0,
-											parseInt( cooldown, 10 ) || 0
-										)
-									),
-								} )
-							}
-						/>
-						<span>
-							{ __(
-								'seconds between auto-opening modals',
-								'modal-kit'
-							) }
-						</span>
-					</div>
-				</Row>
-				<Row label={ __( 'Remember dismissals', 'modal-kit' ) }>
-					<RadioControl
-						selected={ general.remember }
-						options={ [
-							{
-								value: 'browser',
-								label: __(
-									'In the browser (localStorage, no cookies)',
-									'modal-kit'
-								),
-							},
-							{
-								value: 'none',
-								label: __(
-									'Don’t remember (show every time)',
-									'modal-kit'
-								),
-							},
-						] }
-						onChange={ ( remember ) => update( { remember } ) }
-					/>
-					<Help>
-						{ __(
-							'Nothing personal is stored. Changing a modal’s content resets its “seen” state.',
-							'modal-kit'
-						) }
-					</Help>
-				</Row>
-				<Row label={ __( 'Don’t show to', 'modal-kit' ) }>
-					<FormTokenField
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-						label={ __( 'Roles', 'modal-kit' ) }
-						value={ general.hideForRoles.map( roleName ) }
-						suggestions={ roles.map( ( role ) => role.name ) }
-						placeholder={ __( 'Add role…', 'modal-kit' ) }
-						onChange={ ( names ) =>
-							update( {
-								hideForRoles: [
-									...new Set(
-										names
-											.map( ( name ) =>
-												roleSlug( String( name ) )
-											)
-											.filter( Boolean )
-									),
-								],
-							} )
-						}
-					/>
-					<Help>
-						{ __(
-							'Logged-in users with these roles still see modals in previews, and links still open them.',
+							'Avoids clashes with heading anchors. Leave empty to use the slug alone.',
 							'modal-kit'
 						) }
 					</Help>

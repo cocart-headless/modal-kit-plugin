@@ -49,7 +49,7 @@ final class Preview {
 	 * @return bool
 	 */
 	public static function is_request() {
-		if ( ! isset( $_GET[ self::ARG ], $_GET['_wpnonce'] ) || ! current_user_can( 'manage_options' ) ) {
+		if ( ! isset( $_GET[ self::ARG ], $_GET['_wpnonce'] ) || ! Admin\SettingsPage::can_manage() ) {
 			return false;
 		}
 

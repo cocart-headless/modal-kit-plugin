@@ -1,42 +1,60 @@
 /**
- * Display tab: defaults for new modals, advanced options and a
- * live preview on the real front end (so it uses the theme's own styles).
+ * Display: defaults for new modals and advanced options, next to a live
+ * preview drawn by the real front end (so it uses the theme's own styles).
  */
 import { __ } from '@wordpress/i18n';
 import {
 	Button,
-	RadioControl,
 	RangeControl,
 	SelectControl,
 	TextControl,
 } from '@wordpress/components';
 import { useDebounce } from '@wordpress/compose';
-import { useEffect, useRef, useState } from '@wordpress/element';
+import { useContext, useEffect, useRef, useState } from '@wordpress/element';
 import { addQueryArgs } from '@wordpress/url';
 
-import { Help, Row, Section, useSettingsTab } from './components';
+import schema from '../../../schema/settings.json';
+import {
+	Choices,
+	Help,
+	HighlightContext,
+	Row,
+	Section,
+	useSettingsTab,
+} from './components';
+import { LayoutIcon, dimmingLabels, layoutFacts } from '../../icons/layouts';
 import OverlayColor from '../../components/overlay-color';
 import { StyleOptions, StyleSelect } from '../../components/style-options';
 import { fixedStyles } from '../../styles';
 
 const LAYOUTS = [
-	[ 'centered', __( 'Centered', 'modal-kit' ) ],
-	[ 'corner', __( 'Corner', 'modal-kit' ) ],
-	[ 'bar', __( 'Bar', 'modal-kit' ) ],
-	[ 'full', __( 'Full-screen', 'modal-kit' ) ],
-	[ 'drawer', __( 'Drawer', 'modal-kit' ) ],
-	[ 'split', __( 'Split', 'modal-kit' ) ],
-	[ 'sheet', __( 'Sheet', 'modal-kit' ) ],
-	[ 'inline', __( 'Inline', 'modal-kit' ) ],
+	'centered',
+	'corner',
+	'bar',
+	'full',
+	'drawer',
+	'split',
+	'sheet',
+	'inline',
 ];
 
 const MOBILE = [
-	[ 'auto', __( 'Automatic', 'modal-kit' ) ],
+	[ 'auto', __( 'Automatic (recommended)', 'modal-kit' ) ],
 	[ 'sheet', __( 'Bottom sheet', 'modal-kit' ) ],
 	[ 'full', __( 'Full screen', 'modal-kit' ) ],
 	[ 'centered', __( 'Centered dialog', 'modal-kit' ) ],
 	[ 'same', __( 'Same as desktop', 'modal-kit' ) ],
 ];
+
+const SIZES = [
+	[ 's', __( 'Small', 'modal-kit' ) ],
+	[ 'm', __( 'Medium', 'modal-kit' ) ],
+	[ 'l', __( 'Large', 'modal-kit' ) ],
+	[ 'wide', __( 'Wide', 'modal-kit' ) ],
+];
+
+// Rows of the Advanced card, so search can open it.
+const ADVANCED = [ 'modal-kit-row-breakpoint', 'modal-kit-row-z' ];
 
 // The preview draws the site at these sizes, then scales it to fit.
 const DESKTOP = { width: 1280, height: 800 };
@@ -69,21 +87,15 @@ function useWidth( ref ) {
 	return width;
 }
 
-const SIZES = [
-	[ 's', __( 'S', 'modal-kit' ) ],
-	[ 'm', __( 'M', 'modal-kit' ) ],
-	[ 'l', __( 'L', 'modal-kit' ) ],
-	[ 'wide', __( 'Wide', 'modal-kit' ) ],
-];
-
 function Preview( { display } ) {
 	const [ device, setDevice ] = useState( 'desktop' );
 	const [ src, setSrc ] = useState( '' );
+	const [ replays, setReplays ] = useState( 0 );
 	const base = window.modalKitSettings?.previewUrl ?? '';
 	const frame = useRef();
 	const width = useWidth( frame );
 
-	// Desktop: a 1280px page scaled to the column. Mobile: a phone scaled to
+	// Desktop: a 1280px page scaled to the column. Phone: a phone scaled to
 	// the same frame height.
 	const height = Math.max(
 		320,
@@ -119,7 +131,18 @@ function Preview( { display } ) {
 		<div className="modal-kit-preview">
 			<div className="modal-kit-preview__bar">
 				<strong>{ __( 'Preview', 'modal-kit' ) }</strong>
-				<div role="group" aria-label={ __( 'Device', 'modal-kit' ) }>
+				<Button
+					variant="tertiary"
+					size="compact"
+					onClick={ () => setReplays( replays + 1 ) }
+				>
+					{ __( 'Replay', 'modal-kit' ) }
+				</Button>
+				<div
+					className="modal-kit-preview__devices"
+					role="group"
+					aria-label={ __( 'Device', 'modal-kit' ) }
+				>
 					<Button
 						size="compact"
 						isPressed={ device === 'desktop' }
@@ -132,7 +155,7 @@ function Preview( { display } ) {
 						isPressed={ device === 'mobile' }
 						onClick={ () => setDevice( 'mobile' ) }
 					>
-						{ __( 'Mobile', 'modal-kit' ) }
+						{ __( 'Phone', 'modal-kit' ) }
 					</Button>
 				</div>
 			</div>
@@ -143,6 +166,7 @@ function Preview( { display } ) {
 			>
 				{ src && width > 0 && (
 					<iframe
+						key={ replays }
 						title={ __(
 							'Preview of a modal with these defaults',
 							'modal-kit'
@@ -165,42 +189,98 @@ function Preview( { display } ) {
 					/>
 				) }
 			</div>
+			<p className="description">
+				{ __(
+					'Drawn by your site, with your theme’s fonts and colors.',
+					'modal-kit'
+				) }
+			</p>
 		</div>
 	);
 }
 
 export default function Display() {
 	const [ display, update ] = useSettingsTab( 'display' );
+	const highlight = useContext( HighlightContext );
+	const defaults = schema.display.default;
+	const [ advanced, setAdvanced ] = useState(
+		() =>
+			display.breakpoint !== defaults.breakpoint ||
+			display.zIndex !== defaults.zIndex
+	);
 	const palette = window.modalKitSettings?.palette ?? [];
 	const origins = palette.length
 		? [ { name: __( 'Theme', 'modal-kit' ), colors: palette } ]
 		: [];
 
+	useEffect( () => {
+		if ( ADVANCED.includes( highlight ) ) {
+			setAdvanced( true );
+		}
+	}, [ highlight ] );
+
 	return (
 		<div className="modal-kit-display">
 			<div className="modal-kit-display__form">
-				<Section title={ __( 'Defaults for new modals', 'modal-kit' ) }>
+				<Section
+					id="modal-kit-card-defaults"
+					title={ __( 'Defaults for new modals', 'modal-kit' ) }
+					description={ __(
+						'Each modal can change these in its sidebar. Changing a default doesn’t change existing modals.',
+						'modal-kit'
+					) }
+				>
 					<Row
 						label={ __( 'Layout', 'modal-kit' ) }
-						htmlFor="modal-kit-layout"
+						anchor="modal-kit-row-layout"
 					>
-						<SelectControl
-							__next40pxDefaultSize
-							__nextHasNoMarginBottom
-							id="modal-kit-layout"
-							value={ display.defaultLayout }
-							options={ LAYOUTS.map( ( [ value, label ] ) => ( {
-								value,
-								label,
-							} ) ) }
-							onChange={ ( defaultLayout ) =>
-								update( { defaultLayout } )
-							}
-						/>
+						<fieldset className="modal-kit-layouts">
+							<legend className="screen-reader-text">
+								{ __( 'Layout', 'modal-kit' ) }
+							</legend>
+							{ LAYOUTS.map( ( value ) => (
+								<label
+									key={ value }
+									htmlFor={ `modal-kit-layout-${ value }` }
+									className={ `modal-kit-layout${
+										display.defaultLayout === value
+											? ' is-active'
+											: ''
+									}` }
+								>
+									<input
+										id={ `modal-kit-layout-${ value }` }
+										type="radio"
+										name="modal-kit-layout"
+										value={ value }
+										checked={
+											display.defaultLayout === value
+										}
+										onChange={ () =>
+											update( { defaultLayout: value } )
+										}
+									/>
+									<LayoutIcon layout={ value } />
+									<span className="modal-kit-layout__name">
+										{ layoutFacts( value ).label }
+									</span>
+									<span className="modal-kit-layout__dims">
+										{
+											dimmingLabels()[
+												layoutFacts( value ).dims
+													? 'dims'
+													: 'usable'
+											]
+										}
+									</span>
+								</label>
+							) ) }
+						</fieldset>
 					</Row>
 					<Row
-						label={ __( 'On mobile', 'modal-kit' ) }
+						label={ __( 'On phones', 'modal-kit' ) }
 						htmlFor="modal-kit-mobile"
+						anchor="modal-kit-row-mobile"
 					>
 						<SelectControl
 							__next40pxDefaultSize
@@ -215,8 +295,19 @@ export default function Display() {
 								update( { defaultMobile } )
 							}
 						/>
+						{ display.defaultMobile === 'auto' && (
+							<Help>
+								{ __(
+									'Each layout uses its own phone version: a split becomes a bottom sheet, a corner a small toast, and a bar sits at the bottom. The others keep their layout.',
+									'modal-kit'
+								) }
+							</Help>
+						) }
 					</Row>
-					<Row label={ __( 'Size', 'modal-kit' ) }>
+					<Row
+						label={ __( 'Size', 'modal-kit' ) }
+						anchor="modal-kit-row-size"
+					>
 						<div
 							className="modal-kit-segmented"
 							role="radiogroup"
@@ -247,7 +338,7 @@ export default function Display() {
 						</div>
 						<Help>
 							{ __(
-								'S / M / L map to your theme’s content and wide sizes.',
+								'Medium is your theme’s content width and Wide its wide width. Small is narrower, and Large sits between the two.',
 								'modal-kit'
 							) }
 						</Help>
@@ -255,6 +346,7 @@ export default function Display() {
 					<Row
 						label={ __( 'Style', 'modal-kit' ) }
 						htmlFor="modal-kit-style"
+						anchor="modal-kit-row-style"
 					>
 						<StyleSelect
 							id="modal-kit-style"
@@ -294,7 +386,10 @@ export default function Display() {
 							</Row>
 						) }
 					/>
-					<Row label={ __( 'Overlay', 'modal-kit' ) }>
+					<Row
+						label={ __( 'Overlay', 'modal-kit' ) }
+						anchor="modal-kit-row-overlay"
+					>
 						<div className="modal-kit-overlay-field">
 							<OverlayColor
 								origins={ origins }
@@ -334,23 +429,33 @@ export default function Display() {
 									) }
 						</Help>
 					</Row>
-					<Row label={ __( 'Close button', 'modal-kit' ) }>
-						<RadioControl
+					<Row
+						label={ __( 'Close button', 'modal-kit' ) }
+						anchor="modal-kit-row-close"
+					>
+						<Choices
+							label={ __( 'Close button', 'modal-kit' ) }
+							name="modal-kit-close-button"
 							selected={
 								display.closeLabelVisible ? 'label' : 'icon'
 							}
 							options={ [
 								{
 									value: 'icon',
-									label: __(
-										'Icon (×) with screen-reader label',
+									label: __( 'Icon (×)', 'modal-kit' ),
+									help: __(
+										'Screen readers hear the label from Accessibility.',
 										'modal-kit'
 									),
 								},
 								{
 									value: 'label',
 									label: __(
-										'Icon + visible “Close” label',
+										'Icon and the word “Close”',
+										'modal-kit'
+									),
+									help: __(
+										'Easier to spot for some visitors.',
 										'modal-kit'
 									),
 								},
@@ -365,6 +470,7 @@ export default function Display() {
 					<Row
 						label={ __( 'Animation', 'modal-kit' ) }
 						htmlFor="modal-kit-animation"
+						anchor="modal-kit-row-animation"
 					>
 						<SelectControl
 							__next40pxDefaultSize
@@ -374,7 +480,7 @@ export default function Display() {
 							options={ [
 								{
 									value: 'fade-rise',
-									label: __( 'Fade + rise', 'modal-kit' ),
+									label: __( 'Fade and rise', 'modal-kit' ),
 								},
 								{
 									value: 'fade',
@@ -391,81 +497,113 @@ export default function Display() {
 						/>
 						<Help>
 							{ __(
-								'Always replaced by a simple fade when the visitor prefers reduced motion.',
+								'Visitors who ask for reduced motion get the Reduced motion choice from Accessibility instead.',
 								'modal-kit'
 							) }
 						</Help>
 					</Row>
 				</Section>
 
-				<Section title={ __( 'Advanced', 'modal-kit' ) }>
-					<Row
-						label={ __( 'Mobile breakpoint', 'modal-kit' ) }
-						htmlFor="modal-kit-breakpoint"
+				<Section
+					id="modal-kit-card-advanced"
+					title={ __( 'Advanced', 'modal-kit' ) }
+				>
+					<Button
+						className="modal-kit-disclosure"
+						aria-expanded={ advanced }
+						aria-controls="modal-kit-advanced"
+						icon={
+							advanced ? 'arrow-down-alt2' : 'arrow-right-alt2'
+						}
+						onClick={ () => setAdvanced( ! advanced ) }
+						__next40pxDefaultSize
 					>
-						<div className="modal-kit-inline-field">
+						{ __( 'Breakpoint and stacking', 'modal-kit' ) }
+						<span className="modal-kit-disclosure__hint">
+							{ __(
+								'Only if something looks wrong',
+								'modal-kit'
+							) }
+						</span>
+					</Button>
+					<div id="modal-kit-advanced" hidden={ ! advanced }>
+						<Row
+							label={ __( 'Phone breakpoint', 'modal-kit' ) }
+							htmlFor="modal-kit-breakpoint"
+							anchor="modal-kit-row-breakpoint"
+						>
+							<div className="modal-kit-inline-field">
+								<TextControl
+									__next40pxDefaultSize
+									__nextHasNoMarginBottom
+									id="modal-kit-breakpoint"
+									type="number"
+									min={ 320 }
+									max={ 1200 }
+									className="small-text"
+									value={ display.breakpoint }
+									onChange={ ( breakpoint ) =>
+										update( {
+											breakpoint: Math.min(
+												1200,
+												Math.max(
+													320,
+													parseInt(
+														breakpoint,
+														10
+													) || 600
+												)
+											),
+										} )
+									}
+								/>
+								<span>{ __( 'px', 'modal-kit' ) }</span>
+							</div>
+							<Help>
+								{ __(
+									'Below this width, modals use their phone layout.',
+									'modal-kit'
+								) }
+							</Help>
+						</Row>
+						<Row
+							label={ __( 'Stacking (z-index)', 'modal-kit' ) }
+							htmlFor="modal-kit-z"
+							anchor="modal-kit-row-z"
+						>
 							<TextControl
 								__next40pxDefaultSize
 								__nextHasNoMarginBottom
-								id="modal-kit-breakpoint"
+								id="modal-kit-z"
 								type="number"
-								min={ 320 }
-								max={ 1200 }
-								className="small-text"
-								value={ display.breakpoint }
-								onChange={ ( breakpoint ) =>
+								min={ 1 }
+								className="regular-text"
+								value={ display.zIndex }
+								onChange={ ( zIndex ) =>
 									update( {
-										breakpoint: Math.min(
-											1200,
-											Math.max(
-												320,
-												parseInt( breakpoint, 10 ) ||
-													600
-											)
+										zIndex: Math.max(
+											1,
+											parseInt( zIndex, 10 ) || 100000
 										),
 									} )
 								}
 							/>
-							<span>px</span>
-						</div>
-						<Help>
-							{ __(
-								'Below this width modals switch to their mobile layout.',
-								'modal-kit'
-							) }
-						</Help>
-					</Row>
-					<Row
-						label={ __( 'Stacking (z-index)', 'modal-kit' ) }
-						htmlFor="modal-kit-z"
-					>
-						<TextControl
-							__next40pxDefaultSize
-							__nextHasNoMarginBottom
-							id="modal-kit-z"
-							type="number"
-							min={ 1 }
-							className="regular-text"
-							value={ display.zIndex }
-							onChange={ ( zIndex ) =>
-								update( {
-									zIndex: Math.max(
-										1,
-										parseInt( zIndex, 10 ) || 100000
-									),
-								} )
-							}
-						/>
-						<Help>
-							{ __(
-								'Raise this if your theme’s sticky header sits on top of modals.',
-								'modal-kit'
-							) }
-						</Help>
-					</Row>
+							<Help>
+								{ __(
+									'Raise this only if your theme’s sticky header covers modals.',
+									'modal-kit'
+								) }
+							</Help>
+						</Row>
+					</div>
 				</Section>
 			</div>
-			<Preview display={ display } />
+			<aside
+				className="modal-kit-display__preview"
+				aria-label={ __( 'Preview', 'modal-kit' ) }
+			>
+				<Preview display={ display } />
+			</aside>
 		</div>
 	);
 }

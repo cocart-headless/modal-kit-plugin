@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * REST routes for Settings → Styles and the Styles tab's ⋮ menu, all for
- * administrators (`manage_options`). Several styles, or styles with their
+ * people who can change Modal Kit's settings. Several styles, or styles with their
  * font files, download as a .zip from admin-post.php.
  */
 final class StyleLibrary {
@@ -50,7 +50,7 @@ final class StyleLibrary {
 	 * @return bool
 	 */
 	public function can_manage() {
-		return current_user_can( 'manage_options' );
+		return \ModalKit\Admin\SettingsPage::can_manage();
 	}
 
 	/**

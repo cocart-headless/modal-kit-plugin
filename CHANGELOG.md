@@ -4,10 +4,14 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 
 ## 1.1.0 - Unreleased
 
+### Changed
+
+- Settings page rebuilt, with search, a save bar, a live preview and clearer layout icons. Every setting is kept.
+
 ### Fixed
 
 - With Modal Kit Pro active, opening the editor on a template (such as the video block's "Turn it into a modal") no longer stops with an error.
-- Settings → Display: the size choice is announced as a choice, and the preview can't take keyboard focus from the settings.
+- Settings → Display: the size choice is announced as a choice, the layout sizes are easier to read, and the preview can't take keyboard focus from the settings.
 - On phones, the Pro notes under a button's Action open below the button, where they can be read and dismissed.
 
 ## 1.0.2 - 2026-11-28

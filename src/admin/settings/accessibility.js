@@ -1,16 +1,15 @@
 /**
- * Accessibility tab: site-wide defaults that each modal can
- * override in its sidebar.
+ * Accessibility: site-wide defaults that each modal can override in its
+ * sidebar.
  */
 import { __, _n, sprintf } from '@wordpress/i18n';
 import {
-	CheckboxControl,
-	RadioControl,
 	SelectControl,
 	TextControl,
+	ToggleControl,
 } from '@wordpress/components';
 
-import { Help, Row, Section, useSettingsTab } from './components';
+import { Choices, Help, Row, Section, useSettingsTab } from './components';
 
 export default function Accessibility() {
 	const [ a11y, update ] = useSettingsTab( 'accessibility' );
@@ -18,10 +17,18 @@ export default function Accessibility() {
 
 	return (
 		<>
-			<Section title={ __( 'Defaults for every modal', 'modal-kit' ) }>
+			<Section
+				id="modal-kit-card-a11y"
+				title={ __( 'Defaults for every modal', 'modal-kit' ) }
+				description={ __(
+					'Any modal can change these under Accessibility in its sidebar.',
+					'modal-kit'
+				) }
+			>
 				<Row
 					label={ __( 'Accessible name', 'modal-kit' ) }
 					htmlFor="modal-kit-name"
+					anchor="modal-kit-row-name"
 				>
 					<SelectControl
 						__next40pxDefaultSize
@@ -45,7 +52,7 @@ export default function Accessibility() {
 					/>
 					<Help>
 						{ __(
-							'Used as the dialog’s label for screen readers.',
+							'What screen readers announce when the modal opens.',
 							'modal-kit'
 						) }
 					</Help>
@@ -53,6 +60,7 @@ export default function Accessibility() {
 				<Row
 					label={ __( 'Focus when opened', 'modal-kit' ) }
 					htmlFor="modal-kit-focus"
+					anchor="modal-kit-row-focus"
 				>
 					<SelectControl
 						__next40pxDefaultSize
@@ -85,6 +93,7 @@ export default function Accessibility() {
 				<Row
 					label={ __( 'Close button label', 'modal-kit' ) }
 					htmlFor="modal-kit-close-label"
+					anchor="modal-kit-row-close-label"
 				>
 					<TextControl
 						__next40pxDefaultSize
@@ -102,54 +111,53 @@ export default function Accessibility() {
 						) }
 					</Help>
 				</Row>
-				<Row label={ __( 'Page behind', 'modal-kit' ) }>
-					<CheckboxControl
+				<Row
+					label={ __( 'Page behind', 'modal-kit' ) }
+					anchor="modal-kit-row-behind"
+				>
+					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __(
-							'Lock scrolling for layouts with an overlay',
+						label={ __( 'Stop the page scrolling', 'modal-kit' ) }
+						help={ __(
+							'For layouts with an overlay.',
 							'modal-kit'
 						) }
 						checked={ a11y.lockScroll }
 						onChange={ ( lockScroll ) => update( { lockScroll } ) }
 					/>
-					<CheckboxControl
+					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Make it inert while open', 'modal-kit' ) }
+						label={ __(
+							'Make the page inert while open',
+							'modal-kit'
+						) }
+						help={ __(
+							'Keyboard and screen reader users can’t reach the page behind.',
+							'modal-kit'
+						) }
 						checked={ a11y.inert }
 						onChange={ ( inert ) => update( { inert } ) }
 					/>
 				</Row>
-				<Row label={ __( 'Per-modal overrides', 'modal-kit' ) }>
-					<p>
-						{ __(
-							'Any modal can change these in its sidebar under Accessibility. Overridden modals are marked with a blue dot.',
-							'modal-kit'
-						) }{ ' ' }
-						{ sprintf(
-							/* translators: %d: number of modals. */
-							_n(
-								'%d modal currently overrides defaults.',
-								'%d modals currently override defaults.',
-								overriding,
-								'modal-kit'
-							),
-							overriding
-						) }
-					</p>
-				</Row>
 			</Section>
 
-			<Section title={ __( 'Motion & timing', 'modal-kit' ) }>
-				<Row label={ __( 'Reduced motion', 'modal-kit' ) }>
-					<RadioControl
+			<Section
+				id="modal-kit-card-motion"
+				title={ __( 'Motion and timing', 'modal-kit' ) }
+			>
+				<Row
+					label={ __( 'Reduced motion', 'modal-kit' ) }
+					anchor="modal-kit-row-motion"
+				>
+					<Choices
+						label={ __( 'Reduced motion', 'modal-kit' ) }
+						name="modal-kit-reduced-motion"
 						selected={ a11y.reducedMotion }
 						options={ [
 							{
 								value: 'fade',
-								label: __(
-									'Use a simple fade (recommended)',
-									'modal-kit'
-								),
+								label: __( 'A simple fade', 'modal-kit' ),
+								recommended: true,
 							},
 							{
 								value: 'none',
@@ -162,16 +170,23 @@ export default function Accessibility() {
 					/>
 					<Help>
 						{ __(
-							'Applies when the visitor’s device asks for reduced motion.',
+							'Used when the visitor’s device asks for reduced motion.',
 							'modal-kit'
 						) }
 					</Help>
 				</Row>
-				<Row label={ __( 'Auto-close', 'modal-kit' ) }>
-					<CheckboxControl
+				<Row
+					label={ __( 'Auto-close', 'modal-kit' ) }
+					anchor="modal-kit-row-auto-close"
+				>
+					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __(
 							'Allow modals to close on a timer',
+							'modal-kit'
+						) }
+						help={ __(
+							'Off by default. When allowed, visitors get a pause button (WCAG 2.2.1).',
 							'modal-kit'
 						) }
 						checked={ a11y.allowAutoClose }
@@ -179,14 +194,21 @@ export default function Accessibility() {
 							update( { allowAutoClose } )
 						}
 					/>
-					<Help>
-						{ __(
-							'Off by default. When allowed, visitors get a pause button (WCAG 2.2.1).',
-							'modal-kit'
-						) }
-					</Help>
 				</Row>
 			</Section>
+
+			<p className="modal-kit-settings__footnote">
+				{ sprintf(
+					/* translators: %d: number of modals. */
+					_n(
+						'%d modal changes these defaults in its sidebar. Changed modals are marked with a blue dot.',
+						'%d modals change these defaults in their sidebars. Changed modals are marked with a blue dot.',
+						overriding,
+						'modal-kit'
+					),
+					overriding
+				) }
+			</p>
 		</>
 	);
 }

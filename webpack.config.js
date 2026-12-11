@@ -10,6 +10,7 @@ const ENTRIES = {
 	'extensions/video-lightbox': './src/extensions/video-lightbox/index.js',
 	'admin/list': './src/admin/list/index.js',
 	'admin/settings': './src/admin/settings/index.js',
+	'admin/settings-classic': './src/admin/settings-classic/index.js',
 	'admin/wizard': './src/admin/wizard/index.js',
 };
 

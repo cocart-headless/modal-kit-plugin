@@ -118,7 +118,7 @@ final class Editor {
 			'themeTile'       => ThemeTokens::preview(),
 			'themeName'       => wp_get_theme()->get( 'Name' ),
 			'fonts'           => Styles::available_fonts(),
-			'canManageStyles' => current_user_can( 'manage_options' ),
+			'canManageStyles' => Admin\SettingsPage::can_manage(),
 			'stylesUrl'       => Admin\SettingsPage::url( 'styles' ),
 		);
 	}
