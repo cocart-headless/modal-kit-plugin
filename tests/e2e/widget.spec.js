@@ -1,6 +1,6 @@
 /**
- * Around the Dashboard: the WordPress Dashboard widget (with axe) and the
- * milestone notice.
+ * Around the Dashboard: the WordPress Dashboard widget (with axe), the milestone
+ * notice, and the command palette's add and edit commands.
  */
 const { AxeBuilder } = require( '@axe-core/playwright' );
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
@@ -41,6 +41,22 @@ const option = ( requestUtils, name, value ) =>
 			data: { value: JSON.stringify( value ) },
 		} ),
 	} );
+
+/**
+ * Runs a command from the palette.
+ *
+ * @param {import('@playwright/test').Page} page   Page.
+ * @param {string}                          search What to type.
+ * @param {string}                          label  The command.
+ * @return {Promise<void>}
+ */
+async function runCommand( page, search, label ) {
+	await page.keyboard.press( 'ControlOrMeta+k' );
+	await page
+		.getByRole( 'combobox', { name: 'Search commands and settings' } )
+		.fill( search );
+	await page.getByRole( 'option' ).filter( { hasText: label } ).click();
+}
 
 test.describe( 'Around the Dashboard', () => {
 	test.beforeEach( async ( { requestUtils } ) => {
@@ -144,5 +160,31 @@ test.describe( 'Around the Dashboard', () => {
 			page.getByRole( 'heading', { name: 'Dashboard', level: 1 } )
 		).toBeVisible();
 		await expect( notice ).toHaveCount( 0 );
+	} );
+
+	test( 'the command palette adds a modal and finds one to edit', async ( {
+		admin,
+		page,
+		requestUtils,
+	} ) => {
+		const modal = await createModal( requestUtils, {
+			slug: 'palette-sale',
+			title: 'Palette sale',
+		} );
+
+		await admin.visitAdminPage( 'index.php' );
+
+		await runCommand( page, 'Palette sale', 'Edit modal: Palette sale' );
+		await expect( page ).toHaveURL(
+			new RegExp( `post\\.php\\?action=edit&post=${ modal.id }` )
+		);
+
+		await admin.visitAdminPage( 'index.php' );
+		await runCommand(
+			page,
+			'Modal Kit: Add new modal',
+			'Modal Kit: Add new modal'
+		);
+		await expect( page ).toHaveURL( /post-new\.php\?post_type=mk_modal/ );
 	} );
 } );

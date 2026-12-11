@@ -128,6 +128,17 @@ test.describe( 'Guides', () => {
 			page.getByRole( 'heading', { name: 'Dashboard', level: 1 } )
 		).toBeVisible();
 		await expect( guide ).toHaveCount( 0 );
+
+		// The command palette's Show the guide.
+		await page.keyboard.press( 'ControlOrMeta+k' );
+		await page
+			.getByRole( 'combobox', { name: 'Search commands and settings' } )
+			.fill( 'Modal Kit: Show the guide' );
+		await page
+			.getByRole( 'option' )
+			.filter( { hasText: 'Modal Kit: Show the guide' } )
+			.click();
+		await expect( guide ).toContainText( 'Everything at a glance' );
 	} );
 
 	test( 'turned off in Settings, the Dashboard guide shows only when asked', async ( {

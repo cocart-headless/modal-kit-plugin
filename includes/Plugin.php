@@ -94,6 +94,7 @@ final class Plugin {
 			( new Admin\SettingsPage() )->register_hooks();
 			( new Dashboard\Page() )->register_hooks();
 			( new Dashboard\Widget() )->register_hooks();
+			( new Admin\Commands() )->register_hooks();
 		} else {
 			( new Render() )->register_hooks();
 			( new VideoLinks() )->register_hooks();

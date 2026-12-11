@@ -159,7 +159,7 @@ function pages() {
  *
  * @param {Object}  props         Props.
  * @param {boolean} props.enabled Guides are on (Settings → Dashboard).
- * @param {boolean} props.asked   Opened from a link.
+ * @param {boolean} props.asked   Opened from a link or the command palette.
  * @return {Element|null} Guide.
  */
 export default function DashboardGuide( { enabled, asked } ) {

@@ -420,7 +420,7 @@ final class Pause {
 	}
 
 	/**
-	 * What the Dashboard and Settings need.
+	 * What the Dashboard, Settings and the command palette need.
 	 *
 	 * @return array<string, mixed>
 	 */
