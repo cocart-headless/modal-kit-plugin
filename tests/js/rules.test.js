@@ -322,4 +322,35 @@ describe( 'evaluate', () => {
 			true
 		);
 	} );
+
+	it( 'lets a modal that shows alongside others skip the limit and cool-down only', () => {
+		expect(
+			evaluate(
+				input( {
+					pageAutoOpens: 1,
+					lastAutoOpen: NOW - 5000,
+					concurrent: true,
+				} )
+			)
+		).toBe( true );
+		// Its own rules still apply.
+		expect(
+			evaluate(
+				input( {
+					pageAutoOpens: 1,
+					concurrent: true,
+					seen: { at: NOW - DAY, version: 'v1', visit: 1 },
+				} )
+			)
+		).toMatch( /last 7 days/ );
+		expect(
+			evaluate(
+				input( {
+					concurrent: true,
+					viewportWidth: 375,
+					rules: { ...input().rules, devices: [ 'desktop' ] },
+				} )
+			)
+		).toMatch( /mobile/ );
+	} );
 } );

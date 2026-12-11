@@ -5,6 +5,11 @@
 		"type": "boolean",
 		"default": true
 	},
+	"allow_concurrent": {
+		"description": "Can show alongside other modals: opens by itself even after other modals opened by themselves on the page, and doesn't count toward the site's limit. Only layouts that leave the page usable (bar, corner, inline) use it.",
+		"type": "boolean",
+		"default": false
+	},
 	"triggers": {
 		"description": "Automatic triggers. Link and button clicks always work and are not listed here.",
 		"type": "array",

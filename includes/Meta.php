@@ -23,7 +23,7 @@ final class Meta {
 	/**
 	 * Schema keys that become meta.
 	 */
-	const KEYS = array( 'enabled', 'triggers', 'rules', 'overrides' );
+	const KEYS = array( 'enabled', 'allow_concurrent', 'triggers', 'rules', 'overrides' );
 
 	/**
 	 * Decoded schema cache.

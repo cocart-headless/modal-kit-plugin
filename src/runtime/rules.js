@@ -50,6 +50,7 @@ function parseDate( value ) {
  * @param {Object}  input.site           Site limits: { autoOpenLimit, cooldown, remember, breakpoint }.
  * @param {number}  input.pageAutoOpens  Automatic opens already on this page view.
  * @param {number}  [input.lastAutoOpen] Timestamp of the last automatic open (any page).
+ * @param {boolean} [input.concurrent]   Shows alongside other modals: the site's limit and cool-down don't apply.
  * @param {number}  input.now            Current timestamp.
  * @param {number}  input.viewportWidth  Viewport width in px.
  * @param {string}  [input.browser]      Browser id (runtime/browser.js).
@@ -69,6 +70,7 @@ export function evaluate( input ) {
 		now,
 		viewportWidth,
 		browser = 'other',
+		concurrent = false,
 	} = input;
 
 	if ( ! targeted ) {
@@ -116,11 +118,16 @@ export function evaluate( input ) {
 		return `waiting for page view ${ rules.minPageViews }`;
 	}
 
-	if ( site.autoOpenLimit > 0 && pageAutoOpens >= site.autoOpenLimit ) {
+	if (
+		! concurrent &&
+		site.autoOpenLimit > 0 &&
+		pageAutoOpens >= site.autoOpenLimit
+	) {
 		return 'auto-open limit for this page reached';
 	}
 
 	if (
+		! concurrent &&
 		site.cooldown > 0 &&
 		lastAutoOpen &&
 		now - lastAutoOpen < site.cooldown * 1000
