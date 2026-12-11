@@ -13,6 +13,7 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - Choose and reorder Dashboard panels in Screen Options, by dragging them, or with Customise on a phone.
 - Optional Modal Kit widget for the WordPress Dashboard.
 - Settings → Dashboard for usage counts, problem checks, milestones and the WordPress Dashboard widget.
+- Settings → Access to choose which roles can view results, edit, publish, pause and change settings.
 - Mobile layouts for every Modal Kit admin screen.
 
 ### Changed

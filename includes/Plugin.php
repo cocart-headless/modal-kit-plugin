@@ -57,6 +57,7 @@ final class Plugin {
 		( new Upgrade\Runner() )->register_hooks();
 		( new Storage() )->register_hooks();
 		( new PostType() )->register_hooks();
+		( new Access() )->register_hooks();
 		( new Usage() )->register_hooks();
 		( new Health\Runner() )->register_hooks();
 		( new Pause() )->register_hooks();
@@ -82,6 +83,8 @@ final class Plugin {
 		( new Rest\Dashboard() )->register_hooks();
 		( new Rest\Health() )->register_hooks();
 		( new Rest\Pause() )->register_hooks();
+		( new Rest\Access() )->register_hooks();
+		( new Rest\Settings() )->register_hooks();
 		( new Rest\StyleLibrary() )->register_hooks();
 		( new Updates\Routes() )->register_hooks();
 

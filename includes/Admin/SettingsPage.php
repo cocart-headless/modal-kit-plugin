@@ -7,6 +7,7 @@
 
 namespace ModalKit\Admin;
 
+use ModalKit\Access;
 use ModalKit\Accessibility;
 use ModalKit\Editor;
 use ModalKit\Dashboard\Page;
@@ -16,6 +17,7 @@ use ModalKit\Admin\ModalList;
 use ModalKit\Plugin;
 use ModalKit\PostType;
 use ModalKit\Preview;
+use ModalKit\Settings;
 use ModalKit\Styles;
 use ModalKit\ThemeTokens;
 use ModalKit\Upsell;
@@ -29,6 +31,11 @@ defined( 'ABSPATH' ) || exit;
  * writes the settings through core-data (/wp/v2/settings). The classic
  * screen (&classic=1) is the same settings in the earlier layout, kept as a
  * fallback.
+ *
+ * People given "Change settings" in Settings → Access who can't manage the
+ * whole site use it too. WordPress's settings route is only for site
+ * managers, so on this page their settings requests go to Modal Kit's own
+ * route, which has only Modal Kit's settings.
  */
 final class SettingsPage {
 
@@ -51,15 +58,18 @@ final class SettingsPage {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( MODAL_KIT_FILE ), array( $this, 'plugin_links' ) );
+		// The classic screen saves through options.php.
+		add_filter( 'option_page_capability_' . Settings::GROUP, array( __CLASS__, 'capability' ) );
 	}
 
 	/**
-	 * The capability Settings needs.
+	 * The capability Settings needs: "Change settings" from Settings →
+	 * Access once the site's roles have it, else managing the site.
 	 *
 	 * @return string
 	 */
 	public static function capability() {
-		return 'manage_options';
+		return Access::enforced() ? Access::SETTINGS : 'manage_options';
 	}
 
 	/**
@@ -186,6 +196,14 @@ final class SettingsPage {
 		wp_enqueue_style( self::HANDLE, Plugin::url( 'build/admin/style-' . $entry . '.css' ), array( 'wp-components' ), $asset['version'] );
 		wp_set_script_translations( self::HANDLE, 'modal-kit', Plugin::path( 'languages' ) );
 		wp_add_inline_script( self::HANDLE, 'window.modalKitSettings = ' . wp_json_encode( self::data() ) . ';', 'before' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_add_inline_script(
+				'wp-api-fetch',
+				'wp.apiFetch.use(function(o,n){var p=o.path||"";if(/^\/?wp\/v2\/settings(?=[?\/]|$)/.test(p)){o=Object.assign({},o,{path:p.replace(/^\/?wp\/v2\/settings/,"/modal-kit/v1/settings")});}return n(o);});',
+				'after'
+			);
+		}
 	}
 
 	/**
@@ -259,6 +277,14 @@ final class SettingsPage {
 			// Settings → Tools → Pause all modals.
 			'pause'        => Pause::data(),
 			'dashboardUrl' => Page::url(),
+			// Settings → Access.
+			'access'       => array(
+				'roles'    => Access::screen(),
+				'enforced' => Access::enforced(),
+			),
+			// Updates, import, export, the setup wizard and the uninstall
+			// switch stay with people who can manage the whole site.
+			'canAdmin'     => current_user_can( 'manage_options' ),
 		);
 	}
 }

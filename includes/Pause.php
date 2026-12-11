@@ -97,7 +97,7 @@ final class Pause {
 	 * @return bool
 	 */
 	public static function can_pause() {
-		return current_user_can( 'manage_options' );
+		return current_user_can( Access::enforced() ? Access::PAUSE : 'manage_options' );
 	}
 
 	/**

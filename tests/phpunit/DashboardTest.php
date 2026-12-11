@@ -423,6 +423,19 @@ class DashboardTest extends WP_UnitTestCase {
 		\ModalKit\Settings::flush();
 	}
 
+	public function test_view_capability_before_and_after_the_upgrade() {
+		$editor = self::factory()->user->create( array( 'role' => 'author' ) );
+		wp_set_current_user( $editor );
+
+		update_option( \ModalKit\Upgrade\Runner::OPTION, '1.0.2' );
+		$this->assertSame( 'edit_posts', Page::capability() );
+		$this->assertTrue( Page::can_view() );
+
+		update_option( \ModalKit\Upgrade\Runner::OPTION, '1.1.0' );
+		$this->assertSame( \ModalKit\Access::VIEW, Page::capability() );
+		$this->assertFalse( Page::can_view() );
+	}
+
 	public function test_add_ons_change_the_tiles_rows_and_page_data() {
 		$this->modal( 'Autumn sale' );
 		wp_set_current_user( self::$admin );

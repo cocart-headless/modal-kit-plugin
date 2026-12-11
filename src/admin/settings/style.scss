@@ -853,6 +853,168 @@ $phone: 781px;
 	}
 }
 
+// Settings → Access: roles against the five permissions. Below 782px each
+// role is a block of labelled checkboxes.
+.modal-kit-access {
+	padding: 12px 24px 24px;
+
+	.components-notice {
+		margin: 0 0 16px;
+	}
+}
+
+.modal-kit-access__table {
+	width: 100%;
+	border: 1px solid $border;
+	border-collapse: collapse;
+
+	th,
+	td {
+		padding: 12px 14px;
+		text-align: center;
+		vertical-align: middle;
+	}
+
+	thead th {
+		border-bottom: 1px solid $border;
+		font-weight: 600;
+	}
+
+	th:first-child {
+		text-align: start;
+	}
+
+	tbody tr:nth-child(odd) {
+		background: #f6f7f7;
+	}
+
+	tbody th {
+		font-weight: 400;
+	}
+
+	tbody th:first-child {
+		min-width: 170px;
+	}
+
+	.components-checkbox-control {
+		display: inline-block;
+	}
+
+	.components-base-control__field {
+		display: flex;
+		justify-content: center;
+	}
+
+	.components-checkbox-control .components-flex {
+		justify-content: center;
+	}
+
+	.components-base-control__help {
+		margin: 4px 0 0;
+		font-size: 12px;
+		text-align: center;
+	}
+}
+
+.modal-kit-access__note {
+	display: block;
+	color: $muted;
+	font-size: 12px;
+}
+
+// The column heading names the box on wide screens; the label stays for
+// screen readers.
+.modal-kit-access__cap {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.modal-kit-access__summary {
+	margin: 16px 0 0;
+	color: $muted;
+}
+
+@media (max-width: $phone) {
+
+	.modal-kit-access {
+		padding: 12px 16px 16px;
+	}
+
+	.modal-kit-access__table {
+		border: 0;
+
+		thead {
+			display: none;
+		}
+
+		tbody,
+		tr,
+		th,
+		td {
+			display: block;
+		}
+
+		tr {
+			margin-bottom: 12px;
+			border: 1px solid $border;
+			border-radius: 4px;
+		}
+
+		th,
+		td {
+			padding: 0 12px;
+			text-align: start;
+		}
+
+		tbody th {
+			padding-top: 12px;
+			padding-bottom: 4px;
+		}
+
+		td:last-child {
+			padding-bottom: 8px;
+		}
+
+		.components-checkbox-control {
+			display: block;
+		}
+
+		.components-base-control__field,
+		.components-checkbox-control .components-flex {
+			justify-content: flex-start;
+		}
+
+		// The note sits under its own label.
+		.components-base-control__help {
+			margin: -10px 0 8px;
+			text-align: start;
+		}
+
+		.components-checkbox-control__input-container {
+			margin-block: 12px;
+		}
+
+		.components-checkbox-control label {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+		}
+	}
+
+	.modal-kit-access__cap {
+		position: static;
+		width: auto;
+		height: auto;
+		overflow: visible;
+		clip-path: none;
+		white-space: normal;
+	}
+}
+
 // Phones: 44px controls on the page and in its sheets.
 .modal-kit-settings,
 .modal-kit-sheet {

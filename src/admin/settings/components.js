@@ -211,6 +211,17 @@ export function Help( { children } ) {
 }
 
 /**
+ * Whether the person can manage the whole site. People who can only change
+ * Modal Kit's settings don't get Updates, moving modals between sites, the
+ * setup wizard or the uninstall switch.
+ *
+ * @return {boolean} Can manage the site.
+ */
+export function isAdmin() {
+	return window.modalKitSettings?.canAdmin !== false;
+}
+
+/**
  * A placeholder card while a section loads: the shape of a heading and
  * three rows, shimmering (still under reduced motion).
  *

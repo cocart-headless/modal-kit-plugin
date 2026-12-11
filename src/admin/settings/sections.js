@@ -9,11 +9,13 @@ import General from './general';
 import Dashboard from './dashboard';
 import Display from './display';
 import Accessibility from './accessibility';
+import Access from './access';
 import Tools from './tools';
 import Styles from './styles';
 import Updates from './updates';
 import Pro from './pro';
-import { usableSections, withLegacyTabs } from './model';
+import { isAdmin } from './components';
+import { usableSections, withLegacyTabs, withoutAdminOnly } from './model';
 
 /**
  * A search entry: the row it goes to and the words that find it.
@@ -248,6 +250,25 @@ function ownSections() {
 			],
 		},
 		{
+			name: 'access',
+			title: __( 'Access', 'modal-kit' ),
+			hint: __( 'Which roles can edit, publish and pause', 'modal-kit' ),
+			Component: Access,
+			isNew: true,
+			// Its boxes are roles, not options: the page counts them itself.
+			options: [],
+			search: [
+				entry(
+					'modal-kit-row-access',
+					__( 'Who can do what', 'modal-kit' ),
+					__(
+						'roles permissions capabilities shop manager editor author publish',
+						'modal-kit'
+					)
+				),
+			],
+		},
+		{
 			name: 'styles',
 			title: __( 'Styles', 'modal-kit' ),
 			hint: __( 'Colors, fonts and corners you can reuse', 'modal-kit' ),
@@ -351,7 +372,7 @@ function ownSections() {
 		},
 	];
 
-	return sections;
+	return isAdmin() ? sections : withoutAdminOnly( sections );
 }
 
 /**
