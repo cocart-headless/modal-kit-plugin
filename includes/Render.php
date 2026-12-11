@@ -390,6 +390,9 @@ final class Render {
 			'targeted'   => (bool) $targeted,
 			'rules'      => Rules::for_browser( $rules ),
 			'hidden'     => Rules::hidden_for_visitor( $rules ),
+			// Opens by itself alongside other modals: only layouts that leave
+			// the page usable (bar, corner, inline) can.
+			'concurrent' => ! $resolved['modal'] && Meta::get( $post->ID, 'allow_concurrent' ),
 			// Editing the modal resets its "already seen" state.
 			'version'    => substr( md5( $post->post_content . wp_json_encode( $rules ) ), 0, 8 ),
 			'video'      => $video,

@@ -14,9 +14,12 @@ import {
 	TextControl,
 	ToggleControl,
 } from '@wordpress/components';
+import { store as blockEditorStore } from '@wordpress/block-editor';
+import { useSelect } from '@wordpress/data';
 import { PluginDocumentSettingPanel } from '@wordpress/editor';
 import { useState } from '@wordpress/element';
 
+import layouts from '../../../schema/layouts.json';
 import useModalMeta from './use-modal-meta';
 import PageTokens from './page-tokens';
 import { dismiss, listings } from '../upsell/dismiss';
@@ -115,8 +118,44 @@ export function fromLocalInput( local ) {
 	return Number.isNaN( date.getTime() ) ? '' : date.toISOString();
 }
 
+/**
+ * Whether the modal's layout leaves the page usable (bar, corner, inline),
+ * so it can show alongside other modals. Layouts added by add-ons count as
+ * covering the page.
+ *
+ * @return {boolean} Whether it leaves the page usable.
+ */
+function useLeavesPageUsable() {
+	const layout = useSelect( ( select ) => {
+		const find = ( list ) => {
+			for ( const block of list ) {
+				if ( block.name === 'modal-kit/modal' ) {
+					return block;
+				}
+
+				const inner = find( block.innerBlocks ?? [] );
+
+				if ( inner ) {
+					return inner;
+				}
+			}
+
+			return null;
+		};
+
+		return (
+			find( select( blockEditorStore ).getBlocks() )?.attributes
+				?.modalLayout ?? 'centered'
+		);
+	}, [] );
+
+	return layouts.layouts[ layout ]?.modal === false;
+}
+
 export default function RulesPanel() {
 	const [ rules, setRules ] = useModalMeta( 'rules' );
+	const [ concurrent, setConcurrent ] = useModalMeta( 'allow_concurrent' );
+	const leavesPageUsable = useLeavesPageUsable();
 	// Exceptions only change anything inside a listed section ("/shop/*").
 	const listsSection = rules.showOn.include.some( ( entry ) =>
 		String( entry ).trim().endsWith( '*' )
@@ -257,6 +296,21 @@ export default function RulesPanel() {
 					} )
 				}
 			/>
+			{ leavesPageUsable && (
+				<ToggleControl
+					__nextHasNoMarginBottom
+					label={ __(
+						'Can show alongside other modals',
+						'modal-kit'
+					) }
+					help={ __(
+						'Opens by itself even after another modal has opened on this page, and doesn’t count toward the site’s limit. It doesn’t cover the page, so both can be seen.',
+						'modal-kit'
+					) }
+					checked={ !! concurrent }
+					onChange={ ( next ) => setConcurrent( next ) }
+				/>
+			) }
 
 			<BaseControl
 				__nextHasNoMarginBottom

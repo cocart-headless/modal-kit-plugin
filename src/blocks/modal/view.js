@@ -315,11 +315,13 @@ addGate( ( entry ) =>
 				now: Date.now(),
 				viewportWidth: window.innerWidth,
 				browser,
+				concurrent: !! entry.config.concurrent,
 			} )
 );
 
 on( 'open', ( entry, { source } ) => {
-	if ( source !== 'link' ) {
+	// A modal that shows alongside others doesn't use up the page's limit.
+	if ( source !== 'link' && ! entry.config.concurrent ) {
 		pageAutoOpens++;
 		markAutoOpen();
 	}
