@@ -46,6 +46,7 @@ function modal_kit_uninstall_site() {
 	delete_option( 'modal_kit_auto_update' );
 	delete_transient( 'modal_kit_update_info' );
 	delete_transient( 'modal_kit_just_updated' );
+	wp_clear_scheduled_hook( 'modal_kit_usage_prune' );
 
 	$tools = get_option( 'modal_kit_tools', array() );
 
@@ -66,9 +67,13 @@ function modal_kit_uninstall_site() {
 		wp_delete_post( $id, true );
 	}
 
-	foreach ( array( 'general', 'display', 'accessibility', 'pro', 'wizard_done', 'milestone_dismissed', 'user_styles' ) as $option ) {
+	foreach ( array( 'general', 'display', 'accessibility', 'pro', 'wizard_done', 'milestone_dismissed', 'user_styles', 'usage', 'db_version' ) as $option ) {
 		delete_option( 'modal_kit_' . $option );
 	}
+
+	// Usage counts.
+	global $wpdb;
+	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'mk_stats_daily' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange -- Removes the plugin's own table on uninstall.
 
 	// An add-on still to be deleted needs this, and removes it when it is.
 	if ( ! modal_kit_uninstall_has_add_on() ) {

@@ -54,8 +54,10 @@ final class Plugin {
 		$this->booted = true;
 
 		( new Settings() )->register_hooks();
+		( new Upgrade\Runner() )->register_hooks();
 		( new Storage() )->register_hooks();
 		( new PostType() )->register_hooks();
+		( new Usage() )->register_hooks();
 		( new Hardening() )->register_hooks();
 		( new Meta() )->register_hooks();
 		( new Blocks() )->register_hooks();
@@ -73,6 +75,7 @@ final class Plugin {
 		add_filter( 'wp_rest_search_handlers', array( Rest\Search::class, 'register' ) );
 
 		( new Rest\Tools() )->register_hooks();
+		( new Rest\Events() )->register_hooks();
 		( new Rest\StyleLibrary() )->register_hooks();
 		( new Updates\Routes() )->register_hooks();
 

@@ -466,3 +466,69 @@ add_action(
 		);
 	}
 );
+
+/*
+ * Usage counts: GET reads a modal's rows (today, by device), POST adds
+ * today's views and clicks for one modal on desktop (so a spec can reach a
+ * suggestion's threshold without sending hundreds of events), DELETE
+ * empties the table. The suites send more than one visitor would.
+ */
+add_action(
+	'rest_api_init',
+	static function () {
+		register_rest_route(
+			'modal-kit-e2e/v1',
+			'/usage',
+			array(
+				'methods'             => array( 'GET', 'POST', 'DELETE' ),
+				'permission_callback' => static function () {
+					return current_user_can( 'manage_options' );
+				},
+				'callback'            => static function ( WP_REST_Request $request ) {
+					global $wpdb;
+
+					if ( ! class_exists( '\ModalKit\Usage' ) ) {
+						return new WP_Error( 'no_usage', 'Usage counts need Modal Kit 1.1.', array( 'status' => 400 ) );
+					}
+
+					$table = \ModalKit\Usage::table();
+
+					if ( 'DELETE' === $request->get_method() ) {
+						$wpdb->query( $wpdb->prepare( 'DELETE FROM %i', $table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+						return array( 'deleted' => true );
+					}
+
+					if ( 'POST' === $request->get_method() ) {
+						return array(
+							'seeded' => \ModalKit\Usage::record(
+								array(
+									(int) $request['modal'] . ':desktop' => array(
+										'armed'  => (int) $request['shown'],
+										'shown'  => (int) $request['shown'],
+										'clicks' => (int) $request['clicks'],
+									),
+								)
+							),
+						);
+					}
+
+					$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT device, armed, shown, clicks, quick_closes FROM %i WHERE modal_id = %d', $table, (int) $request['modal'] ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					$out  = array();
+
+					foreach ( $rows as $row ) {
+						$out[ $row['device'] ] = array_map( 'intval', array_diff_key( $row, array( 'device' => true ) ) );
+					}
+
+					return (object) $out;
+				},
+			)
+		);
+	}
+);
+
+add_filter(
+	'modal_kit_usage_rate_limit',
+	static function () {
+		return 1000000;
+	}
+);

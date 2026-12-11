@@ -106,6 +106,28 @@ class UninstallTest extends WP_UnitTestCase {
 	 *
 	 * @return void
 	 */
+	public function test_usage_counts_go_with_everything_else() {
+		global $wpdb;
+
+		\ModalKit\Usage::create_table();
+		\ModalKit\Usage::schedule();
+		$this->assertTrue( \ModalKit\Usage::record( array( '1:desktop' => array( 'shown' => 1 ) ) ) );
+
+		$this->install_plugin_requiring( 'modal-kit-other' );
+		$this->uninstall();
+
+		$suppressed = $wpdb->suppress_errors( true );
+		$this->assertNull( $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', \ModalKit\Usage::table() ) ), 'The table is gone.' );
+		$wpdb->suppress_errors( $suppressed );
+		$this->assertFalse( wp_next_scheduled( \ModalKit\Usage::PRUNE_HOOK ) );
+	}
+
+	/**
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 *
+	 * @return void
+	 */
 	public function test_update_state_always_goes() {
 		update_option( 'modal_kit_update_settings', array( 'channel' => 'beta' ) );
 		update_option( 'modal_kit_auto_update', 1 );
