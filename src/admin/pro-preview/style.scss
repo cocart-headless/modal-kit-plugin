@@ -1,0 +1,493 @@
+/**
+ * Pro preview pages: the real layout drawn from sample data, dimmed, with
+ * a centred card (Results), a banner (A/B Tests) or a fade (Submissions).
+ */
+
+$border: #dcdcde;
+$line: #f0f0f1;
+$muted: #646970;
+$ink: #1e1e1e;
+$accent: var(--wp-admin-theme-color, #3858e9);
+$phone: 781px;
+
+.modal-kit-pro-preview {
+	max-width: 1440px;
+
+	h1 {
+		margin: 0;
+		padding: 0;
+	}
+}
+
+.modal-kit-pro-badge {
+	display: inline-block;
+	padding: 0 4px;
+	border: 1px solid currentcolor;
+	border-radius: 2px;
+	color: $muted;
+	font-size: 10px;
+	font-weight: 600;
+	line-height: 16px;
+	text-transform: uppercase;
+	vertical-align: 2px;
+}
+
+.modal-kit-sample-label {
+	display: inline-block;
+	padding: 2px 8px;
+	border: 1px solid #f0c33c;
+	border-radius: 2px;
+	background: #fcf9e8;
+	color: #6b4f00;
+	font-family: Menlo, Consolas, monospace;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.modal-kit-pro-preview__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	margin: 8px 0 16px;
+}
+
+.modal-kit-pro-preview__tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-inline-start: auto;
+}
+
+.modal-kit-pro-preview__fake-select,
+.modal-kit-pro-preview__fake-button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	padding: 0 10px;
+	border: 1px solid #8c8f94;
+	border-radius: 2px;
+	background: #fff;
+	color: $muted;
+}
+
+.modal-kit-pro-preview__fake-select {
+	min-width: 120px;
+
+	&::after {
+		content: "▾";
+		margin-inline-start: auto;
+		padding-inline-start: 16px;
+		font-size: 10px;
+	}
+}
+
+.modal-kit-pro-preview__fake-button {
+	border-color: $accent;
+	color: $accent;
+
+	&.is-disabled {
+		border-color: $border;
+		color: #a7aaad;
+	}
+}
+
+.modal-kit-pro-preview__stage {
+	position: relative;
+
+	// Room for the card over the sample.
+	&.is-card {
+		min-height: 520px;
+	}
+
+	// One white card: the log fades into the message under it.
+	&.is-fade {
+		padding-bottom: 32px;
+		border: 1px solid $border;
+		border-radius: 8px;
+		background: #fff;
+		overflow: hidden;
+
+		.modal-kit-sample-table {
+			border: 0;
+			border-radius: 0;
+		}
+	}
+}
+
+// The sample: dimmed, not something to click.
+.modal-kit-pro-preview__sample {
+	opacity: 0.55;
+	pointer-events: none;
+	user-select: none;
+
+	.is-fade > & {
+		opacity: 1;
+		mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+	}
+}
+
+.modal-kit-sample-card,
+.modal-kit-sample-tiles,
+.modal-kit-sample-table {
+	border: 1px solid $border;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.modal-kit-sample-card {
+	padding: 16px 18px;
+
+	h2 {
+		margin: 0 0 12px;
+		font-size: 14px;
+	}
+}
+
+.modal-kit-sample-tiles {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	margin-bottom: 16px;
+
+	> div {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 16px 18px;
+		border-left: 1px solid $border;
+
+		&:first-child {
+			border-left: 0;
+		}
+	}
+
+	span {
+		color: $muted;
+	}
+
+	strong {
+		color: $ink;
+		font-size: 28px;
+		font-weight: 500;
+		line-height: 1.25;
+	}
+}
+
+.is-up {
+	color: #007017;
+}
+
+.modal-kit-sample-columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+	gap: 16px;
+}
+
+.modal-kit-sample-chart {
+	display: flex;
+	gap: 12px;
+	align-items: flex-end;
+	height: 140px;
+
+	> span {
+		display: flex;
+		flex: 1;
+		align-items: flex-end;
+		background: #dfe3f5;
+	}
+
+	> span > span {
+		display: block;
+		width: 100%;
+		background: #8f9bd6;
+	}
+}
+
+.modal-kit-sample-list {
+	margin: 0;
+
+	li {
+		display: flex;
+		justify-content: space-between;
+		margin: 0;
+		padding: 10px 0;
+		border-top: 1px solid $line;
+	}
+}
+
+.modal-kit-pro-preview__card {
+	position: absolute;
+	top: 130px;
+	left: 50%;
+	box-sizing: border-box;
+	width: min(500px, 100%);
+	padding: 24px 28px;
+	border: 1px solid $border;
+	border-radius: 4px;
+	background: #fff;
+	box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+	transform: translateX(-50%);
+
+	h2 {
+		margin: 8px 0 12px;
+		font-size: 20px;
+		font-weight: 600;
+	}
+
+	p {
+		margin: 0 0 12px;
+		font-size: 14px;
+	}
+}
+
+.modal-kit-pro-preview__kicker {
+	color: $muted;
+}
+
+.modal-kit-pro-preview__ticks {
+	margin: 0 0 16px;
+
+	li {
+		position: relative;
+		margin: 0 0 6px;
+		padding-left: 20px;
+
+		&::before {
+			content: "✓";
+			position: absolute;
+			left: 0;
+			color: #00a32a;
+		}
+	}
+}
+
+.modal-kit-pro-preview__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+
+	a:not(.components-button) {
+		text-decoration: none;
+	}
+}
+
+.modal-kit-pro-preview__small {
+
+	.modal-kit-pro-preview__card & {
+		margin: 16px 0 0;
+		padding-top: 12px;
+		border-top: 1px solid $line;
+		color: $muted;
+		font-size: 13px;
+	}
+}
+
+.modal-kit-pro-preview__banner {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 16px;
+	align-items: center;
+	margin: 16px 0;
+	padding: 12px 16px;
+	border: 1px solid $border;
+	border-left: 4px solid #7b4ee4;
+	background: #fff;
+
+	> div:first-of-type {
+		flex: 1;
+		min-width: 240px;
+	}
+
+	h2 {
+		margin: 0 0 4px;
+		font-size: 14px;
+	}
+
+	p {
+		margin: 0;
+	}
+}
+
+.modal-kit-sample-test {
+	margin-bottom: 12px;
+
+	h2 {
+		margin: 0;
+		color: #5a6bc4;
+	}
+}
+
+.modal-kit-sample-test__head {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 10px;
+	color: $muted;
+}
+
+.modal-kit-sample-test__row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr) 48px;
+	gap: 16px;
+	align-items: center;
+	padding: 4px 0;
+
+	strong {
+		text-align: right;
+	}
+}
+
+.modal-kit-sample-bar {
+	height: 8px;
+	background: #f0f0f1;
+
+	span {
+		display: block;
+		height: 100%;
+		background: #c9cfeb;
+
+		&.is-best {
+			background: #8f9bd6;
+		}
+	}
+}
+
+.modal-kit-sample-test__verdict {
+	margin: 8px 0 0;
+	color: $muted;
+}
+
+.modal-kit-sample-table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+
+	th,
+	td {
+		padding: 10px 12px;
+		border-top: 1px solid $line;
+		text-align: left;
+	}
+
+	thead th {
+		border-top: 0;
+		color: $muted;
+		font-weight: 600;
+	}
+
+	.is-modal {
+		color: #5a6bc4;
+		font-weight: 500;
+	}
+
+	.is-status::before {
+		content: "";
+		display: inline-block;
+		width: 8px;
+		height: 8px;
+		margin-right: 6px;
+		border-radius: 50%;
+		background: #68de7c;
+	}
+
+	.is-retrying::before {
+		background: #f0c33c;
+	}
+}
+
+.modal-kit-pro-preview__fade {
+	position: relative;
+	margin-top: -64px;
+	padding: 0 16px;
+	text-align: center;
+
+	h2 {
+		margin: 0 0 8px;
+		font-size: 18px;
+	}
+
+	p {
+		max-width: 480px;
+		margin: 0 auto 16px;
+		color: $muted;
+	}
+
+	.modal-kit-pro-preview__actions {
+		justify-content: center;
+	}
+}
+
+@media (max-width: $phone) {
+
+	.modal-kit-pro-preview__tools {
+		display: none;
+	}
+
+	.modal-kit-sample-tiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+
+		> div:nth-child(odd) {
+			border-left: 0;
+		}
+
+		> div:nth-child(n + 3) {
+			border-top: 1px solid $border;
+		}
+
+		strong {
+			font-size: 22px;
+		}
+	}
+
+	.modal-kit-sample-columns {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	// The card sits under the sample as a sheet instead of over it.
+	.modal-kit-pro-preview__card {
+		position: static;
+		margin-top: 16px;
+		transform: none;
+	}
+
+	.modal-kit-pro-preview__stage.is-card {
+		min-height: 0;
+	}
+
+	.modal-kit-pro-preview__actions .components-button {
+		flex: 1 1 100%;
+		justify-content: center;
+		min-height: 44px;
+	}
+
+	.modal-kit-pro-preview__actions a:not(.components-button) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin: 0 auto;
+	}
+
+	.modal-kit-sample-table {
+
+		thead {
+			display: none;
+		}
+
+		tr {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			border-top: 1px solid $line;
+		}
+
+		td {
+			padding: 2px 12px;
+			border: 0;
+		}
+	}
+
+	.modal-kit-pro-preview__fade {
+		margin-top: -40px;
+	}
+}

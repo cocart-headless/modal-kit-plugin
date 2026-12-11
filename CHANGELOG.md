@@ -6,11 +6,16 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 
 ### Added
 
+- Dashboard, the first page under Modal Kit, with times shown, button clicks, quick closes and your setup at a glance.
+- Choose and reorder Dashboard panels in Screen Options, by dragging them, or with Customise on a phone.
+- Optional Modal Kit widget for the WordPress Dashboard.
+- Settings → Dashboard for usage counts, milestones and the WordPress Dashboard widget.
 - Mobile layouts for every Modal Kit admin screen.
 
 ### Changed
 
 - Settings page rebuilt, with search, a save bar, a live preview and clearer layout icons. Every setting is kept.
+- Loading states that keep the page steady while numbers load.
 
 ### Fixed
 
@@ -20,7 +25,7 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 
 ### Privacy
 
-- Usage counts store no personal data and set no cookies.
+- Usage counts store no personal data and set no cookies. They can be turned off in Settings → Dashboard.
 
 ## 1.0.2 - 2026-11-28
 

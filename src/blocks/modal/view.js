@@ -367,7 +367,7 @@ on( 'close', ( entry ) => {
 	}
 } );
 
-// Usage counts: loaded only when the page sends them.
+// Usage counts (Settings → Dashboard): loaded only when the page sends them.
 let usageModule = null;
 const showings = new Map();
 

@@ -277,6 +277,61 @@ final class Upsell {
 				'area' => 'notice',
 				'url'  => self::PRO_URL,
 			),
+			// Dashboard: the Pro note in the side column.
+			array(
+				'key'         => 'dashboard-note',
+				'area'        => 'dashboard',
+				'title'       => __( 'Which modal sells the most?', 'modal-kit' ),
+				'description' => __( 'Pro adds sign-ups, coupon revenue and A/B winners next to every modal here.', 'modal-kit' ),
+				'link'        => __( 'See what Pro adds', 'modal-kit' ),
+				'url'         => self::PRO_URL,
+			),
+			// Dashboard: the strip under the modal table.
+			array(
+				'key'   => 'dashboard-columns',
+				'area'  => 'dashboard',
+				'items' => array(
+					__( 'Sign-ups', 'modal-kit' ),
+					__( 'Coupon revenue', 'modal-kit' ),
+					__( 'Running A/B tests', 'modal-kit' ),
+				),
+				'link'  => __( 'Preview with sample data', 'modal-kit' ),
+			),
+			// Dashboard: Pro's panels and tiles, listed but locked in
+			// Screen Options; and Pro's rows in Your setup.
+			array(
+				'key'    => 'dashboard-items',
+				'area'   => 'dashboard',
+				'panels' => array(
+					__( 'A/B test running', 'modal-kit' ),
+					__( 'Latest sign-ups', 'modal-kit' ),
+					__( 'Top modals by revenue', 'modal-kit' ),
+					__( 'Delivery problems', 'modal-kit' ),
+				),
+				'tiles'  => array(
+					__( 'Converted', 'modal-kit' ),
+					__( 'Sign-ups', 'modal-kit' ),
+					__( 'Coupon revenue', 'modal-kit' ),
+					__( 'A/B tests', 'modal-kit' ),
+				),
+				'setup'  => array(
+					array(
+						'id'     => 'email',
+						'title'  => __( 'Email service', 'modal-kit' ),
+						'text'   => __( 'Not connected', 'modal-kit' ),
+						'action' => __( 'Connect', 'modal-kit' ),
+						'url'    => self::SITE_URL . 'forms/',
+					),
+					array(
+						'id'     => 'licence',
+						'title'  => __( 'Licence', 'modal-kit' ),
+						'text'   => __( 'Free plan', 'modal-kit' ),
+						'action' => __( 'See plans', 'modal-kit' ),
+						'url'    => self::PRO_URL,
+					),
+				),
+				'url'    => self::PRO_URL,
+			),
 		);
 
 		// WooCommerce triggers only appear on sites with a store.
@@ -302,7 +357,7 @@ final class Upsell {
 	 * Listings for one area of the UI (or all), without the ones the current
 	 * user dismissed. Empty when Pro tips are turned off.
 	 *
-	 * @param string|null $area button-action | picker | trigger | panel | rules | styles | notice (null for all).
+	 * @param string|null $area button-action | picker | trigger | panel | rules | styles | notice | dashboard (null for all).
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function listings( $area = null ) {

@@ -6,6 +6,7 @@ import { __ } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 
 import General from './general';
+import Dashboard from './dashboard';
 import Display from './display';
 import Accessibility from './accessibility';
 import Tools from './tools';
@@ -77,6 +78,52 @@ function ownSections() {
 					'modal-kit-row-prefix',
 					__( 'Link prefix', 'modal-kit' ),
 					__( 'anchor slug clash', 'modal-kit' )
+				),
+			],
+		},
+		{
+			name: 'dashboard',
+			title: __( 'Dashboard', 'modal-kit' ),
+			hint: __( 'Usage counts, milestones, widget', 'modal-kit' ),
+			Component: Dashboard,
+			isNew: true,
+			options: [ 'modal_kit_usage', 'modal_kit_dashboard_settings' ],
+			search: [
+				entry(
+					'modal-kit-row-usage-count',
+					__( 'Count how modals are used', 'modal-kit' ),
+					__(
+						'usage stats statistics tracking views clicks privacy beacon',
+						'modal-kit'
+					)
+				),
+				entry(
+					'modal-kit-row-usage-months',
+					__( 'Keep counts for', 'modal-kit' ),
+					__( 'retention months delete', 'modal-kit' )
+				),
+				entry(
+					'modal-kit-row-usage-privacy',
+					__( 'Privacy policy text', 'modal-kit' ),
+					__( 'gdpr policy suggested text', 'modal-kit' )
+				),
+				entry(
+					'modal-kit-row-milestones',
+					__( 'Celebrate milestones', 'modal-kit' ),
+					__( 'first modal live views notice', 'modal-kit' )
+				),
+				entry(
+					'modal-kit-row-dashboard-reset',
+					__( 'Reset my Dashboard panels', 'modal-kit' ),
+					__( 'reset dashboard panels layout', 'modal-kit' )
+				),
+				entry(
+					'modal-kit-row-widget',
+					__( 'WordPress Dashboard widget', 'modal-kit' ),
+					__(
+						'wp-admin home screen options at a glance',
+						'modal-kit'
+					)
 				),
 			],
 		},

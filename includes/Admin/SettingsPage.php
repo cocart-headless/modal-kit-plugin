@@ -9,6 +9,7 @@ namespace ModalKit\Admin;
 
 use ModalKit\Accessibility;
 use ModalKit\Editor;
+use ModalKit\Dashboard\Page;
 use ModalKit\Admin\ModalList;
 use ModalKit\Plugin;
 use ModalKit\PostType;
@@ -16,6 +17,7 @@ use ModalKit\Preview;
 use ModalKit\Styles;
 use ModalKit\ThemeTokens;
 use ModalKit\Upsell;
+use ModalKit\Usage;
 use ModalKit\Wizard;
 
 defined( 'ABSPATH' ) || exit;
@@ -243,6 +245,12 @@ final class SettingsPage {
 			'fonts'        => Styles::available_fonts(),
 			'exportUrl'    => wp_nonce_url( admin_url( 'admin-post.php?action=' . \ModalKit\Rest\StyleLibrary::EXPORT_ACTION ), \ModalKit\Rest\StyleLibrary::EXPORT_ACTION ),
 			'themePrimary' => Editor::theme_primary(),
+			// Settings → Dashboard → Usage counts.
+			'usage'        => array(
+				'policy'     => Usage::policy_text(),
+				'ownCounter' => Usage::own_counter(),
+			),
+			'dashboardUrl' => Page::url(),
 		);
 	}
 }
