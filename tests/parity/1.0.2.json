@@ -1,0 +1,2102 @@
+{
+    "actions": {
+        "modal_kit_backdrop_request": [
+            "modal-kit"
+        ],
+        "modal_kit_pro_coupon_issued": [
+            "modal-kit-pro"
+        ],
+        "modal_kit_render_button_action": [
+            "modal-kit"
+        ]
+    },
+    "adminPages": {
+        "edit.php?post_type=mk_modal": {
+            "capability": "edit_posts",
+            "title": "All Modals"
+        },
+        "modal-kit-results": {
+            "capability": "edit_posts",
+            "title": "Results"
+        },
+        "modal-kit-settings": {
+            "capability": "manage_options",
+            "title": "Settings"
+        },
+        "modal-kit-submissions": {
+            "capability": "manage_options",
+            "title": "Submissions"
+        },
+        "modal-kit-tests": {
+            "capability": "edit_posts",
+            "title": "A/B Tests"
+        },
+        "post-new.php?post_type=mk_modal": {
+            "capability": "edit_posts",
+            "title": "Add New Modal"
+        }
+    },
+    "blockStyles": {
+        "modal-kit/modal": [
+            "fieldnote",
+            "harbor",
+            "night",
+            "autumn-sale",
+            "harbour-letter",
+            "late-night"
+        ]
+    },
+    "blocks": {
+        "modal-kit/age-check": {
+            "ancestor": [
+                "modal-kit/modal"
+            ],
+            "attributes": {
+                "crawlers": {
+                    "default": true,
+                    "type": "boolean"
+                },
+                "message": {
+                    "default": "",
+                    "type": "string"
+                },
+                "method": {
+                    "default": "yes-no",
+                    "type": "string"
+                },
+                "minAge": {
+                    "default": 18,
+                    "type": "integer"
+                },
+                "mkMotion": {
+                    "default": null,
+                    "type": "object"
+                },
+                "noLabel": {
+                    "default": "",
+                    "type": "string"
+                },
+                "rememberDays": {
+                    "default": 30,
+                    "type": "integer"
+                },
+                "underAge": {
+                    "default": "message",
+                    "type": "string"
+                },
+                "url": {
+                    "default": "",
+                    "type": "string"
+                },
+                "yesLabel": {
+                    "default": "",
+                    "type": "string"
+                }
+            },
+            "dynamic": true,
+            "parent": null
+        },
+        "modal-kit/carousel": {
+            "ancestor": null,
+            "attributes": {
+                "arrows": {
+                    "default": true,
+                    "type": "boolean"
+                },
+                "autoplay": {
+                    "default": false,
+                    "type": "boolean"
+                },
+                "autoplayDelay": {
+                    "default": 5,
+                    "type": "integer"
+                },
+                "counter": {
+                    "default": false,
+                    "type": "boolean"
+                },
+                "dots": {
+                    "default": true,
+                    "type": "boolean"
+                },
+                "gap": {
+                    "default": 16,
+                    "type": "integer"
+                },
+                "label": {
+                    "default": "",
+                    "type": "string"
+                },
+                "loop": {
+                    "default": false,
+                    "type": "boolean"
+                },
+                "mkMotion": {
+                    "default": null,
+                    "type": "object"
+                },
+                "perView": {
+                    "default": 3,
+                    "type": "number"
+                },
+                "perViewMobile": {
+                    "default": 1.2,
+                    "type": "number"
+                },
+                "slideLabel": {
+                    "default": "",
+                    "type": "string"
+                }
+            },
+            "dynamic": true,
+            "parent": null
+        },
+        "modal-kit/cart-summary": {
+            "ancestor": [
+                "modal-kit/modal"
+            ],
+            "attributes": {
+                "crossSells": {
+                    "default": true,
+                    "type": "boolean"
+                },
+                "crossSellsTitle": {
+                    "default": "",
+                    "type": "string"
+                },
+                "display": {
+                    "default": "drawer",
+                    "type": "string"
+                },
+                "freeShipping": {
+                    "default": 0,
+                    "type": "number"
+                },
+                "mkMotion": {
+                    "default": null,
+                    "type": "object"
+                }
+            },
+            "dynamic": true,
+            "parent": null
+        },
+        "modal-kit/countdown": {
+            "ancestor": [
+                "modal-kit/modal"
+            ],
+            "attributes": {
+                "countdownId": {
+                    "default": "",
+                    "type": "string"
+                },
+                "end": {
+                    "default": "",
+                    "type": "string"
+                },
+                "expired": {
+                    "default": "",
+                    "type": "string"
+                },
+                "hours": {
+                    "default": 24,
+                    "type": "number"
+                },
+                "label": {
+                    "default": "",
+                    "type": "string"
+                },
+                "mkMotion": {
+                    "default": null,
+                    "type": "object"
+                },
+                "mode": {
+                    "default": "evergreen",
+                    "type": "string"
+                }
+            },
+            "dynamic": true,
+            "parent": null
+        },
+        "modal-kit/field": {
+            "ancestor": [
+                "modal-kit/form"
+            ],
+            "attributes": {
+                "label": {
+                    "default": "",
+                    "type": "string"
+                },
+                "mkMotion": {
+                    "default": null,
+                    "type": "object"
+                },
+                "name": {
+                    "default": "",
+                    "type": "string"
+                },
+                "options": {
+                    "default": [],
+                    "type": "array"
+                },
+                "placeholder": {
+                    "default": "",
+                    "type": "string"
+                },
+                "required": {
+                    "default": false,
+                    "type": "boolean"
+                },
+                "tag": {
+                    "default": "",
+                    "type": "string"
+                },
+                "type": {
+                    "default": "text",
+                    "type": "string"
+                }
+            },
+            "dynamic": true,
+            "parent": null
+        },
+        "modal-kit/form": {
+            "ancestor": [
+                "modal-kit/modal"
+            ],
+            "attributes": {
+                "actionUrl": {
+                    "default": "",
+                    "type": "string"
+                },
+                "afterSubmit": {
+                    "default": {
+                        "action": "message"
+                    },
+                    "type": "object"
+                },
+                "alsoWebhook": {
+                    "default": false,
+                    "type": "boolean"
+                },
+                "captcha": {
+                    "default": null,
+                    "type": "boolean"
+                },
+                "directWebhook": {
+                    "default": false,
+                    "type": "boolean"
+                },
+                "formId": {
+                    "default": "",
+                    "type": "string"
+                },
+                "hiddenFields": {
+                    "default": [
+                        {
+                            "name": "source",
+                            "value": "{modal.slug}"
+                        },
+                        {
+                            "name": "page",
+                            "value": "{page.path}"
+                        }
+                    ],
+                    "type": "array"
+                },
+                "honeypot": {
+                    "default": true,
+                    "type": "boolean"
+                },
+                "list": {
+                    "default": "",
+                    "type": "string"
+                },
+                "messages": {
+                    "default": [],
+                    "type": "object"
+                },
+                "mkMotion": {
+                    "default": null,
+                    "type": "object"
+                },
+                "provider": {
+                    "default": "",
+                    "type": "string"
+                },
+                "suppress": {
+                    "default": true,
+                    "type": "boolean"
+                },
+                "tags": {
+                    "default": [],
+                    "type": "array"
+                },
+                "turnstile": {
+                    "default": null,
+                    "type": "boolean"
+                },
+                "webhookUrl": {
+                    "default": "",
+                    "type": "string"
+                }
+            },
+            "dynamic": true,
+            "parent": null
+        },
+        "modal-kit/modal": {
+            "ancestor": null,
+            "attributes": {
+                "animation": {
+                    "default": "fade-rise",
+                    "type": "string"
+                },
+                "closeOptions": {
+                    "default": {
+                        "button": true,
+                        "esc": true,
+                        "outside": true,
+                        "visibleLabel": false
+                    },
+                    "type": "object"
+                },
+                "mobileLayout": {
+                    "default": "auto",
+                    "type": "string"
+                },
+                "modalKitAfterAdd": {
+                    "default": "close",
+                    "type": "string"
+                },
+                "modalKitEndScreen": {
+                    "default": false,
+                    "type": "boolean"
+                },
+                "modalKitProductId": {
+                    "default": 0,
+                    "type": "number"
+                },
+                "modalKitProductSource": {
+                    "default": "trigger",
+                    "type": "string"
+                },
+                "modalKitProgress": {
+                    "default": "bars",
+                    "type": "string"
+                },
+                "modalKitTransition": {
+                    "default": "slide",
+                    "type": "string"
+                },
+                "modalLayout": {
+                    "default": "centered",
+                    "type": "string"
+                },
+                "overlay": {
+                    "default": {
+                        "blur": false,
+                        "color": "",
+                        "customColor": "",
+                        "opacity": 45,
+                        "show": true
+                    },
+                    "type": "object"
+                },
+                "position": {
+                    "default": "",
+                    "type": "string"
+                },
+                "size": {
+                    "default": "m",
+                    "type": "string"
+                },
+                "styleOptions": {
+                    "default": {
+                        "accent": "style",
+                        "accentColor": "",
+                        "fonts": "style"
+                    },
+                    "type": "object"
+                }
+            },
+            "dynamic": true,
+            "parent": null
+        },
+        "modal-kit/pick-a-gift": {
+            "ancestor": [
+                "modal-kit/modal"
+            ],
+            "attributes": {
+                "boxes": {
+                    "default": 3,
+                    "type": "number"
+                },
+                "buttonLabel": {
+                    "default": "",
+                    "type": "string"
+                },
+                "captcha": {
+                    "default": false,
+                    "type": "boolean"
+                },
+                "couponsPerDay": {
+                    "default": 100,
+                    "type": "integer"
+                },
+                "gameId": {
+                    "default": "",
+                    "type": "string"
+                },
+                "mkMotion": {
+                    "default": null,
+                    "type": "object"
+                },
+                "onePer": {
+                    "default": "visitor",
+                    "type": "string"
+                },
+                "prizes": {
+                    "default": [
+                        {
+                            "amount": 10,
+                            "chance": 40,
+                            "code": "",
+                            "discountType": "percent",
+                            "expiryHours": 48,
+                            "id": "ten-off",
+                            "label": "10% off",
+                            "reward": "code"
+                        },
+                        {
+                            "chance": 35,
+                            "code": "",
+                            "discountType": "free_shipping",
+                            "expiryHours": 48,
+                            "id": "free-shipping",
+                            "label": "Free shipping",
+                            "reward": "code"
+                        },
+                        {
+                            "amount": 15,
+                            "chance": 25,
+                            "code": "",
+                            "discountType": "percent",
+                            "expiryHours": 48,
+                            "id": "fifteen-off",
+                            "label": "15% off",
+                            "reward": "code"
+                        }
+                    ],
+                    "type": "array"
+                },
+                "showButton": {
+                    "default": false,
+                    "type": "boolean"
+                },
+                "showOdds": {
+                    "default": false,
+                    "type": "boolean"
+                }
+            },
+            "dynamic": true,
+            "parent": null
+        },
+        "modal-kit/prize-wheel": {
+            "ancestor": [
+                "modal-kit/modal"
+            ],
+            "attributes": {
+                "buttonLabel": {
+                    "default": "",
+                    "type": "string"
+                },
+                "captcha": {
+                    "default": false,
+                    "type": "boolean"
+                },
+                "couponsPerDay": {
+                    "default": 100,
+                    "type": "integer"
+                },
+                "duration": {
+                    "default": 4,
+                    "type": "number"
+                },
+                "gameId": {
+                    "default": "",
+                    "type": "string"
+                },
+                "mkMotion": {
+                    "default": null,
+                    "type": "object"
+                },
+                "onePer": {
+                    "default": "visitor",
+                    "type": "string"
+                },
+                "prizes": {
+                    "default": [
+                        {
+                            "amount": 10,
+                            "chance": 25,
+                            "code": "",
+                            "discountType": "percent",
+                            "expiryHours": 48,
+                            "id": "ten-off",
+                            "label": "10% off",
+                            "reward": "code"
+                        },
+                        {
+                            "chance": 20,
+                            "code": "",
+                            "discountType": "free_shipping",
+                            "expiryHours": 48,
+                            "id": "free-shipping",
+                            "label": "Free shipping",
+                            "reward": "code"
+                        },
+                        {
+                            "amount": 5,
+                            "chance": 20,
+                            "code": "",
+                            "discountType": "percent",
+                            "expiryHours": 48,
+                            "id": "five-off",
+                            "label": "5% off",
+                            "reward": "code"
+                        },
+                        {
+                            "amount": 15,
+                            "chance": 10,
+                            "code": "",
+                            "discountType": "percent",
+                            "expiryHours": 48,
+                            "id": "fifteen-off",
+                            "label": "15% off",
+                            "reward": "code"
+                        },
+                        {
+                            "amount": 20,
+                            "chance": 5,
+                            "code": "",
+                            "discountType": "percent",
+                            "expiryHours": 48,
+                            "id": "twenty-off",
+                            "label": "20% off",
+                            "reward": "code"
+                        },
+                        {
+                            "amount": 25,
+                            "chance": 5,
+                            "code": "",
+                            "discountType": "percent",
+                            "expiryHours": 48,
+                            "id": "twenty-five-off",
+                            "label": "25% off",
+                            "reward": "code"
+                        },
+                        {
+                            "chance": 15,
+                            "id": "next-time",
+                            "label": "Next time",
+                            "reward": "none"
+                        }
+                    ],
+                    "type": "array"
+                },
+                "showButton": {
+                    "default": true,
+                    "type": "boolean"
+                },
+                "showOdds": {
+                    "default": false,
+                    "type": "boolean"
+                }
+            },
+            "dynamic": true,
+            "parent": null
+        },
+        "modal-kit/reviews": {
+            "ancestor": [
+                "modal-kit/modal"
+            ],
+            "attributes": {
+                "count": {
+                    "default": 3,
+                    "type": "integer"
+                },
+                "linkAll": {
+                    "default": false,
+                    "type": "boolean"
+                },
+                "linkUrl": {
+                    "default": "",
+                    "type": "string"
+                },
+                "manual": {
+                    "default": [],
+                    "type": "array"
+                },
+                "mkMotion": {
+                    "default": null,
+                    "type": "object"
+                },
+                "order": {
+                    "default": "newest",
+                    "type": "string"
+                },
+                "photos": {
+                    "default": false,
+                    "type": "boolean"
+                },
+                "products": {
+                    "default": [],
+                    "type": "array"
+                },
+                "showSummary": {
+                    "default": true,
+                    "type": "boolean"
+                },
+                "source": {
+                    "default": "woocommerce",
+                    "type": "string"
+                }
+            },
+            "dynamic": true,
+            "parent": null
+        },
+        "modal-kit/scratch-card": {
+            "ancestor": [
+                "modal-kit/modal"
+            ],
+            "attributes": {
+                "buttonLabel": {
+                    "default": "",
+                    "type": "string"
+                },
+                "captcha": {
+                    "default": false,
+                    "type": "boolean"
+                },
+                "couponsPerDay": {
+                    "default": 100,
+                    "type": "integer"
+                },
+                "gameId": {
+                    "default": "",
+                    "type": "string"
+                },
+                "mkMotion": {
+                    "default": null,
+                    "type": "object"
+                },
+                "onePer": {
+                    "default": "visitor",
+                    "type": "string"
+                },
+                "prizes": {
+                    "default": [
+                        {
+                            "chance": 40,
+                            "code": "",
+                            "discountType": "free_shipping",
+                            "expiryHours": 48,
+                            "id": "free-shipping",
+                            "label": "Free shipping",
+                            "reward": "code"
+                        },
+                        {
+                            "amount": 10,
+                            "chance": 35,
+                            "code": "",
+                            "discountType": "percent",
+                            "expiryHours": 48,
+                            "id": "ten-off",
+                            "label": "10% off",
+                            "reward": "code"
+                        },
+                        {
+                            "amount": 20,
+                            "chance": 10,
+                            "code": "",
+                            "discountType": "percent",
+                            "expiryHours": 48,
+                            "id": "twenty-off",
+                            "label": "20% off",
+                            "reward": "code"
+                        },
+                        {
+                            "chance": 15,
+                            "id": "next-time",
+                            "label": "Next time",
+                            "reward": "none"
+                        }
+                    ],
+                    "type": "array"
+                },
+                "showButton": {
+                    "default": true,
+                    "type": "boolean"
+                },
+                "showOdds": {
+                    "default": false,
+                    "type": "boolean"
+                }
+            },
+            "dynamic": true,
+            "parent": null
+        },
+        "modal-kit/slide": {
+            "ancestor": null,
+            "attributes": {
+                "mkMotion": {
+                    "default": null,
+                    "type": "object"
+                }
+            },
+            "dynamic": false,
+            "parent": [
+                "modal-kit/carousel"
+            ]
+        },
+        "modal-kit/slot-reel": {
+            "ancestor": [
+                "modal-kit/modal"
+            ],
+            "attributes": {
+                "buttonLabel": {
+                    "default": "",
+                    "type": "string"
+                },
+                "captcha": {
+                    "default": false,
+                    "type": "boolean"
+                },
+                "couponsPerDay": {
+                    "default": 100,
+                    "type": "integer"
+                },
+                "gameId": {
+                    "default": "",
+                    "type": "string"
+                },
+                "mkMotion": {
+                    "default": null,
+                    "type": "object"
+                },
+                "onePer": {
+                    "default": "visitor",
+                    "type": "string"
+                },
+                "prizes": {
+                    "default": [
+                        {
+                            "amount": 25,
+                            "chance": 10,
+                            "code": "",
+                            "discountType": "percent",
+                            "expiryHours": 48,
+                            "id": "twenty-five-off",
+                            "label": "25% off",
+                            "reward": "code",
+                            "symbol": "\u2605"
+                        },
+                        {
+                            "amount": 10,
+                            "chance": 20,
+                            "code": "",
+                            "discountType": "percent",
+                            "expiryHours": 48,
+                            "id": "ten-off",
+                            "label": "10% off",
+                            "reward": "code",
+                            "symbol": "\u25cf"
+                        },
+                        {
+                            "chance": 20,
+                            "code": "",
+                            "discountType": "free_shipping",
+                            "expiryHours": 48,
+                            "id": "free-shipping",
+                            "label": "Free shipping",
+                            "reward": "code",
+                            "symbol": "\u25c6"
+                        },
+                        {
+                            "chance": 50,
+                            "id": "next-time",
+                            "label": "Next time",
+                            "reward": "none"
+                        }
+                    ],
+                    "type": "array"
+                },
+                "showButton": {
+                    "default": true,
+                    "type": "boolean"
+                },
+                "showOdds": {
+                    "default": false,
+                    "type": "boolean"
+                }
+            },
+            "dynamic": true,
+            "parent": null
+        },
+        "modal-kit/step": {
+            "ancestor": null,
+            "attributes": {
+                "label": {
+                    "default": "",
+                    "type": "string"
+                },
+                "mkMotion": {
+                    "default": null,
+                    "type": "object"
+                },
+                "stepId": {
+                    "default": "",
+                    "type": "string"
+                }
+            },
+            "dynamic": false,
+            "parent": [
+                "modal-kit/modal",
+                "modal-kit/variant"
+            ]
+        },
+        "modal-kit/variant": {
+            "ancestor": null,
+            "attributes": {
+                "label": {
+                    "default": "",
+                    "type": "string"
+                },
+                "mkMotion": {
+                    "default": null,
+                    "type": "object"
+                },
+                "modalStyle": {
+                    "default": "",
+                    "type": "string"
+                },
+                "styleOptions": {
+                    "default": null,
+                    "type": "object"
+                },
+                "triggers": {
+                    "default": null,
+                    "type": "array"
+                },
+                "variantId": {
+                    "default": "a",
+                    "type": "string"
+                }
+            },
+            "dynamic": false,
+            "parent": [
+                "modal-kit/modal"
+            ]
+        }
+    },
+    "cli": [],
+    "cronHooks": [],
+    "cronScheduled": [
+        "modal_kit_pro_check_tests",
+        "modal_kit_pro_prune_log",
+        "modal_kit_pro_prune_plays",
+        "modal_kit_pro_prune_results",
+        "modal_kit_pro_validate_license"
+    ],
+    "domEvents": {
+        "modal-kit-pro:go-to-step": [
+            "modal-kit-pro"
+        ],
+        "modal-kit:action": [
+            "modal-kit",
+            "modal-kit-pro"
+        ],
+        "modal-kit:added-to-cart": [
+            "modal-kit-pro"
+        ],
+        "modal-kit:age-passed": [
+            "modal-kit-pro"
+        ],
+        "modal-kit:close": [
+            "modal-kit-pro"
+        ],
+        "modal-kit:configure": [
+            "modal-kit",
+            "modal-kit-pro"
+        ],
+        "modal-kit:editor-backdrop": [
+            "modal-kit"
+        ],
+        "modal-kit:event": [
+            "modal-kit-pro"
+        ],
+        "modal-kit:form-submitted": [
+            "modal-kit-pro"
+        ],
+        "modal-kit:game-played": [
+            "modal-kit-pro"
+        ],
+        "modal-kit:open": [
+            "modal-kit-pro"
+        ],
+        "modal-kit:open-picker": [
+            "modal-kit"
+        ],
+        "modal-kit:prize-won": [
+            "modal-kit-pro"
+        ],
+        "modal-kit:ready": [
+            "modal-kit",
+            "modal-kit-pro"
+        ],
+        "modal-kit:request-open": [
+            "modal-kit",
+            "modal-kit-pro"
+        ],
+        "modal-kit:suppress": [
+            "modal-kit",
+            "modal-kit-pro"
+        ],
+        "modal-kit:video-command": [
+            "modal-kit",
+            "modal-kit-pro"
+        ],
+        "modal-kit:video-ended": [
+            "modal-kit",
+            "modal-kit-pro"
+        ]
+    },
+    "filters": {
+        "modal_kit_backdrop_capability": [
+            "modal-kit"
+        ],
+        "modal_kit_button_actions": [
+            "modal-kit"
+        ],
+        "modal_kit_close_label": [
+            "modal-kit"
+        ],
+        "modal_kit_dialog_context": [
+            "modal-kit"
+        ],
+        "modal_kit_dialog_panel": [
+            "modal-kit"
+        ],
+        "modal_kit_layouts": [
+            "modal-kit"
+        ],
+        "modal_kit_link_prefix": [
+            "modal-kit"
+        ],
+        "modal_kit_meta_schema": [
+            "modal-kit"
+        ],
+        "modal_kit_optimizer_paths": [
+            "modal-kit"
+        ],
+        "modal_kit_pattern_categories": [
+            "modal-kit"
+        ],
+        "modal_kit_pattern_collection_types": [
+            "modal-kit"
+        ],
+        "modal_kit_pattern_collections": [
+            "modal-kit"
+        ],
+        "modal_kit_post_type_capabilities": [
+            "modal-kit"
+        ],
+        "modal_kit_pro_address_daily_limit": [
+            "modal-kit-pro"
+        ],
+        "modal_kit_pro_captcha_hostnames": [
+            "modal-kit-pro"
+        ],
+        "modal_kit_pro_captcha_providers": [
+            "modal-kit-pro"
+        ],
+        "modal_kit_pro_country": [
+            "modal-kit-pro"
+        ],
+        "modal_kit_pro_country_sources": [
+            "modal-kit-pro"
+        ],
+        "modal_kit_pro_events_rate_limit": [
+            "modal-kit-pro"
+        ],
+        "modal_kit_pro_form_daily_limit": [
+            "modal-kit-pro"
+        ],
+        "modal_kit_pro_is_staging": [
+            "modal-kit-pro"
+        ],
+        "modal_kit_pro_listings": [
+            "modal-kit"
+        ],
+        "modal_kit_pro_modal_events_per_hour": [
+            "modal-kit-pro"
+        ],
+        "modal_kit_pro_play_rate_limit": [
+            "modal-kit-pro"
+        ],
+        "modal_kit_pro_providers": [
+            "modal-kit-pro"
+        ],
+        "modal_kit_pro_results_count": [
+            "modal-kit-pro"
+        ],
+        "modal_kit_pro_results_goal": [
+            "modal-kit-pro"
+        ],
+        "modal_kit_pro_tested_up_to": [
+            "modal-kit-pro"
+        ],
+        "modal_kit_pro_visitor_address": [
+            "modal-kit-pro"
+        ],
+        "modal_kit_review_sources": [
+            "modal-kit-pro"
+        ],
+        "modal_kit_starter_settings": [
+            "modal-kit"
+        ],
+        "modal_kit_styles": [
+            "modal-kit"
+        ],
+        "modal_kit_targets_request": [
+            "modal-kit",
+            "modal-kit-pro"
+        ],
+        "modal_kit_theme_tokens": [
+            "modal-kit"
+        ],
+        "render_block_data": [
+            "modal-kit"
+        ]
+    },
+    "jsActions": [],
+    "jsFilters": {
+        "modalKit.buttonActions": [
+            "modal-kit"
+        ],
+        "modalKit.canvasChrome": [
+            "modal-kit"
+        ],
+        "modalKit.layouts": [
+            "modal-kit"
+        ],
+        "modalKit.pickerPreview": [
+            "modal-kit"
+        ],
+        "modalKit.settingsTabs": [
+            "modal-kit"
+        ],
+        "modalKit.styleEditor": [
+            "modal-kit"
+        ],
+        "modalKit.styleTarget": [
+            "modal-kit"
+        ],
+        "modalKit.toolsRows": [
+            "modal-kit"
+        ],
+        "modalKit.triggerMenuGroups": [
+            "modal-kit"
+        ],
+        "modalKit.triggerTypes": [
+            "modal-kit"
+        ]
+    },
+    "meta": {
+        "post:mk_modal:_modal_kit_enabled": {
+            "default": true,
+            "rest": true,
+            "single": true,
+            "type": "boolean"
+        },
+        "post:mk_modal:_modal_kit_overrides": {
+            "default": [],
+            "rest": true,
+            "single": true,
+            "type": "object"
+        },
+        "post:mk_modal:_modal_kit_rules": {
+            "default": {
+                "audience": {
+                    "cookie": {
+                        "name": "",
+                        "state": "any"
+                    },
+                    "country": {
+                        "codes": [],
+                        "lookup": "auto",
+                        "mode": "any",
+                        "unknown": "hide"
+                    },
+                    "minVisits": 2,
+                    "referrer": {
+                        "mode": "any",
+                        "text": ""
+                    },
+                    "visitors": "all"
+                },
+                "browsers": {
+                    "list": [],
+                    "mode": "all"
+                },
+                "devices": [
+                    "desktop",
+                    "tablet",
+                    "mobile"
+                ],
+                "frequency": {
+                    "days": 7,
+                    "maxShows": 0,
+                    "mode": "days",
+                    "stopAfterCta": true
+                },
+                "schedule": {
+                    "end": "",
+                    "start": ""
+                },
+                "shop": {
+                    "cart": "any",
+                    "categories": [],
+                    "hideOutOfStock": false,
+                    "showOn": "any"
+                },
+                "showOn": {
+                    "exclude": [],
+                    "include": [],
+                    "mode": "all",
+                    "postTypes": []
+                },
+                "visitors": {
+                    "hideLoggedIn": false,
+                    "minPageViews": 0
+                }
+            },
+            "rest": true,
+            "single": true,
+            "type": "object"
+        },
+        "post:mk_modal:_modal_kit_triggers": {
+            "default": [],
+            "rest": true,
+            "single": true,
+            "type": "array"
+        },
+        "post:mk_modal:footnotes": {
+            "default": null,
+            "rest": true,
+            "single": true,
+            "type": "string"
+        },
+        "user:*:modal_kit_dismissed": {
+            "default": [],
+            "rest": true,
+            "single": true,
+            "type": "object"
+        }
+    },
+    "optionNames": [
+        "modal_kit_*",
+        "modal_kit_auto_update",
+        "modal_kit_display",
+        "modal_kit_pro_auto_update",
+        "modal_kit_pro_db_version",
+        "modal_kit_pro_license",
+        "modal_kit_pro_limits_db",
+        "modal_kit_pro_update_settings",
+        "modal_kit_tools",
+        "modal_kit_update_settings"
+    ],
+    "optionsStored": [
+        "modal_kit_pro_db_version",
+        "modal_kit_pro_geo_rules",
+        "modal_kit_pro_limits_db",
+        "modal_kit_pro_plays_db",
+        "modal_kit_pro_results_db",
+        "modal_kit_user_styles"
+    ],
+    "postTypes": {
+        "mk_modal": {
+            "cap": {
+                "create_posts": "edit_posts",
+                "delete_others_posts": "delete_others_posts",
+                "delete_post": "delete_mk_modal",
+                "delete_posts": "delete_posts",
+                "delete_private_posts": "delete_private_posts",
+                "delete_published_posts": "delete_others_posts",
+                "edit_others_posts": "edit_others_posts",
+                "edit_post": "edit_mk_modal",
+                "edit_posts": "edit_posts",
+                "edit_private_posts": "edit_private_posts",
+                "edit_published_posts": "edit_others_posts",
+                "publish_posts": "edit_others_posts",
+                "read": "read",
+                "read_post": "read_mk_modal",
+                "read_private_posts": "read_private_posts"
+            },
+            "public": false,
+            "rest_base": false,
+            "show_in_rest": true,
+            "show_ui": true,
+            "supports": [
+                "title",
+                "editor",
+                "revisions",
+                "custom-fields",
+                "autosave"
+            ]
+        }
+    },
+    "registeredPages": [
+        "admin_page_modal-kit-results",
+        "admin_page_modal-kit-tests",
+        "admin_page_modal-kit-submissions",
+        "admin_page_modal-kit-setup",
+        "admin_page_modal-kit-settings"
+    ],
+    "rest": {
+        "DELETE /modal-kit-pro/v1/integrations/(?P<provider>[a-z0-9-]+)": {
+            "allow": [],
+            "args": []
+        },
+        "DELETE /modal-kit-pro/v1/license": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": []
+        },
+        "DELETE /modal-kit/v1/styles/(?P<slug>[a-z0-9_-]+)": {
+            "allow": [],
+            "args": [
+                "reassign"
+            ]
+        },
+        "GET /modal-kit-pro/v1": {
+            "allow": [],
+            "args": [
+                "namespace",
+                "context"
+            ]
+        },
+        "GET /modal-kit-pro/v1/captcha/secret": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": [
+                "provider"
+            ]
+        },
+        "GET /modal-kit-pro/v1/integrations": {
+            "allow": {
+                "administrator": true,
+                "author": true,
+                "contributor": true,
+                "editor": true,
+                "shop_manager": true,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": [
+                "details"
+            ]
+        },
+        "GET /modal-kit-pro/v1/integrations/(?P<provider>[a-z0-9-]+)/lists": {
+            "allow": [],
+            "args": []
+        },
+        "GET /modal-kit-pro/v1/license": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": []
+        },
+        "GET /modal-kit-pro/v1/license/rollback": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": []
+        },
+        "GET /modal-kit-pro/v1/product-panel": {
+            "allow": {
+                "administrator": true,
+                "author": true,
+                "contributor": true,
+                "editor": true,
+                "shop_manager": true,
+                "subscriber": true,
+                "visitor": true
+            },
+            "args": [
+                "modal",
+                "product"
+            ]
+        },
+        "GET /modal-kit-pro/v1/results": {
+            "allow": {
+                "administrator": false,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": [
+                "modal",
+                "days"
+            ]
+        },
+        "GET /modal-kit-pro/v1/results/detect": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": []
+        },
+        "GET /modal-kit-pro/v1/review-sources": {
+            "allow": {
+                "administrator": true,
+                "author": true,
+                "contributor": true,
+                "editor": true,
+                "shop_manager": true,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": []
+        },
+        "GET /modal-kit-pro/v1/tests": {
+            "allow": {
+                "administrator": true,
+                "author": true,
+                "contributor": true,
+                "editor": true,
+                "shop_manager": true,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": []
+        },
+        "GET /modal-kit-pro/v1/tests/(?P<modal>\\d+)": {
+            "allow": [],
+            "args": [
+                "modal"
+            ]
+        },
+        "GET /modal-kit-pro/v1/tests/(?P<modal>\\d+)/estimate": {
+            "allow": [],
+            "args": [
+                "modal",
+                "goal"
+            ]
+        },
+        "GET /modal-kit/v1": {
+            "allow": [],
+            "args": [
+                "namespace",
+                "context"
+            ]
+        },
+        "GET /modal-kit/v1/export": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": [
+                "settings"
+            ]
+        },
+        "GET /modal-kit/v1/styles": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": []
+        },
+        "GET /modal-kit/v1/updates": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": [
+                "refresh"
+            ]
+        },
+        "GET /modal-kit/v1/updates/rollback": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": []
+        },
+        "POST /modal-kit-pro/v1/captcha": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": [
+                "provider",
+                "site",
+                "secret",
+                "score",
+                "strict"
+            ]
+        },
+        "POST /modal-kit-pro/v1/events": {
+            "allow": {
+                "administrator": true,
+                "author": true,
+                "contributor": true,
+                "editor": true,
+                "shop_manager": true,
+                "subscriber": true,
+                "visitor": true
+            },
+            "args": [
+                "events"
+            ]
+        },
+        "POST /modal-kit-pro/v1/integrations/(?P<provider>[a-z0-9-]+)": {
+            "allow": [],
+            "args": [
+                "key",
+                "fields"
+            ]
+        },
+        "POST /modal-kit-pro/v1/license": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": []
+        },
+        "POST /modal-kit-pro/v1/license/rollback": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": [
+                "version"
+            ]
+        },
+        "POST /modal-kit-pro/v1/log": {
+            "allow": {
+                "administrator": true,
+                "author": true,
+                "contributor": true,
+                "editor": true,
+                "shop_manager": true,
+                "subscriber": true,
+                "visitor": true
+            },
+            "args": [
+                "modal",
+                "form",
+                "service",
+                "status",
+                "detail"
+            ]
+        },
+        "POST /modal-kit-pro/v1/play": {
+            "allow": {
+                "administrator": true,
+                "author": true,
+                "contributor": true,
+                "editor": true,
+                "shop_manager": true,
+                "subscriber": true,
+                "visitor": true
+            },
+            "args": [
+                "modal",
+                "game",
+                "email",
+                "nonce",
+                "token"
+            ]
+        },
+        "POST /modal-kit-pro/v1/submit": {
+            "allow": {
+                "administrator": true,
+                "author": true,
+                "contributor": true,
+                "editor": true,
+                "shop_manager": true,
+                "subscriber": true,
+                "visitor": true
+            },
+            "args": [
+                "modal",
+                "form",
+                "fields",
+                "token",
+                "trap"
+            ]
+        },
+        "POST /modal-kit-pro/v1/test": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": true,
+                "shop_manager": true,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": [
+                "attributes"
+            ]
+        },
+        "POST /modal-kit-pro/v1/tests/(?P<modal>\\d+)": {
+            "allow": [],
+            "args": [
+                "modal",
+                "goal",
+                "changes",
+                "split",
+                "days",
+                "certainty",
+                "endAction"
+            ]
+        },
+        "POST /modal-kit-pro/v1/tests/(?P<modal>\\d+)/(?P<action>pause|resume|end|extend|finish)": {
+            "allow": [],
+            "args": [
+                "modal"
+            ]
+        },
+        "POST /modal-kit-pro/v1/tests/(?P<modal>\\d+)/apply": {
+            "allow": [],
+            "args": [
+                "modal",
+                "variant"
+            ]
+        },
+        "POST /modal-kit-pro/v1/tests/(?P<modal>\\d+)/totals": {
+            "allow": [],
+            "args": [
+                "modal",
+                "totals"
+            ]
+        },
+        "POST /modal-kit/v1/import": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": [
+                "data",
+                "replace"
+            ]
+        },
+        "POST /modal-kit/v1/setup": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": []
+        },
+        "POST /modal-kit/v1/styles": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": [
+                "style",
+                "mode",
+                "label",
+                "description",
+                "source"
+            ]
+        },
+        "POST /modal-kit/v1/styles/(?P<slug>[a-z0-9_-]+)/duplicate": {
+            "allow": [],
+            "args": [
+                "label",
+                "description"
+            ]
+        },
+        "POST /modal-kit/v1/updates": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": [
+                "autoUpdate",
+                "channel",
+                "pause"
+            ]
+        },
+        "POST /modal-kit/v1/updates/rollback": {
+            "allow": {
+                "administrator": true,
+                "author": false,
+                "contributor": false,
+                "editor": false,
+                "shop_manager": false,
+                "subscriber": false,
+                "visitor": false
+            },
+            "args": [
+                "version"
+            ]
+        }
+    },
+    "roles": {
+        "administrator": {
+            "delete_post:live": true,
+            "delete_post:others-draft": true,
+            "delete_post:own-draft": true,
+            "edit_post:live": true,
+            "edit_post:others-draft": true,
+            "edit_post:own-draft": true,
+            "page:edit.php?post_type=mk_modal": true,
+            "page:modal-kit-results": true,
+            "page:modal-kit-settings": true,
+            "page:modal-kit-submissions": true,
+            "page:modal-kit-tests": true,
+            "page:post-new.php?post_type=mk_modal": true,
+            "publish_post:live": true,
+            "publish_post:others-draft": true,
+            "publish_post:own-draft": true,
+            "read_post:live": true,
+            "read_post:others-draft": true,
+            "read_post:own-draft": true,
+            "type:create_posts": true,
+            "type:delete_others_posts": true,
+            "type:delete_post": false,
+            "type:delete_posts": true,
+            "type:delete_private_posts": true,
+            "type:delete_published_posts": true,
+            "type:edit_others_posts": true,
+            "type:edit_post": false,
+            "type:edit_posts": true,
+            "type:edit_private_posts": true,
+            "type:edit_published_posts": true,
+            "type:publish_posts": true,
+            "type:read": true,
+            "type:read_post": false,
+            "type:read_private_posts": true
+        },
+        "author": {
+            "delete_post:live": false,
+            "delete_post:others-draft": false,
+            "delete_post:own-draft": true,
+            "edit_post:live": false,
+            "edit_post:others-draft": false,
+            "edit_post:own-draft": true,
+            "page:edit.php?post_type=mk_modal": true,
+            "page:modal-kit-results": true,
+            "page:modal-kit-settings": false,
+            "page:modal-kit-submissions": false,
+            "page:modal-kit-tests": true,
+            "page:post-new.php?post_type=mk_modal": true,
+            "publish_post:live": false,
+            "publish_post:others-draft": false,
+            "publish_post:own-draft": false,
+            "read_post:live": true,
+            "read_post:others-draft": false,
+            "read_post:own-draft": true,
+            "type:create_posts": true,
+            "type:delete_others_posts": false,
+            "type:delete_post": false,
+            "type:delete_posts": true,
+            "type:delete_private_posts": false,
+            "type:delete_published_posts": false,
+            "type:edit_others_posts": false,
+            "type:edit_post": false,
+            "type:edit_posts": true,
+            "type:edit_private_posts": false,
+            "type:edit_published_posts": false,
+            "type:publish_posts": false,
+            "type:read": true,
+            "type:read_post": false,
+            "type:read_private_posts": false
+        },
+        "contributor": {
+            "delete_post:live": false,
+            "delete_post:others-draft": false,
+            "delete_post:own-draft": true,
+            "edit_post:live": false,
+            "edit_post:others-draft": false,
+            "edit_post:own-draft": true,
+            "page:edit.php?post_type=mk_modal": true,
+            "page:modal-kit-results": true,
+            "page:modal-kit-settings": false,
+            "page:modal-kit-submissions": false,
+            "page:modal-kit-tests": true,
+            "page:post-new.php?post_type=mk_modal": true,
+            "publish_post:live": false,
+            "publish_post:others-draft": false,
+            "publish_post:own-draft": false,
+            "read_post:live": true,
+            "read_post:others-draft": false,
+            "read_post:own-draft": true,
+            "type:create_posts": true,
+            "type:delete_others_posts": false,
+            "type:delete_post": false,
+            "type:delete_posts": true,
+            "type:delete_private_posts": false,
+            "type:delete_published_posts": false,
+            "type:edit_others_posts": false,
+            "type:edit_post": false,
+            "type:edit_posts": true,
+            "type:edit_private_posts": false,
+            "type:edit_published_posts": false,
+            "type:publish_posts": false,
+            "type:read": true,
+            "type:read_post": false,
+            "type:read_private_posts": false
+        },
+        "editor": {
+            "delete_post:live": true,
+            "delete_post:others-draft": true,
+            "delete_post:own-draft": true,
+            "edit_post:live": true,
+            "edit_post:others-draft": true,
+            "edit_post:own-draft": true,
+            "page:edit.php?post_type=mk_modal": true,
+            "page:modal-kit-results": true,
+            "page:modal-kit-settings": false,
+            "page:modal-kit-submissions": false,
+            "page:modal-kit-tests": true,
+            "page:post-new.php?post_type=mk_modal": true,
+            "publish_post:live": true,
+            "publish_post:others-draft": true,
+            "publish_post:own-draft": true,
+            "read_post:live": true,
+            "read_post:others-draft": true,
+            "read_post:own-draft": true,
+            "type:create_posts": true,
+            "type:delete_others_posts": true,
+            "type:delete_post": false,
+            "type:delete_posts": true,
+            "type:delete_private_posts": true,
+            "type:delete_published_posts": true,
+            "type:edit_others_posts": true,
+            "type:edit_post": false,
+            "type:edit_posts": true,
+            "type:edit_private_posts": true,
+            "type:edit_published_posts": true,
+            "type:publish_posts": true,
+            "type:read": true,
+            "type:read_post": false,
+            "type:read_private_posts": true
+        },
+        "shop_manager": {
+            "delete_post:live": true,
+            "delete_post:others-draft": true,
+            "delete_post:own-draft": true,
+            "edit_post:live": true,
+            "edit_post:others-draft": true,
+            "edit_post:own-draft": true,
+            "page:edit.php?post_type=mk_modal": true,
+            "page:modal-kit-results": true,
+            "page:modal-kit-settings": false,
+            "page:modal-kit-submissions": false,
+            "page:modal-kit-tests": true,
+            "page:post-new.php?post_type=mk_modal": true,
+            "publish_post:live": true,
+            "publish_post:others-draft": true,
+            "publish_post:own-draft": true,
+            "read_post:live": true,
+            "read_post:others-draft": true,
+            "read_post:own-draft": true,
+            "type:create_posts": true,
+            "type:delete_others_posts": true,
+            "type:delete_post": false,
+            "type:delete_posts": true,
+            "type:delete_private_posts": true,
+            "type:delete_published_posts": true,
+            "type:edit_others_posts": true,
+            "type:edit_post": false,
+            "type:edit_posts": true,
+            "type:edit_private_posts": true,
+            "type:edit_published_posts": true,
+            "type:publish_posts": true,
+            "type:read": true,
+            "type:read_post": false,
+            "type:read_private_posts": true
+        },
+        "subscriber": {
+            "delete_post:live": false,
+            "delete_post:others-draft": false,
+            "delete_post:own-draft": false,
+            "edit_post:live": false,
+            "edit_post:others-draft": false,
+            "edit_post:own-draft": false,
+            "page:edit.php?post_type=mk_modal": false,
+            "page:modal-kit-results": false,
+            "page:modal-kit-settings": false,
+            "page:modal-kit-submissions": false,
+            "page:modal-kit-tests": false,
+            "page:post-new.php?post_type=mk_modal": false,
+            "publish_post:live": false,
+            "publish_post:others-draft": false,
+            "publish_post:own-draft": false,
+            "read_post:live": true,
+            "read_post:others-draft": false,
+            "read_post:own-draft": true,
+            "type:create_posts": false,
+            "type:delete_others_posts": false,
+            "type:delete_post": false,
+            "type:delete_posts": false,
+            "type:delete_private_posts": false,
+            "type:delete_published_posts": false,
+            "type:edit_others_posts": false,
+            "type:edit_post": false,
+            "type:edit_posts": false,
+            "type:edit_private_posts": false,
+            "type:edit_published_posts": false,
+            "type:publish_posts": false,
+            "type:read": true,
+            "type:read_post": false,
+            "type:read_private_posts": false
+        }
+    },
+    "settings": {
+        "modal_kit_accessibility": {
+            "default": {
+                "allowAutoClose": false,
+                "closeLabel": "",
+                "focus": "heading",
+                "inert": true,
+                "lockScroll": true,
+                "name": "heading",
+                "reducedMotion": "fade"
+            },
+            "group": "modal_kit",
+            "rest": true,
+            "type": "object"
+        },
+        "modal_kit_display": {
+            "default": {
+                "animation": "fade-rise",
+                "breakpoint": 600,
+                "closeLabelVisible": false,
+                "defaultAccent": "style",
+                "defaultAccentColor": "",
+                "defaultFonts": "style",
+                "defaultLayout": "centered",
+                "defaultMobile": "auto",
+                "defaultSize": "m",
+                "defaultStyle": "default",
+                "overlayColor": "",
+                "overlayCustomColor": "",
+                "overlayOpacity": 45,
+                "zIndex": 100000
+            },
+            "group": "modal_kit",
+            "rest": true,
+            "type": "object"
+        },
+        "modal_kit_general": {
+            "default": {
+                "autoOpenLimit": 1,
+                "cooldown": 20,
+                "defaultWaitDays": 7,
+                "hideForRoles": [],
+                "linkHash": true,
+                "linkPrefix": "modal-",
+                "linkQuery": true,
+                "remember": "browser"
+            },
+            "group": "modal_kit",
+            "rest": true,
+            "type": "object"
+        },
+        "modal_kit_pro": {
+            "default": {
+                "showProTips": true
+            },
+            "group": "modal_kit",
+            "rest": true,
+            "type": "object"
+        },
+        "modal_kit_pro_results": {
+            "default": {
+                "adapters": {
+                    "datafast": {
+                        "id": "",
+                        "on": false
+                    },
+                    "event": {
+                        "id": "",
+                        "on": true
+                    },
+                    "ga4": {
+                        "id": "",
+                        "on": false
+                    },
+                    "kobbe": {
+                        "id": "",
+                        "on": false
+                    },
+                    "plausible": {
+                        "id": "",
+                        "on": false
+                    }
+                },
+                "count": true,
+                "excludeAdmins": false,
+                "months": 13,
+                "variantToAdapters": true
+            },
+            "group": "modal_kit",
+            "rest": true,
+            "type": "object"
+        },
+        "modal_kit_pro_tests": {
+            "default": {
+                "certainty": 80,
+                "enabled": true,
+                "minConversions": 100,
+                "showARoles": [
+                    "administrator"
+                ],
+                "variants": 4
+            },
+            "group": "modal_kit",
+            "rest": true,
+            "type": "object"
+        },
+        "modal_kit_tools": {
+            "default": {
+                "debug": false,
+                "deleteOnUninstall": false
+            },
+            "group": "modal_kit",
+            "rest": true,
+            "type": "object"
+        }
+    },
+    "tables": {
+        "modal_kit_limits": [
+            "name",
+            "hits",
+            "expires"
+        ],
+        "modal_kit_plays": [
+            "id",
+            "game_key",
+            "who",
+            "prize_id",
+            "code",
+            "played_at"
+        ],
+        "modal_kit_results": [
+            "day",
+            "modal_id",
+            "metric",
+            "item",
+            "variant",
+            "round",
+            "total"
+        ],
+        "modal_kit_submissions": [
+            "id",
+            "created_at",
+            "modal_id",
+            "service",
+            "status",
+            "detail",
+            "attempts",
+            "payload"
+        ]
+    },
+    "versions": {
+        "modal-kit": "1.0.2",
+        "modal-kit-pro": "1.0.2"
+    }
+}

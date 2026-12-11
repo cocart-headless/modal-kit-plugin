@@ -1,0 +1,64 @@
+{
+	"phase-4": [
+		"settings-*",
+		"editor-chooser",
+		"editor-template",
+		"editor-blank"
+	],
+	"phase-5": [
+		"settings-*",
+		"editor-chooser",
+		"editor-template",
+		"editor-blank",
+		"admin-*"
+	],
+	"phase-6": [
+		"settings-*",
+		"editor-chooser",
+		"editor-template",
+		"editor-blank",
+		"admin-*"
+	],
+	"phase-7": [
+		"settings-*",
+		"editor-chooser",
+		"editor-template",
+		"editor-blank",
+		"admin-*"
+	],
+	"phase-8": [
+		"settings-*",
+		"editor-chooser",
+		"editor-template",
+		"editor-blank",
+		"admin-*"
+	],
+	"phase-9": [
+		"settings-*",
+		"editor-chooser",
+		"editor-template",
+		"editor-blank",
+		"admin-*"
+	],
+	"phase-10": [
+		"settings-*",
+		"editor-chooser",
+		"editor-template",
+		"editor-blank",
+		"admin-*"
+	],
+	"phase-11": [
+		"settings-*",
+		"editor-chooser",
+		"editor-template",
+		"editor-blank",
+		"admin-*",
+		"style-editor*"
+	],
+	"phase-12": [
+		"settings-*",
+		"admin-*",
+		"style-editor*",
+		"editor-*"
+	]
+}

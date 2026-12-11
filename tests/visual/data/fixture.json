@@ -1,0 +1,43 @@
+{
+	"$comment": "The visual fixture: the same site on every run. Dates are fixed, so the screens that print them stay the same from day to day. `counts` is [ shown, converted, closed within 3 seconds ] for an average day; the seed spreads it over the 30 days before the seed day with a fixed weekly pattern and writes it to Modal Kit Pro's results table when Pro is active.",
+	"published": "2026-11-20 09:00:00",
+	"users": [
+		{ "login": "editor", "role": "editor" },
+		{ "login": "author", "role": "author" },
+		{ "login": "contributor", "role": "contributor" },
+		{ "login": "subscriber", "role": "subscriber" },
+		{ "login": "shopmanager", "role": "shop_manager" }
+	],
+	"styles": [
+		{ "slug": "autumn-sale", "name": "Autumn sale", "from": "fieldnote" },
+		{ "slug": "harbour-letter", "name": "Harbour letter", "from": "harbor" },
+		{ "slug": "late-night", "name": "Late night", "from": "night" }
+	],
+	"coupon": { "code": "AUTUMN20", "amount": "20" },
+	"modals": [
+		{ "slug": "welcome-offer", "title": "Welcome offer", "layout": "centered", "triggers": [ { "type": "load", "delay": 0 } ], "heading": "20% off every notebook and pen.", "text": "Use code AUTUMN20 at checkout.", "buttons": [ "Shop the sale", "No thanks" ], "counts": [ 120, 6, 2 ] },
+		{ "slug": "corner-tips", "title": "Corner tips", "layout": "corner", "triggers": [ { "type": "scroll", "percent": 50 } ], "heading": "New here?", "text": "Three short guides to get you started.", "buttons": [ "Read the guides" ], "counts": [ 80, 3, 1 ] },
+		{ "slug": "top-bar", "title": "Top bar", "layout": "bar", "position": "top", "triggers": [ { "type": "load", "delay": 0 } ], "heading": "Free shipping over $50", "text": "This week only.", "buttons": [ "Shop now" ], "counts": [ 300, 9, 0 ] },
+		{ "slug": "bottom-bar", "title": "Bottom bar", "layout": "bar", "position": "bottom", "triggers": [ { "type": "time", "delay": 20 } ], "heading": "We use no cookies", "text": "Nothing to accept.", "buttons": [ "Good to know" ], "counts": [ 150, 4, 8 ] },
+		{ "slug": "exit-full", "title": "Before you go", "layout": "full", "triggers": [ { "type": "exit", "touch": "scroll-up" } ], "heading": "Before you go", "text": "Take 10% off your first order.", "buttons": [ "Claim 10% off", "Maybe later" ], "counts": [ 60, 5, 3 ] },
+		{ "slug": "help-drawer", "title": "Help drawer", "layout": "drawer", "triggers": [ { "type": "inactivity", "delay": 30 } ], "heading": "Need a hand?", "text": "Our team answers within the hour.", "buttons": [ "Contact us" ], "counts": [ 40, 2, 1 ] },
+		{ "slug": "split-campaign", "title": "Autumn campaign", "layout": "split", "kind": "split", "triggers": [ { "type": "url", "value": "utm_campaign=autumn" } ], "heading": "The autumn collection", "text": "Warm colours, new paper.", "buttons": [ "See the collection" ], "counts": [ 30, 3, 0 ] },
+		{ "slug": "sheet-pricing", "title": "Pricing sheet", "layout": "sheet", "triggers": [ { "type": "element", "anchor": "pricing" } ], "heading": "Questions about pricing?", "text": "Compare the plans side by side.", "buttons": [ "Compare plans" ], "counts": [ 50, 4, 2 ] },
+		{ "slug": "inline-letter", "title": "Monthly letter", "layout": "inline", "style": "fieldnote", "triggers": [], "heading": "The monthly letter", "text": "One email a month. No noise.", "buttons": [ "Subscribe" ], "counts": [ 90, 2, 0 ] },
+		{ "slug": "video-tour", "title": "Video tour", "layout": "video", "kind": "video", "triggers": [], "heading": "Take the tour", "text": "", "buttons": [], "counts": [ 25, 1, 0 ] },
+		{ "slug": "soft-note", "title": "Soft note", "layout": "centered", "style": "soft", "triggers": [ { "type": "time", "delay": 10 } ], "heading": "A soft hello", "text": "Rounded and gentle.", "buttons": [ "Say hello" ], "counts": [ 35, 2, 1 ] },
+		{ "slug": "editorial-story", "title": "Editorial story", "layout": "centered", "style": "editorial", "triggers": [ { "type": "scroll", "percent": 80 } ], "heading": "Read the story", "text": "How the notebooks are made.", "buttons": [ "Read it" ], "counts": [ 45, 3, 2 ] },
+		{ "slug": "harbor-news", "title": "Harbor news", "layout": "centered", "style": "harbor", "triggers": [ { "type": "load", "delay": 5 } ], "heading": "Harbor news", "text": "What changed this month.", "buttons": [ "Read the news" ], "counts": [ 20, 1, 0 ] },
+		{ "slug": "night-drawer", "title": "Night drawer", "layout": "drawer", "style": "night", "triggers": [ { "type": "scroll", "percent": 30 } ], "heading": "Night mode", "text": "Darker pages for late reading.", "buttons": [ "Switch on" ], "counts": [ 15, 1, 0 ] },
+		{ "slug": "custom-style", "title": "Custom style", "layout": "centered", "style": "autumn-sale", "triggers": [ { "type": "load", "delay": 2 } ], "heading": "Our own style", "text": "Made in the style library.", "buttons": [ "Looks good" ], "counts": [ 10, 1, 0 ] },
+		{ "slug": "coupon-copy", "title": "Coupon", "layout": "centered", "kind": "coupon", "triggers": [ { "type": "load", "delay": 0 } ], "schedule": [ "2026-12-07T00:00:00", "2026-12-20T23:59:00" ], "heading": "Your code", "text": "Copy it and use it at checkout.", "buttons": [ "AUTUMN20" ], "counts": [ 70, 6, 1 ] },
+		{ "slug": "draft-idea", "title": "Draft idea", "status": "draft", "layout": "corner", "triggers": [ { "type": "load", "delay": 0 } ], "heading": "Just an idea", "text": "Not finished yet.", "buttons": [ "OK" ] },
+		{ "slug": "winter-sale", "title": "Winter sale", "status": "future", "date": "2027-01-15 09:00:00", "layout": "centered", "triggers": [ { "type": "load", "delay": 0 } ], "schedule": [ "2026-12-15T00:00:00", "2027-01-15T00:00:00" ], "heading": "Winter sale", "text": "Starts soon.", "buttons": [ "Remind me" ] },
+		{ "slug": "switched-off", "title": "Switched off", "enabled": false, "layout": "bar", "position": "bottom", "triggers": [ { "type": "load", "delay": 0 } ], "heading": "Switched off", "text": "This modal is off.", "buttons": [ "Fine" ], "counts": [ 5, 0, 0 ] }
+	],
+	"submissions": [
+		{ "modal": "inline-letter", "service": "kit", "status": "delivered", "date": "2026-12-01 10:15:00" },
+		{ "modal": "inline-letter", "service": "kit", "status": "delivered", "date": "2026-11-30 16:40:00" },
+		{ "modal": "welcome-offer", "service": "webhook", "status": "failed", "date": "2026-11-29 08:05:00" }
+	]
+}
