@@ -50,6 +50,7 @@ final class Settings {
 		foreach ( array_keys( self::schema() ) as $tab ) {
 			add_action( 'update_option_' . self::PREFIX . $tab, array( __CLASS__, 'flush' ) );
 			add_action( 'add_option_' . self::PREFIX . $tab, array( __CLASS__, 'flush' ) );
+			add_action( 'delete_option_' . self::PREFIX . $tab, array( __CLASS__, 'flush' ) );
 		}
 
 		// Another plugin moving to another site on a network mid-request.
