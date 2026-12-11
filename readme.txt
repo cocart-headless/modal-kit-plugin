@@ -140,6 +140,7 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 
 = 1.1.0 - Unreleased =
 * Fix: With Modal Kit Pro active, opening the editor on a template (such as the video block's "Turn it into a modal") no longer stops with an error.
+* Fix: On phones, the Pro notes under a button's Action open below the button, where they can be read and dismissed.
 
 = 1.0.2 - 2026-11-28 =
 * Fix: Buttons and links in modals call WordPress's `withSyncEvent()` where they stop the browser's default action, as WordPress now asks.

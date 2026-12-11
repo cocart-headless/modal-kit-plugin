@@ -8,7 +8,10 @@
  */
 import { __ } from '@wordpress/i18n';
 import { addFilter, applyFilters } from '@wordpress/hooks';
-import { createHigherOrderComponent } from '@wordpress/compose';
+import {
+	createHigherOrderComponent,
+	useViewportMatch,
+} from '@wordpress/compose';
 import { InspectorControls } from '@wordpress/block-editor';
 import {
 	Button,
@@ -65,6 +68,8 @@ function CopySettings( { attributes, setAttributes } ) {
 function ProListing( { listing } ) {
 	const [ isOpen, setIsOpen ] = useState( false );
 	const [ hidden, setHidden ] = useState( false );
+	// Below 782px the sidebar fills the screen, so there is no room beside it.
+	const beside = useViewportMatch( 'medium' );
 
 	if ( hidden ) {
 		return null;
@@ -86,7 +91,7 @@ function ProListing( { listing } ) {
 			</Button>
 			{ isOpen && (
 				<Popover
-					placement="left-start"
+					placement={ beside ? 'left-start' : 'bottom-start' }
 					onClose={ () => setIsOpen( false ) }
 					className="modal-kit-pro-popover"
 				>
