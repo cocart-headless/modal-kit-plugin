@@ -138,7 +138,7 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 
 == Changelog ==
 
-= 1.1.0 - Unreleased =
+= 1.0.3 - 2026-12-12 =
 * Fix: With Modal Kit Pro active, opening the editor on a template (such as the video block's "Turn it into a modal") no longer stops with an error.
 * Fix: Settings → Display: the size choice is announced as a choice, and the preview can't take keyboard focus from the settings.
 * Fix: On phones, the Pro notes under a button's Action open below the button, where they can be read and dismissed.
