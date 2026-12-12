@@ -1,0 +1,84 @@
+name: Nightly
+
+# Builds the nightly branch into one pre-release, tagged "nightly", and
+# replaces its zip after every push to the branch. The tag moves to the
+# commit that was built.
+#
+# Sites never get this build as an update: the package server offers stable
+# releases, and versions tagged -rc, -beta or -nightly to sites on those
+# channels, so a release tagged plain "nightly" is never offered. Testers
+# install modal-kit-nightly.zip by hand.
+#
+# Modal Kit Pro builds with this branch's source, so a push here also starts
+# Pro's nightly build. That needs the secret MODAL_KIT_PRO_DISPATCH_TOKEN: a
+# fine-grained token for cocart-headless/modal-kit-pro-plugin with Actions
+# read and write. Without it, Pro's nightly is only rebuilt by its own pushes
+# or by hand.
+
+on:
+  push:
+    branches: [nightly]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly
+  cancel-in-progress: true
+
+jobs:
+  nightly:
+    name: Build and update the nightly release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: nightly
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run plugin-zip
+      - name: Name the zip
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          mv "releases/modal-kit-${version}.zip" releases/modal-kit-nightly.zip
+          echo "VERSION=${version}" >> "$GITHUB_ENV"
+      - name: Sign the zip
+        env:
+          MODAL_KIT_SIGNING_KEY: ${{ secrets.MODAL_KIT_SIGNING_KEY }}
+        run: node bin/sign-package.mjs releases/modal-kit-nightly.zip
+      - name: Update the nightly release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha="$(git rev-parse --short HEAD)"
+          built="$(date -u '+%Y-%m-%d %H:%M UTC')"
+          cat > notes.md <<EOF
+          The latest build of the \`nightly\` branch: Modal Kit ${VERSION}, from ${sha}, built ${built}.
+
+          This build is for testing. It's never offered as an update, so install \`modal-kit-nightly.zip\` by hand on a test site. It reports version ${VERSION}, so when that version is released, install the release by hand too.
+          EOF
+
+          git tag -f nightly
+          git push -f origin refs/tags/nightly
+
+          if gh release view nightly > /dev/null 2>&1; then
+            gh release upload nightly releases/modal-kit-nightly.zip releases/modal-kit-nightly.zip.sig --clobber
+            gh release edit nightly --title "Modal Kit nightly" --notes-file notes.md --prerelease --latest=false
+          else
+            gh release create nightly releases/modal-kit-nightly.zip releases/modal-kit-nightly.zip.sig \
+              --verify-tag --title "Modal Kit nightly" --notes-file notes.md --prerelease --latest=false
+          fi
+      - name: Start Modal Kit Pro's nightly build
+        env:
+          GH_TOKEN: ${{ secrets.MODAL_KIT_PRO_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::MODAL_KIT_PRO_DISPATCH_TOKEN isn't set, so Pro's nightly wasn't rebuilt."
+            exit 0
+          fi
+          gh workflow run nightly.yml --repo cocart-headless/modal-kit-pro-plugin --ref nightly
