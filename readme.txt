@@ -152,10 +152,13 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 * New: Mobile layouts for every Modal Kit admin screen.
 * Improved: Settings page rebuilt, with search, a save bar, a live preview and clearer layout icons. Every setting is kept.
 * Improved: Loading states that keep the page steady while numbers load.
-* Fix: With Modal Kit Pro active, opening the editor on a template (such as the video block's "Turn it into a modal") no longer stops with an error.
-* Fix: Settings → Display: the size choice is announced as a choice, the layout sizes are easier to read, and the preview can't take keyboard focus from the settings.
-* Fix: On phones, the Pro notes under a button's Action open below the button, where they can be read and dismissed.
+* Improved: Settings → Display: the layout sizes are easier to read.
 * Privacy: Usage counts store no personal data and set no cookies. They can be turned off in Settings → Dashboard.
+
+= 1.0.3 - 2026-12-12 =
+* Fix: With Modal Kit Pro active, opening the editor on a template (such as the video block's "Turn it into a modal") no longer stops with an error.
+* Fix: Settings → Display: the size choice is announced as a choice, and the preview can't take keyboard focus from the settings.
+* Fix: On phones, the Pro notes under a button's Action open below the button, where they can be read and dismissed.
 
 = 1.0.2 - 2026-11-28 =
 * Fix: Buttons and links in modals call WordPress's `withSyncEvent()` where they stop the browser's default action, as WordPress now asks.
