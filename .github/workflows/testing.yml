@@ -39,12 +39,19 @@ jobs:
         options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=5
     env:
       WP_TESTS_DIR: /tmp/wordpress-tests-lib
+    # In a folder named after the plugin, as on a site: tests read its path.
+    defaults:
+      run:
+        working-directory: modal-kit
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: modal-kit
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
+          node-version-file: modal-kit/.nvmrc
           cache: npm
+          cache-dependency-path: modal-kit/package-lock.json
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}

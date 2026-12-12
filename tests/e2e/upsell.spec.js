@@ -155,6 +155,8 @@ test.describe( 'Upgrade prompts', () => {
 				.click();
 		};
 
+		// Another spec may have left it active.
+		await requestUtils.deactivatePlugin( 'woocommerce' );
 		await openAddTrigger();
 		await expect( page.getByText( 'WooCommerce · detected' ) ).toHaveCount(
 			0
