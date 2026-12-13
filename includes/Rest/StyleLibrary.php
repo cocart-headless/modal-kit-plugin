@@ -353,7 +353,7 @@ final class StyleLibrary {
 				continue;
 			}
 
-			$zip->addFromString( $slug . '.json', StyleSchema::export_json( $style + array( 'slug' => $slug ) ) );
+			$zip->addFromString( 'modalkit-style-' . $slug . '.json', StyleSchema::export_json( $style + array( 'slug' => $slug ) ) );
 
 			if ( $fonts ) {
 				foreach ( Styles::font_files( $style ) as $font ) {
@@ -366,7 +366,7 @@ final class StyleLibrary {
 
 		nocache_headers();
 		header( 'Content-Type: application/zip' );
-		header( 'Content-Disposition: attachment; filename="modal-kit-styles.zip"' );
+		header( 'Content-Disposition: attachment; filename="modalkit-styles.zip"' );
 		header( 'Content-Length: ' . (string) filesize( $file ) );
 		readfile( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- Streams the archive just built.
 		wp_delete_file( $file );

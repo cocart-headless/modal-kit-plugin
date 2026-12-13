@@ -61,6 +61,11 @@ final class Tools {
 						'type'    => 'boolean',
 						'default' => true,
 					),
+					'ids'      => array(
+						'type'    => 'array',
+						'items'   => array( 'type' => 'integer' ),
+						'default' => array(),
+					),
 				),
 			)
 		);
@@ -102,15 +107,21 @@ final class Tools {
 	 * @return WP_REST_Response
 	 */
 	public function export( WP_REST_Request $request ) {
-		$posts  = get_posts(
-			array(
-				'post_type'      => PostType::NAME,
-				'post_status'    => array( 'publish', 'draft', 'future', 'private' ),
-				'posts_per_page' => -1,
-				'orderby'        => 'ID',
-				'order'          => 'ASC',
-			)
+		$query = array(
+			'post_type'      => PostType::NAME,
+			'post_status'    => array( 'publish', 'draft', 'future', 'private' ),
+			'posts_per_page' => -1,
+			'orderby'        => 'ID',
+			'order'          => 'ASC',
 		);
+		$ids   = array_filter( array_map( 'absint', (array) $request['ids'] ) );
+
+		// Only the modals chosen, when some are.
+		if ( $ids ) {
+			$query['post__in'] = $ids;
+		}
+
+		$posts  = get_posts( $query );
 		$modals = array();
 
 		foreach ( $posts as $post ) {

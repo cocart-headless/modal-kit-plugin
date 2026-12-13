@@ -254,7 +254,7 @@ export default function StylePicker( { value, onChange, onPreview } ) {
 		const item = styles.find( ( style ) => style.slug === value );
 
 		if ( item ) {
-			download( `${ item.slug }.json`, item.json );
+			download( `modalkit-style-${ item.slug }.json`, item.json );
 		}
 	};
 

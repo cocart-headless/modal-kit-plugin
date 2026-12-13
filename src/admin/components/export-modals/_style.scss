@@ -1,0 +1,12 @@
+/**
+ * Which modals to export: the ticked list sits under "Choose modals…".
+ */
+
+.modal-kit-export-modals__list {
+	display: grid;
+	justify-items: start;
+	gap: 8px;
+	margin: 12px 0 4px 28px;
+	padding: 0;
+	border: 0;
+}

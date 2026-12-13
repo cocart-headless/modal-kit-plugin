@@ -113,7 +113,7 @@ export default function Styles( { notify } ) {
 	const exportStyles = ( slugs ) => {
 		if ( slugs.length === 1 && ! fonts ) {
 			const item = styles.find( ( style ) => style.slug === slugs[ 0 ] );
-			download( `${ item.slug }.json`, item.json );
+			download( `modalkit-style-${ item.slug }.json`, item.json );
 			return;
 		}
 
@@ -332,7 +332,10 @@ export default function Styles( { notify } ) {
 										const json = styles.find(
 											( s ) => s.slug === item.slug
 										).json;
-										download( `${ item.slug }.json`, json );
+										download(
+											`modalkit-style-${ item.slug }.json`,
+											json
+										);
 									} }
 								>
 									{ __( 'Export', 'modal-kit' ) }

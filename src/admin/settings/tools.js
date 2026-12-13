@@ -16,6 +16,10 @@ import { applyFilters } from '@wordpress/hooks';
 import { useState } from '@wordpress/element';
 
 import { clearAll } from '../../runtime/storage';
+import ExportModals, {
+	canExport,
+	exportPath,
+} from '../components/export-modals';
 import { PauseDialog, resumeAll, usePauseState } from '../pause';
 import { historyLine } from '../pause/words';
 import { Help, Row, Section, isAdmin, useSettingsTab } from './components';
@@ -70,27 +74,29 @@ function PauseAll( { notify } ) {
 						? pause.sentence
 						: __( 'Modals are showing.', 'modal-kit' ) }
 				</p>
-				{ pause.paused ? (
-					<Button
-						variant="primary"
-						onClick={ resume }
-						isBusy={ busy }
-						disabled={ busy }
-						accessibleWhenDisabled
-						__next40pxDefaultSize
-					>
-						{ __( 'Resume all now', 'modal-kit' ) }
-					</Button>
-				) : (
-					<Button
-						variant="secondary"
-						isDestructive
-						onClick={ () => setAsking( true ) }
-						__next40pxDefaultSize
-					>
-						{ __( 'Pause all…', 'modal-kit' ) }
-					</Button>
-				) }
+				<div>
+					{ pause.paused ? (
+						<Button
+							variant="primary"
+							onClick={ resume }
+							isBusy={ busy }
+							disabled={ busy }
+							accessibleWhenDisabled
+							__next40pxDefaultSize
+						>
+							{ __( 'Resume all now', 'modal-kit' ) }
+						</Button>
+					) : (
+						<Button
+							variant="secondary"
+							isDestructive
+							onClick={ () => setAsking( true ) }
+							__next40pxDefaultSize
+						>
+							{ __( 'Pause all…', 'modal-kit' ) }
+						</Button>
+					) }
+				</div>
 				<Help>
 					{ __(
 						'Also on the Dashboard, next to Screen Options, and in the command palette (Ctrl+K or ⌘K).',
@@ -132,6 +138,7 @@ function PauseAll( { notify } ) {
 export default function Tools( { notify } ) {
 	const [ tools, update ] = useSettingsTab( 'tools' );
 	const [ withSettings, setWithSettings ] = useState( true );
+	const [ choice, setChoice ] = useState( { mode: 'all', ids: [] } );
 	const [ replace, setReplace ] = useState( false );
 	const [ busy, setBusy ] = useState( false );
 	const [ confirming, setConfirming ] = useState( false );
@@ -142,14 +149,14 @@ export default function Tools( { notify } ) {
 		setBusy( true );
 		try {
 			const data = await apiFetch( {
-				path: `/modal-kit/v1/export?settings=${ withSettings ? 1 : 0 }`,
+				path: exportPath( withSettings, choice ),
 			} );
 			const blob = new window.Blob( [ JSON.stringify( data, null, 2 ) ], {
 				type: 'application/json',
 			} );
 			const link = document.createElement( 'a' );
 			link.href = window.URL.createObjectURL( blob );
-			link.download = `modal-kit-${ new Date().toISOString().slice( 0, 10 ) }.json`;
+			link.download = `modalkit-export-${ new Date().toISOString().slice( 0, 10 ) }.json`;
 			link.click();
 			window.URL.revokeObjectURL( link.href );
 		} catch ( error ) {
@@ -225,21 +232,10 @@ export default function Tools( { notify } ) {
 								'modal-kit'
 							) }
 						</p>
-						<CheckboxControl
-							__nextHasNoMarginBottom
-							label={ sprintf(
-								/* translators: %d: number of modals. */
-								_n(
-									'All modals (%d)',
-									'All modals (%d)',
-									modals,
-									'modal-kit'
-								),
-								modals
-							) }
-							checked
-							disabled
-							onChange={ () => {} }
+						<ExportModals
+							count={ modals }
+							value={ choice }
+							onChange={ setChoice }
 						/>
 						<CheckboxControl
 							__nextHasNoMarginBottom
@@ -251,7 +247,7 @@ export default function Tools( { notify } ) {
 							<Button
 								variant="secondary"
 								onClick={ download }
-								disabled={ busy }
+								disabled={ busy || ! canExport( choice ) }
 								__next40pxDefaultSize
 							>
 								{ __( 'Download .json', 'modal-kit' ) }

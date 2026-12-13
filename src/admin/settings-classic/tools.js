@@ -1,7 +1,7 @@
 /**
  * Tools tab: export / import, testing helpers, uninstall.
  */
-import { __, _n, sprintf } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 import {
 	Button,
@@ -14,11 +14,16 @@ import { applyFilters } from '@wordpress/hooks';
 import { useState } from '@wordpress/element';
 
 import { clearAll } from '../../runtime/storage';
+import ExportModals, {
+	canExport,
+	exportPath,
+} from '../components/export-modals';
 import { Help, Row, Section, useSettingsTab } from './components';
 
 export default function Tools( { notify } ) {
 	const [ tools, update ] = useSettingsTab( 'tools' );
 	const [ withSettings, setWithSettings ] = useState( true );
+	const [ choice, setChoice ] = useState( { mode: 'all', ids: [] } );
 	const [ replace, setReplace ] = useState( false );
 	const [ busy, setBusy ] = useState( false );
 	const modals = window.modalKitSettings?.site?.modals ?? 0;
@@ -27,14 +32,14 @@ export default function Tools( { notify } ) {
 		setBusy( true );
 		try {
 			const data = await apiFetch( {
-				path: `/modal-kit/v1/export?settings=${ withSettings ? 1 : 0 }`,
+				path: exportPath( withSettings, choice ),
 			} );
 			const blob = new window.Blob( [ JSON.stringify( data, null, 2 ) ], {
 				type: 'application/json',
 			} );
 			const link = document.createElement( 'a' );
 			link.href = window.URL.createObjectURL( blob );
-			link.download = `modal-kit-${ new Date().toISOString().slice( 0, 10 ) }.json`;
+			link.download = `modalkit-export-${ new Date().toISOString().slice( 0, 10 ) }.json`;
 			link.click();
 			window.URL.revokeObjectURL( link.href );
 		} catch ( error ) {
@@ -102,21 +107,10 @@ export default function Tools( { notify } ) {
 							'modal-kit'
 						) }
 					</p>
-					<CheckboxControl
-						__nextHasNoMarginBottom
-						label={ sprintf(
-							/* translators: %d: number of modals. */
-							_n(
-								'All modals (%d)',
-								'All modals (%d)',
-								modals,
-								'modal-kit'
-							),
-							modals
-						) }
-						checked
-						disabled
-						onChange={ () => {} }
+					<ExportModals
+						count={ modals }
+						value={ choice }
+						onChange={ setChoice }
 					/>
 					<CheckboxControl
 						__nextHasNoMarginBottom
@@ -127,7 +121,7 @@ export default function Tools( { notify } ) {
 					<Button
 						variant="secondary"
 						onClick={ download }
-						disabled={ busy }
+						disabled={ busy || ! canExport( choice ) }
 						__next40pxDefaultSize
 					>
 						{ __( 'Download .json', 'modal-kit' ) }

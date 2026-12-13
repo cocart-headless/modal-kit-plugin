@@ -251,12 +251,29 @@ test.describe( 'Settings', () => {
 			title: 'Exported',
 			meta: { triggers: [ { type: 'scroll', percent: 40 } ] },
 		} );
+		await createModal( requestUtils, {
+			slug: 'left-behind',
+			title: 'Left behind',
+		} );
 		await admin.visitAdminPage( LIST, SETTINGS_QUERY + '#tools' );
+
+		// Only the modals ticked, when some are chosen.
+		await expect(
+			page.getByRole( 'radio', { name: 'All 2 modals' } )
+		).toBeChecked();
+		await page.getByRole( 'radio', { name: 'Choose modals…' } ).check();
+		const save = page.getByRole( 'button', { name: 'Download .json' } );
+		await expect( save ).toBeDisabled();
+		await page.getByRole( 'checkbox', { name: 'Exported' } ).check();
+		await expect( save ).toBeEnabled();
 
 		const [ download ] = await Promise.all( [
 			page.waitForEvent( 'download' ),
 			page.getByRole( 'button', { name: 'Download .json' } ).click(),
 		] );
+		expect( download.suggestedFilename() ).toMatch(
+			/^modalkit-export-\d{4}-\d{2}-\d{2}\.json$/
+		);
 		const json = await readDownload( download );
 		const data = JSON.parse( json );
 		expect( data.plugin ).toBe( 'modal-kit' );
@@ -264,11 +281,12 @@ test.describe( 'Settings', () => {
 			slug: 'exported',
 			title: 'Exported',
 		} );
+		expect( data.modals ).toHaveLength( 1 );
 		expect( data.settings.general.autoOpenLimit ).toBe( 1 );
 
 		await deleteAllModals( requestUtils );
 		await page.locator( 'input[type="file"]' ).setInputFiles( {
-			name: 'modal-kit-export.json',
+			name: 'modalkit-export.json',
 			mimeType: 'application/json',
 			buffer: Buffer.from( json ),
 		} );

@@ -298,7 +298,7 @@ test.describe( 'Style picker', () => {
 			.getByRole( 'menuitem', { name: 'Export “Terracotta”' } )
 			.click();
 		expect( ( await download ).suggestedFilename() ).toBe(
-			'terracotta.json'
+			'modalkit-style-terracotta.json'
 		);
 		await page.waitForFunction( () => window.modalKitExported );
 
