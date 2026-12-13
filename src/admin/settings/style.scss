@@ -341,6 +341,11 @@ $phone: 781px;
 	gap: 20px;
 	align-items: start;
 
+	// The column runs the form's full height, so the preview can stick.
+	.modal-kit-display__preview {
+		align-self: stretch;
+	}
+
 	@media (max-width: 1100px) {
 		grid-template-columns: minmax(0, 1fr);
 
