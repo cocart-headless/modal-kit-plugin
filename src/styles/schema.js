@@ -1,6 +1,6 @@
 /**
  * Style import and export: checks a style JSON
- * against schema/style.json, sanitises every value to a colour, length or
+ * against schema/style.json, sanitises every value to a color, length or
  * font stack, fills what's missing from Fieldnote, and runs the contrast
  * test. includes/StyleSchema.php does the same on the server, which is what
  * decides; this copy lets the import dialog show the checks before saving.
@@ -65,7 +65,7 @@ export function sanitizeValue( kind, value ) {
 	}
 
 	if ( kind === 'shadow' ) {
-		// Lengths, colours, commas and "inset"; rgb()/rgba() the only functions.
+		// Lengths, colors, commas and "inset"; rgb()/rgba() the only functions.
 		const ok =
 			/^[#a-z0-9 .,()%-]{1,200}$/i.test( text ) &&
 			! /\b(?!rgba?\()[a-z-]+\(/i.test( text );
@@ -77,7 +77,7 @@ export function sanitizeValue( kind, value ) {
 }
 
 /**
- * The colours a style can keep following its accent, as the Style editor
+ * The colors a style can keep following its accent, as the Style editor
  * saves them: only known keys, each once.
  *
  * @param {unknown} value Raw list.

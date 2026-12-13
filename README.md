@@ -42,7 +42,7 @@ The full feature list is in [readme.txt](readme.txt).
 
 ## Updates
 
-Updates come from modalkitwp.com's package server (`packages.cocartheadless.com`) and need no license key. They show in **Dashboard → Updates** like any other plugin's. Under **Modal Kit → Settings → Updates** you can install them automatically, choose a release channel (stable, release candidate, beta or nightly), pause them for up to 12 weeks, or roll back to an earlier version.
+Updates come from ModalKitWP.com and need no license key. They show in **Dashboard → Updates** like any other plugin's. Under **Modal Kit → Settings → Updates** you can install them automatically, choose a release channel (stable, release candidate, beta or nightly), pause them for up to 12 weeks, or roll back to an earlier version.
 
 Every update is signed, and Modal Kit refuses to install one whose signature doesn't check out. If your host blocks outgoing requests, allow `packages.cocartheadless.com`. On a network, updates are managed from the main site.
 
@@ -68,4 +68,4 @@ To work on the code, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-Modal Kit is [GPL-2.0-or-later](license.txt). The bundled fonts are under the SIL Open Font License 1.1, and their licences are in [`assets/fonts`](assets/fonts).
+Modal Kit is [GPL-2.0-or-later](license.txt). The bundled fonts are under the SIL Open Font License 1.1, and their licenses are in [`assets/fonts`](assets/fonts).

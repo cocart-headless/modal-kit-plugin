@@ -273,7 +273,7 @@ test.describe( 'Dashboard', () => {
 		requestUtils,
 		isMobile,
 	} ) => {
-		test.skip( isMobile, 'Phones use the Customise sheet instead.' );
+		test.skip( isMobile, 'Phones use the Customize sheet instead.' );
 		await createModal( requestUtils, {
 			slug: 'welcome',
 			title: 'Welcome',
@@ -386,7 +386,7 @@ test.describe( 'Dashboard', () => {
 		await expect.poll( mainOrder ).toEqual( [ 'modals' ] );
 	} );
 
-	test( 'on a phone, Customise shows, hides and moves panels', async ( {
+	test( 'on a phone, Customize shows, hides and moves panels', async ( {
 		admin,
 		page,
 		requestUtils,
@@ -400,10 +400,10 @@ test.describe( 'Dashboard', () => {
 		await admin.visitAdminPage( ...DASHBOARD );
 		await expect( page.locator( '#show-settings-link' ) ).toBeHidden();
 
-		const customise = page.getByRole( 'button', { name: 'Customise' } );
-		await customise.click();
+		const customize = page.getByRole( 'button', { name: 'Customize' } );
+		await customize.click();
 		const sheet = page.getByRole( 'dialog', {
-			name: 'Customise Dashboard',
+			name: 'Customize Dashboard',
 		} );
 		const hidden = layoutSaved( page, ( layout ) =>
 			( layout.panels ?? [] ).some(
@@ -439,7 +439,7 @@ test.describe( 'Dashboard', () => {
 
 		await sheet.getByRole( 'button', { name: 'Done' } ).click();
 		await expect( sheet ).toHaveCount( 0 );
-		await expect( customise ).toBeFocused();
+		await expect( customize ).toBeFocused();
 		await expect(
 			page.getByRole( 'heading', { name: 'Your setup', level: 2 } )
 		).toBeHidden();

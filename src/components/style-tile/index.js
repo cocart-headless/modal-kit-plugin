@@ -10,12 +10,12 @@ import { fixedStyles } from '../../styles';
 import { contrast } from '../../styles/contrast';
 
 /**
- * Mixes two hex colours.
+ * Mixes two hex colors.
  *
- * @param {string} a      Hex colour.
- * @param {string} b      Hex colour.
+ * @param {string} a      Hex color.
+ * @param {string} b      Hex color.
  * @param {number} amount Share of b, 0 to 1.
- * @return {string} Hex colour.
+ * @return {string} Hex color.
  */
 function mix( a, b, amount ) {
 	const parse = ( hex ) =>

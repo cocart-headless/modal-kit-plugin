@@ -220,7 +220,7 @@ export default function Tools( { notify } ) {
 					</Button>
 					<Help>
 						{ __(
-							'Walks through the look, behaviour and a first modal again. It only changes the settings you confirm.',
+							'Walks through the look, behavior and a first modal again. It only changes the settings you confirm.',
 							'modal-kit'
 						) }
 					</Help>

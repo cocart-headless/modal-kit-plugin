@@ -252,7 +252,7 @@ function PanelFrame( {
 }
 
 /**
- * The options for panels and tiles, in Screen Options or the Customise
+ * The options for panels and tiles, in Screen Options or the Customize
  * sheet on phones.
  *
  * @param {Object}                                props             Props.
@@ -906,7 +906,7 @@ export default function App() {
 							className="modal-kit-dashboard__customise"
 							onClick={ () => setSheetOpen( true ) }
 						>
-							{ __( 'Customise', 'modal-kit' ) }
+							{ __( 'Customize', 'modal-kit' ) }
 						</Button>
 						<SelectControl
 							__next40pxDefaultSize
@@ -934,7 +934,7 @@ export default function App() {
 				) }
 			{ sheetOpen && (
 				<Modal
-					title={ __( 'Customise Dashboard', 'modal-kit' ) }
+					title={ __( 'Customize Dashboard', 'modal-kit' ) }
 					onRequestClose={ () => setSheetOpen( false ) }
 					isFullScreen
 					className="modal-kit-customise"

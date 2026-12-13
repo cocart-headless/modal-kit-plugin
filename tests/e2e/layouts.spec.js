@@ -1,7 +1,7 @@
 /**
  * Every layout looks the same in the editor and on the front end, at desktop
  * and at 375px. The panel's placement inside its container
- * (which edges it touches, whether it is centred) must match, and each view
+ * (which edges it touches, whether it is centered) must match, and each view
  * is compared against a visual baseline.
  */
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );

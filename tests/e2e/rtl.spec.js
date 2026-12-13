@@ -191,10 +191,10 @@ test.describe( 'Right to left', () => {
 				panel.x + panel.width / 2
 			);
 
-			// Phones centre a corner and stack a split, by design.
+			// Phones center a corner and stack a split, by design.
 			if ( side && ! isMobile ) {
-				const centre = panel.x + panel.width / 2;
-				expect( centre < viewport.width / 2 ? 'left' : 'right' ).toBe(
+				const center = panel.x + panel.width / 2;
+				expect( center < viewport.width / 2 ? 'left' : 'right' ).toBe(
 					side
 				);
 			}

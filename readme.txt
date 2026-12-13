@@ -18,7 +18,7 @@ Every feature described here is free to use, with nothing locked or time-limited
 
 = Nine layouts, one block =
 
-Centered dialog, slide-in corner, top or bottom bar, full-screen takeover, side drawer, split image and content, bottom sheet, inline panel and video lightbox. Each layout has a mobile behaviour built in: split layouts become bottom sheets, corner slide-ins become full-width toasts, bars move to the bottom within thumb reach.
+Centered dialog, slide-in corner, top or bottom bar, full-screen takeover, side drawer, split image and content, bottom sheet, inline panel and video lightbox. Each layout has a mobile behavior built in: split layouts become bottom sheets, corner slide-ins become full-width toasts, bars move to the bottom within thumb reach.
 
 = Six styles =
 
@@ -74,7 +74,7 @@ The JavaScript and CSS in `build/` are compiled with @wordpress/scripts from the
 
 == Credits ==
 
-The Fieldnote, Harbor and Night styles use Instrument Sans and Instrument Serif (Copyright 2022 The Instrument Sans and Instrument Serif Project Authors) and IBM Plex Mono (Copyright 2017 IBM Corp.), all under the SIL Open Font License 1.1. The fonts and their licences are in `assets/fonts`; they are served from your site, never from a font service.
+The Fieldnote, Harbor and Night styles use Instrument Sans and Instrument Serif (Copyright 2022 The Instrument Sans and Instrument Serif Project Authors) and IBM Plex Mono (Copyright 2017 IBM Corp.), all under the SIL Open Font License 1.1. The fonts and their licenses are in `assets/fonts`; they are served from your site, never from a font service.
 
 == Installation ==
 
@@ -143,7 +143,7 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 * New: Needs a look finds modals that never open, overlapping modals, broken links and theme button clashes, with one-click fixes you can undo.
 * New: Coming up shows the next 30 days of scheduled modals and where they overlap.
 * New: Pause all modals at once, with a reason and an automatic resume time.
-* New: Choose and reorder Dashboard panels in Screen Options, by dragging them, or with Customise on a phone.
+* New: Choose and reorder Dashboard panels in Screen Options, by dragging them, or with Customize on a phone.
 * New: Short guides for the Dashboard and the modal editor.
 * New: Optional Modal Kit widget for the WordPress Dashboard.
 * New: Modal Kit commands in the Ctrl/⌘+K command palette.
@@ -166,7 +166,7 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 = 1.0.1 - 2026-11-27 =
 * Fix: The Soft style keeps its rounded corners on themes that set button corners to 0.
 * Fix: The Soft style keeps the room for the close button and each layout's own spacing.
-* Fix: In the Editorial style, headings, outline buttons and focus rings stay visible on themes that set their own colours for them.
+* Fix: In the Editorial style, headings, outline buttons and focus rings stay visible on themes that set their own colors for them.
 
 = 1.0.0 - 2026-11-27 =
 * First release.

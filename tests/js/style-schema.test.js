@@ -67,7 +67,7 @@ describe( 'sanitizeValue', () => {
 	} );
 } );
 
-describe( 'body text and colours that follow the accent', () => {
+describe( 'body text and colors that follow the accent', () => {
 	const raw = {
 		...JSON.parse( file( 'fieldnote' ) ),
 		slug: 'quiet',
@@ -125,7 +125,7 @@ describe( 'readStyle', () => {
 		expect( result.missing ).toContain( 'color.tint' );
 	} );
 
-	it( 'ignores unknown keys and replaces values that aren’t colours or lengths', () => {
+	it( 'ignores unknown keys and replaces values that aren’t colors or lengths', () => {
 		const result = readStyle( {
 			label: 'Odd',
 			script: 'alert(1)',

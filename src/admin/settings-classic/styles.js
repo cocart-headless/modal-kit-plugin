@@ -158,7 +158,7 @@ export default function Styles( { notify } ) {
 			<h2 className="title">{ __( 'Styles', 'modal-kit' ) }</h2>
 			<p>
 				{ __(
-					'Styles that bring their own colours, fonts and corners. Import one from a .json file, or export yours to use on another site.',
+					'Styles that bring their own colors, fonts and corners. Import one from a .json file, or export yours to use on another site.',
 					'modal-kit'
 				) }
 			</p>

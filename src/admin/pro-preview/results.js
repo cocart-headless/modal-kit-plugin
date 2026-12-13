@@ -1,6 +1,6 @@
 /**
  * Results on the free plan: sample tiles, a daily chart and top modals,
- * dimmed under a centred card.
+ * dimmed under a centered card.
  */
 import { __, sprintf } from '@wordpress/i18n';
 

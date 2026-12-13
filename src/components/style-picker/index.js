@@ -38,19 +38,19 @@ export function themeStyles() {
 			slug: 'default',
 			label: __( 'Native', 'modal-kit' ),
 			description: __(
-				'Your theme’s colours, fonts and corners',
+				'Your theme’s colors, fonts and corners',
 				'modal-kit'
 			),
 		},
 		{
 			slug: 'soft',
 			label: __( 'Soft', 'modal-kit' ),
-			description: __( 'Theme colours, tinted, rounder', 'modal-kit' ),
+			description: __( 'Theme colors, tinted, rounder', 'modal-kit' ),
 		},
 		{
 			slug: 'editorial',
 			label: __( 'Editorial', 'modal-kit' ),
-			description: __( 'Theme’s dark colour, big type', 'modal-kit' ),
+			description: __( 'Theme’s dark color, big type', 'modal-kit' ),
 		},
 	];
 }

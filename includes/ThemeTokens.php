@@ -206,7 +206,7 @@ final class ThemeTokens {
 	/**
 	 * The theme's look as plain values, for the "Follows your theme" tiles in
 	 * the editor sidebar, which can't read the canvas's preset variables:
-	 * background, text, primary colour, heading font and button corners.
+	 * background, text, primary color, heading font and button corners.
 	 *
 	 * @return array<string, string>
 	 */

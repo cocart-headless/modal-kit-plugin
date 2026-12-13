@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Mirrors src/styles/schema.js, from the same schema/style.json: every value
- * is sanitised to a colour, length or font stack (url(), expression, `;` and
+ * is sanitised to a color, length or font stack (url(), expression, `;` and
  * `}` never get through), unknown keys are ignored, missing ones come from
  * Fieldnote, and the contrast test decides whether a style may be saved.
  */
@@ -133,7 +133,7 @@ final class StyleSchema {
 	}
 
 	/**
-	 * The colours a style can keep following its accent, as the Style
+	 * The colors a style can keep following its accent, as the Style
 	 * editor saves them: only known keys, each once, in the schema's order.
 	 *
 	 * @param mixed $value Raw list.

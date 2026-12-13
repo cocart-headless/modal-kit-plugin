@@ -264,7 +264,7 @@ test.describe( 'Style picker', () => {
 
 		await expect( dialog.getByLabel( 'Name' ) ).toHaveValue( 'Terracotta' );
 		await expect( dialog ).toContainText(
-			'13 of 13 colours and 3 of 3 corner sizes found'
+			'13 of 13 colors and 3 of 3 corner sizes found'
 		);
 		await expect( dialog ).toContainText( 'Contrast passes' );
 		await dialog

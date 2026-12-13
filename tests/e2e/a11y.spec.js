@@ -77,7 +77,7 @@ test.describe( 'Accessibility (axe)', () => {
 	}
 
 	// Axe doesn't check an icon against what's behind it. On a split the × can land
-	// on the media, whatever colour that is, so it brings the panel's colour with it.
+	// on the media, whatever color that is, so it brings the panel's color with it.
 	for ( const [ position, className ] of [
 		[ 'media-left' ],
 		[ 'media-right' ],
@@ -86,7 +86,7 @@ test.describe( 'Accessibility (axe)', () => {
 	] ) {
 		test( `split, ${ position }${
 			className ? `, ${ className }` : ''
-		}: the close button keeps the panel's colours`, async ( {
+		}: the close button keeps the panel's colors`, async ( {
 			page,
 			requestUtils,
 		} ) => {

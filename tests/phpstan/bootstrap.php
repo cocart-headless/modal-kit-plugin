@@ -1,6 +1,6 @@
 <?php
 /**
- * Constants PHPStan needs to analyse the plugin.
+ * Constants PHPStan needs to analyze the plugin.
  *
  * @package ModalKit
  */

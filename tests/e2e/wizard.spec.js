@@ -37,7 +37,7 @@ test.describe( 'Setup wizard', () => {
 		await page.screenshot( { path: 'artifacts/wizard-2.png' } );
 		await page.getByRole( 'button', { name: 'Continue' } ).click();
 
-		// Behaviour.
+		// Behavior.
 		await page
 			.getByRole( 'combobox', { name: 'After someone closes a modal' } )
 			.selectOption( '30' );

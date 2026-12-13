@@ -268,7 +268,7 @@ final class Upsell {
 				'key'         => 'style-editor',
 				'area'        => 'styles',
 				'title'       => __( 'Style editor', 'modal-kit' ),
-				'description' => __( 'Change a style’s colours, fonts, corners and shadow with a live preview, or start a new style from scratch.', 'modal-kit' ),
+				'description' => __( 'Change a style’s colors, fonts, corners and shadow with a live preview, or start a new style from scratch.', 'modal-kit' ),
 				'url'         => self::SITE_URL . 'style-editor/',
 			),
 			// One milestone notice on the modal list.
@@ -324,7 +324,7 @@ final class Upsell {
 					),
 					array(
 						'id'     => 'licence',
-						'title'  => __( 'Licence', 'modal-kit' ),
+						'title'  => __( 'License', 'modal-kit' ),
 						'text'   => __( 'Free plan', 'modal-kit' ),
 						'action' => __( 'See plans', 'modal-kit' ),
 						'url'    => self::PRO_URL,

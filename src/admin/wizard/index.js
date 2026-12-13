@@ -30,7 +30,7 @@ const data = window.modalKitWizard ?? {};
 const STEPS = [
 	__( 'Welcome', 'modal-kit' ),
 	__( 'Look', 'modal-kit' ),
-	__( 'Behaviour', 'modal-kit' ),
+	__( 'Behavior', 'modal-kit' ),
 	__( 'First modal', 'modal-kit' ),
 ];
 
@@ -518,8 +518,8 @@ function Look( { style, setStyle, mobile, setMobile } ) {
 	);
 }
 
-function Behaviour( { behaviour, setBehaviour } ) {
-	const set = ( changes ) => setBehaviour( { ...behaviour, ...changes } );
+function Behavior( { behavior, setBehavior } ) {
+	const set = ( changes ) => setBehavior( { ...behavior, ...changes } );
 
 	return (
 		<>
@@ -554,7 +554,7 @@ function Behaviour( { behaviour, setBehaviour } ) {
 							'modal-kit'
 						) }
 						hideLabelFromVision
-						value={ String( behaviour.autoOpenLimit ) }
+						value={ String( behavior.autoOpenLimit ) }
 						options={ [
 							{
 								value: '1',
@@ -601,7 +601,7 @@ function Behaviour( { behaviour, setBehaviour } ) {
 							'modal-kit'
 						) }
 						hideLabelFromVision
-						value={ String( behaviour.waitDays ) }
+						value={ String( behavior.waitDays ) }
 						options={ [
 							{
 								value: '1',
@@ -635,7 +635,7 @@ function Behaviour( { behaviour, setBehaviour } ) {
 						),
 						{ code: <code /> }
 					) }
-					checked={ behaviour.hideAdmins }
+					checked={ behavior.hideAdmins }
 					onChange={ ( hideAdmins ) => set( { hideAdmins } ) }
 				/>
 				<ToggleControl
@@ -649,7 +649,7 @@ function Behaviour( { behaviour, setBehaviour } ) {
 						'Recommended. You can change this later in Settings → Accessibility.',
 						'modal-kit'
 					) }
-					checked={ behaviour.fade }
+					checked={ behavior.fade }
 					onChange={ ( fade ) => set( { fade } ) }
 				/>
 			</div>
@@ -861,7 +861,7 @@ function Wizard() {
 			? 'sheet'
 			: ( settings.display?.defaultMobile ?? 'sheet' )
 	);
-	const [ behaviour, setBehaviour ] = useState( {
+	const [ behavior, setBehavior ] = useState( {
 		autoOpenLimit: settings.general?.autoOpenLimit ?? 1,
 		waitDays: settings.general?.defaultWaitDays ?? 7,
 		hideAdmins: ( settings.general?.hideForRoles ?? [] ).includes(
@@ -887,9 +887,9 @@ function Wizard() {
 			data: {
 				modal_kit_general: {
 					...settings.general,
-					autoOpenLimit: behaviour.autoOpenLimit,
-					defaultWaitDays: behaviour.waitDays,
-					hideForRoles: behaviour.hideAdmins
+					autoOpenLimit: behavior.autoOpenLimit,
+					defaultWaitDays: behavior.waitDays,
+					hideForRoles: behavior.hideAdmins
 						? [ ...roles, 'administrator' ]
 						: roles,
 				},
@@ -900,7 +900,7 @@ function Wizard() {
 				},
 				modal_kit_accessibility: {
 					...settings.accessibility,
-					reducedMotion: behaviour.fade ? 'fade' : 'none',
+					reducedMotion: behavior.fade ? 'fade' : 'none',
 				},
 			},
 		} );
@@ -1000,9 +1000,9 @@ function Wizard() {
 					/>
 				) }
 				{ step === 2 && (
-					<Behaviour
-						behaviour={ behaviour }
-						setBehaviour={ setBehaviour }
+					<Behavior
+						behavior={ behavior }
+						setBehavior={ setBehavior }
 					/>
 				) }
 				{ step === 3 && (

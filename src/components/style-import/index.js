@@ -215,7 +215,7 @@ export default function StyleImport( {
 		}
 	};
 
-	const colours = read?.found?.color ?? 0;
+	const colors = read?.found?.color ?? 0;
 	const corners = read?.found?.radius ?? 0;
 
 	return (
@@ -297,12 +297,12 @@ export default function StyleImport( {
 							}
 						>
 							{ sprintf(
-								/* translators: 1: colours found, 2: corner sizes found. */
+								/* translators: 1: colors found, 2: corner sizes found. */
 								__(
-									'%1$d of 13 colours and %2$d of 3 corner sizes found',
+									'%1$d of 13 colors and %2$d of 3 corner sizes found',
 									'modal-kit'
 								),
-								colours,
+								colors,
 								corners
 							) }
 							{ read.missing.length > 0 && (
@@ -322,7 +322,7 @@ export default function StyleImport( {
 									{ sprintf(
 										/* translators: %s: list of tokens. */
 										__(
-											'Not a colour or length, so Fieldnote’s is used: %s',
+											'Not a color or length, so Fieldnote’s is used: %s',
 											'modal-kit'
 										),
 										read.invalid.join( ', ' )
@@ -363,7 +363,7 @@ export default function StyleImport( {
 									: contrast.failures
 											.map( ( item ) =>
 												sprintf(
-													/* translators: 1: text colour token, 2: background token, 3: ratio, 4: minimum. */
+													/* translators: 1: text color token, 2: background token, 3: ratio, 4: minimum. */
 													__(
 														'%1$s on %2$s: %3$s:1 (needs %4$s:1)',
 														'modal-kit'

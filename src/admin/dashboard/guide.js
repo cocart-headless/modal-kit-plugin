@@ -128,7 +128,7 @@ function pages() {
 					</h1>
 					<p className="modal-kit-guide__text">
 						{ __(
-							'Open Screen Options (Customise on a phone) to choose the panels and numbers you want here, and to move them around. Each person sets up their own.',
+							'Open Screen Options (Customize on a phone) to choose the panels and numbers you want here, and to move them around. Each person sets up their own.',
 							'modal-kit'
 						) }
 					</p>

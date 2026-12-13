@@ -1,6 +1,6 @@
 /**
  * The admin screens pass axe: the Dashboard (with numbers, on a first visit,
- * paused, and its guide and Customise sheet), every Settings section and its
+ * paused, and its guide and Customize sheet), every Settings section and its
  * sheets. Focus moves into each guide
  * and sheet and back out to what opened it, the panel order moves with the
  * keyboard, and reduced motion stills the skeletons and the progress bar.
@@ -246,18 +246,18 @@ test.describe( 'Admin accessibility', () => {
 
 		// The phone sheet.
 		await page.setViewportSize( { width: 390, height: 844 } );
-		const customise = page.getByRole( 'button', { name: 'Customise' } );
-		await customise.focus();
+		const customize = page.getByRole( 'button', { name: 'Customize' } );
+		await customize.focus();
 		await page.keyboard.press( 'Enter' );
 		const sheet = page.getByRole( 'dialog', {
-			name: 'Customise Dashboard',
+			name: 'Customize Dashboard',
 		} );
 		await expect( sheet ).toBeVisible();
 		await expect.poll( () => holdsFocus( sheet ) ).toBe( true );
 		expect( await axe( page, '.modal-kit-customise' ) ).toEqual( [] );
 		await page.keyboard.press( 'Escape' );
 		await expect( sheet ).toHaveCount( 0 );
-		await expect( customise ).toBeFocused();
+		await expect( customize ).toBeFocused();
 	} );
 
 	test( 'reduced motion stills the skeletons and the progress bar', async ( {
