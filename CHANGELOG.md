@@ -22,7 +22,8 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 
 - Settings page rebuilt, with search, a save bar, a live preview and clearer layout icons. Every setting is kept.
 - Loading states that keep the page steady while numbers load.
-- Settings → Display: the layout sizes are easier to read.
+- Settings → Display: the layout sizes are easier to read, and the preview stays in view while you scroll.
+- Settings → Updates opens with a card that says whether Modal Kit is up to date and when it last checked.
 
 ### Privacy
 

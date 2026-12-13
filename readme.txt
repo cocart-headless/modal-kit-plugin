@@ -152,7 +152,8 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 * New: Mobile layouts for every Modal Kit admin screen.
 * Improved: Settings page rebuilt, with search, a save bar, a live preview and clearer layout icons. Every setting is kept.
 * Improved: Loading states that keep the page steady while numbers load.
-* Improved: Settings → Display: the layout sizes are easier to read.
+* Improved: Settings → Display: the layout sizes are easier to read, and the preview stays in view while you scroll.
+* Improved: Settings → Updates opens with a card that says whether Modal Kit is up to date and when it last checked.
 * Privacy: Usage counts store no personal data and set no cookies. They can be turned off in Settings → Dashboard.
 
 = 1.0.3 - 2026-12-12 =
