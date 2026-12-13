@@ -394,6 +394,39 @@ class DashboardTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'modal-kit-menu-pro', $submenu[ $parent ][4][0] );
 	}
 
+	public function test_a_page_reached_through_admin_php_is_marked_in_the_menu() {
+		global $submenu, $plugin_page, $pagenow;
+
+		$parent = 'edit.php?post_type=' . PostType::NAME;
+		$saved  = array( $plugin_page, $pagenow );
+
+		$submenu[ $parent ] = array( // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			array( 'Dashboard', 'edit_posts', Page::SLUG ),
+			array( 'Settings', 'manage_options', 'modal-kit-settings' ),
+		);
+
+		$pagenow     = 'admin.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$plugin_page = Page::SLUG; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$this->assertSame( Page::SLUG, Page::submenu_file( null, $parent ) );
+
+		$plugin_page = 'modal-kit-settings'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$this->assertSame( 'modal-kit-settings', Page::submenu_file( null, $parent ) );
+
+		// Another plugin's page, another menu, or an item WordPress already
+		// marked are left alone.
+		$plugin_page = 'other-plugin'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$this->assertNull( Page::submenu_file( null, $parent ) );
+		$plugin_page = Page::SLUG; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$this->assertNull( Page::submenu_file( null, 'tools.php' ) );
+		$this->assertSame( 'chosen', Page::submenu_file( 'chosen', $parent ) );
+
+		// Its own address already works without the filter.
+		$pagenow = 'edit.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$this->assertNull( Page::submenu_file( null, $parent ) );
+
+		list( $plugin_page, $pagenow ) = $saved; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+	}
+
 	public function test_checklist_and_listings() {
 		wp_set_current_user( self::$admin );
 

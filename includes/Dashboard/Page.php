@@ -76,6 +76,33 @@ final class Page {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'menu_style' ) );
 		add_filter( 'screen_settings', array( $this, 'screen_settings' ), 10, 2 );
+		add_filter( 'submenu_file', array( __CLASS__, 'submenu_file' ), 10, 2 );
+	}
+
+	/**
+	 * Marks the open page in the menu when it's reached through admin.php
+	 * (admin.php?page=modal-kit-dashboard) rather than its own address under
+	 * the modal list: WordPress opens the page either way, but only marks
+	 * it current in the menu for its own address.
+	 *
+	 * @param string|null $submenu_file The menu item WordPress marks current.
+	 * @param string      $parent_file  The open top-level menu.
+	 * @return string|null
+	 */
+	public static function submenu_file( $submenu_file, $parent_file ) {
+		global $plugin_page, $submenu, $pagenow;
+
+		if ( $submenu_file || 'admin.php' !== $pagenow || self::parent() !== $parent_file || ! is_string( $plugin_page ) || '' === $plugin_page ) {
+			return $submenu_file;
+		}
+
+		foreach ( (array) ( $submenu[ $parent_file ] ?? array() ) as $item ) {
+			if ( ( $item[2] ?? '' ) === $plugin_page ) {
+				return $plugin_page;
+			}
+		}
+
+		return $submenu_file;
 	}
 
 	/**

@@ -465,7 +465,7 @@ test.describe( 'Settings page', () => {
 		const bar = page.getByRole( 'region', { name: 'Unsaved changes' } );
 
 		await open( admin, page, 'general' );
-		await expect( page.getByText( 'All changes saved' ) ).toBeVisible();
+		await expect( bar ).toBeHidden();
 		await page.locator( '#modal-kit-cooldown' ).fill( '90' );
 		await page.getByLabel( 'Auto-open limit' ).selectOption( '3' );
 		await expect( bar ).toContainText( '2 unsaved changes' );

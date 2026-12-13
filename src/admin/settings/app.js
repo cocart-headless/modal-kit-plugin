@@ -455,29 +455,10 @@ export default function App() {
 					<div>
 						<h1>{ __( 'Settings', 'modal-kit' ) }</h1>
 						<p className="modal-kit-settings__status">
-							<span>
-								{ sprintf(
-									/* translators: %s: version number. */
-									__( 'Modal Kit %s', 'modal-kit' ),
-									data.version ?? ''
-								) }
-							</span>
-							{ ' · ' }
-							{ dirty ? (
-								<strong>
-									{ sprintf(
-										/* translators: %d: number of unsaved changes. */
-										_n(
-											'%d unsaved change',
-											'%d unsaved changes',
-											total || 1,
-											'modal-kit'
-										),
-										total || 1
-									) }
-								</strong>
-							) : (
-								__( 'All changes saved', 'modal-kit' )
+							{ sprintf(
+								/* translators: %s: version number. */
+								__( 'Modal Kit %s', 'modal-kit' ),
+								data.version ?? ''
 							) }
 						</p>
 					</div>
