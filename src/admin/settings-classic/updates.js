@@ -16,6 +16,8 @@ import {
 import { dateI18n, getSettings } from '@wordpress/date';
 import { useEffect, useState } from '@wordpress/element';
 
+import UpdateStatus from '../components/update-status';
+
 const PATH = '/modal-kit/v1/updates';
 
 const PAUSE_WEEKS = [ 1, 2, 4, 8, 12 ];
@@ -188,10 +190,21 @@ export default function Updates( { notify } ) {
 	const [ error, setError ] = useState( '' );
 	const [ weeks, setWeeks ] = useState( '1' );
 
+	const check = async () => {
+		setBusy( 'check' );
+		setError( '' );
+
+		try {
+			setState( await apiFetch( { path: `${ PATH }?refresh=1` } ) );
+		} catch ( failure ) {
+			setError( failure.message );
+		} finally {
+			setBusy( '' );
+		}
+	};
+
 	useEffect( () => {
-		apiFetch( { path: `${ PATH }?refresh=1` } )
-			.then( setState )
-			.catch( ( failure ) => setError( failure.message ) );
+		check();
 	}, [] );
 
 	const call = async ( name, data, message ) => {
@@ -238,12 +251,19 @@ export default function Updates( { notify } ) {
 
 	return (
 		<div className="modal-kit-updates">
-			<p>
-				{ __(
-					'Modal Kit’s updates come from our package server, packages.cocartheadless.com, not WordPress.org. They’re free and need no license key.',
-					'modal-kit'
-				) }
-			</p>
+			<UpdateStatus
+				state={ state }
+				checking={ busy === 'check' }
+				disabled={ !! busy }
+				onCheck={ check }
+				onResume={ () =>
+					call(
+						'pause',
+						{ pause: 0 },
+						__( 'Updates resumed.', 'modal-kit' )
+					)
+				}
+			/>
 
 			{ ! state.canChange && (
 				<Notice status="info" isDismissible={ false }>

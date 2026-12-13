@@ -588,6 +588,9 @@ final class Updater {
 		$code     = (int) wp_remote_retrieve_response_code( $response );
 		$info     = is_wp_error( $response ) ? null : json_decode( (string) wp_remote_retrieve_body( $response ) );
 
+		// When the server was last asked, reached or not.
+		set_transient( $this->option( 'update_checked' ), time(), WEEK_IN_SECONDS );
+
 		if ( 200 !== $code || ! is_object( $info ) || empty( $info->version ) ) {
 			set_transient( $this->option( 'update_info' ), 'error', HOUR_IN_SECONDS );
 			return null;
@@ -808,6 +811,8 @@ final class Updater {
 		}
 
 		if ( empty( $signatures[ $package ] ) ) {
+			$this->failed( $info );
+
 			return new WP_Error(
 				$this->prefix . 'unsigned',
 				/* translators: %s: plugin name. */
@@ -835,6 +840,7 @@ final class Updater {
 
 		if ( ! self::signature_ok( $file, (string) $signatures[ $package ], $key ) ) {
 			wp_delete_file( $file );
+			$this->failed( $info );
 
 			return new WP_Error(
 				$this->prefix . 'bad_signature',
@@ -1222,6 +1228,18 @@ final class Updater {
 			)
 		);
 		set_transient( $this->option( 'just_updated' ), $previous, DAY_IN_SECONDS );
+		delete_transient( $this->option( 'update_failed' ) );
+	}
+
+	/**
+	 * Remembers a version whose package didn't pass its check, for the
+	 * Updates screen, until an update installs or a day passes.
+	 *
+	 * @param object $info Update info.
+	 * @return void
+	 */
+	private function failed( $info ) {
+		set_transient( $this->option( 'update_failed' ), (string) ( $info->version ?? '' ), DAY_IN_SECONDS );
 	}
 
 	/**
@@ -1268,6 +1286,10 @@ final class Updater {
 	public function describe() {
 		$settings = $this->settings();
 
+		// Asks again when the cache was cleared (a channel change), so the
+		// screen never calls an old check up to date.
+		$this->info();
+
 		return array(
 			'name'            => $this->name,
 			'version'         => $this->version,
@@ -1280,6 +1302,9 @@ final class Updater {
 			'previousVersion' => $settings['previous_version'],
 			'updatedAt'       => $settings['updated_at'],
 			'canRollback'     => $this->can_roll_back(),
+			'checkedAt'       => (int) get_transient( $this->option( 'update_checked' ) ),
+			'licensed'        => $this->is_licensed(),
+			'failed'          => (string) get_transient( $this->option( 'update_failed' ) ),
 		);
 	}
 }

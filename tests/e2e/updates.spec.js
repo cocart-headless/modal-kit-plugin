@@ -35,8 +35,14 @@ test.describe( 'Updates', () => {
 		).toHaveAttribute( 'aria-current', 'page' );
 
 		const panel = page.locator( '.modal-kit-updates' );
-		await expect( panel ).toContainText( 'need no license key' );
-		await expect( panel ).toContainText( '9.9.9 is available in Plugins.' );
+		const status = panel.locator( '.modal-kit-status' );
+		await expect( status ).toContainText(
+			'Modal Kit 9.9.9 is ready to install'
+		);
+		await expect( status ).toContainText( 'You have ' );
+		await expect(
+			status.getByRole( 'link', { name: 'Update now' } )
+		).toHaveAttribute( 'href', /plugins\.php\?plugin_status=upgrade$/ );
 		// The tab saves as it goes: no Save Changes button.
 		await expect(
 			page.getByRole( 'button', { name: 'Save Changes' } )
@@ -76,8 +82,9 @@ test.describe( 'Updates', () => {
 			.getByRole( 'combobox', { name: 'Pause updates for' } )
 			.selectOption( '2' );
 		await panel.getByRole( 'button', { name: 'Pause updates' } ).click();
-		await expect( panel ).toContainText( 'Updates are paused until' );
-		await panel.getByRole( 'button', { name: 'Resume updates' } ).click();
+		await expect( status ).toContainText( 'Updates are paused until' );
+		await status.getByRole( 'button', { name: 'Resume updates' } ).click();
+		await expect( status ).toContainText( 'is ready to install' );
 		await expect(
 			panel.getByRole( 'button', { name: 'Pause updates' } )
 		).toBeVisible();

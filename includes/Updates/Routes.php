@@ -72,8 +72,18 @@ final class Routes {
 			);
 		}
 
+		/**
+		 * Other plugins that update from ModalKitWP.com, shown with Modal Kit
+		 * on the Updates screen.
+		 *
+		 * @param array<int, array<string, mixed>> $products Each: name, version, update, offline, checkedAt, licensed, failed, licenseUrl.
+		 */
+		$products = (array) apply_filters( 'modal_kit_update_products', array() );
+
 		return self::updater()->describe() + array(
-			'canChange' => current_user_can( 'update_plugins' ),
+			'canChange'  => current_user_can( 'update_plugins' ),
+			'products'   => array_values( array_filter( $products, 'is_array' ) ),
+			'pluginsUrl' => self_admin_url( 'plugins.php?plugin_status=upgrade' ),
 		);
 	}
 
@@ -102,6 +112,11 @@ final class Routes {
 					'callback'            => static function ( WP_REST_Request $request ) {
 						if ( $request->get_param( 'refresh' ) && Updater::manages_updates() && current_user_can( 'update_plugins' ) ) {
 							self::updater()->info( true );
+
+							/**
+							 * "Check now" on the Updates screen: other plugins check too.
+							 */
+							do_action( 'modal_kit_update_refresh' );
 						}
 
 						return rest_ensure_response( self::describe() );

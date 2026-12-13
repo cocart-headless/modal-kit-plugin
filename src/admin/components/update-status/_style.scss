@@ -1,0 +1,99 @@
+/**
+ * The status card at the top of Updates and License.
+ */
+
+.modal-kit-status {
+	padding: 20px 24px;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.modal-kit-status__main {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	align-items: center;
+}
+
+.modal-kit-status__badge {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	font-size: 15px;
+	font-weight: 700;
+
+	.components-spinner {
+		margin: 0;
+	}
+
+	.is-ok & {
+		background: #edfaef;
+		color: #008a20;
+	}
+
+	.is-new & {
+		background: #f0f6fc;
+		color: #2271b1;
+	}
+
+	.is-warn & {
+		background: #fcf9e8;
+		color: #996800;
+	}
+
+	.is-bad & {
+		background: #fcf0f1;
+		color: #d63638;
+	}
+
+	.is-paused &,
+	.is-busy & {
+		background: #f0f0f1;
+		color: #50575e;
+		font-size: 11px;
+	}
+}
+
+.modal-kit-status__text {
+	flex: 1 1 280px;
+	min-width: 0;
+
+	p {
+		margin: 0;
+	}
+}
+
+.modal-kit-status__title {
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.modal-kit-status__detail {
+	margin-top: 2px;
+	color: #50575e;
+}
+
+.modal-kit-status__action {
+	flex: none;
+}
+
+@media (max-width: 781px) {
+
+	.modal-kit-status__badge {
+		display: none;
+	}
+
+	.modal-kit-status__action {
+		flex: 1 1 100%;
+
+		.components-button {
+			justify-content: center;
+			width: 100%;
+		}
+	}
+}

@@ -45,6 +45,8 @@ function modal_kit_uninstall_site() {
 	delete_option( 'modal_kit_update_settings' );
 	delete_option( 'modal_kit_auto_update' );
 	delete_transient( 'modal_kit_update_info' );
+	delete_transient( 'modal_kit_update_checked' );
+	delete_transient( 'modal_kit_update_failed' );
 	delete_transient( 'modal_kit_just_updated' );
 	wp_clear_scheduled_hook( 'modal_kit_usage_prune' );
 	wp_clear_scheduled_hook( 'modal_kit_health' );

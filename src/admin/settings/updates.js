@@ -16,6 +16,7 @@ import { dateI18n, getSettings } from '@wordpress/date';
 import { useEffect, useState } from '@wordpress/element';
 
 import { Loading, Row, Section } from './components';
+import UpdateStatus from '../components/update-status';
 
 const PATH = '/modal-kit/v1/updates';
 
@@ -252,64 +253,19 @@ export default function Updates( { notify } ) {
 
 	return (
 		<div className="modal-kit-updates">
-			<Section
-				id="modal-kit-card-version"
-				title={ __( 'Version', 'modal-kit' ) }
-				description={ __(
-					'Modal Kit’s updates come from our package server, packages.cocartheadless.com, not WordPress.org. They’re free and need no license key.',
-					'modal-kit'
-				) }
-				actions={
-					<Button
-						variant="secondary"
-						isBusy={ busy === 'check' }
-						disabled={ !! busy }
-						accessibleWhenDisabled
-						onClick={ check }
-						__next40pxDefaultSize
-					>
-						{ __( 'Check now', 'modal-kit' ) }
-					</Button>
+			<UpdateStatus
+				state={ state }
+				checking={ busy === 'check' }
+				disabled={ !! busy }
+				onCheck={ check }
+				onResume={ () =>
+					call(
+						'pause',
+						{ pause: 0 },
+						__( 'Updates resumed.', 'modal-kit' )
+					)
 				}
-			>
-				<p className="modal-kit-updates__version">
-					{ state.update
-						? sprintf(
-								/* translators: 1: installed version, 2: new version. */
-								__(
-									'Version %1$s installed · %2$s is available in Plugins.',
-									'modal-kit'
-								),
-								state.version,
-								state.update
-							)
-						: sprintf(
-								/* translators: %s: installed version. */
-								__(
-									'Version %s installed · up to date',
-									'modal-kit'
-								),
-								state.version
-							) }
-					{ state.previousVersion &&
-						state.previousVersion !== state.version &&
-						' · ' +
-							sprintf(
-								/* translators: 1: previous version, 2: date. */
-								__( 'changed from %1$s on %2$s', 'modal-kit' ),
-								state.previousVersion,
-								formatDate( state.updatedAt )
-							) }
-				</p>
-				{ state.offline && (
-					<p className="description">
-						{ __(
-							'The update server couldn’t be reached on the last check. It’s tried again within the hour.',
-							'modal-kit'
-						) }
-					</p>
-				) }
-			</Section>
+			/>
 
 			{ ! state.canChange && (
 				<Notice status="info" isDismissible={ false }>
