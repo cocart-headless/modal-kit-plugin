@@ -153,9 +153,21 @@
 .modal-kit-styles__table {
 	max-width: 960px;
 
-	.check-column {
+	.check-column.check-column {
 		width: 2.2em;
 		vertical-align: middle;
+		padding-inline-start: 11px;
+
+		// WordPress indents checkboxes in this column, which moves the box off
+		// its tick, and lifts them, which covers the tick.
+		.components-checkbox-control__input.components-checkbox-control__input {
+			margin: 0;
+		}
+
+		.components-checkbox-control__checked,
+		.components-checkbox-control__indeterminate {
+			z-index: 1;
+		}
 	}
 
 	td,
