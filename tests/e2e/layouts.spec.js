@@ -74,6 +74,42 @@ test.describe( 'Layouts', () => {
 		await deleteAllModals( requestUtils );
 	} );
 
+	test( 'a top bar has a "Scroll with the page" setting', async ( {
+		admin,
+		editor,
+		page,
+	} ) => {
+		await newBlankModal( admin, page, { title: 'Scrolling bar' } );
+		const canvas = page.frameLocator( 'iframe[name="editor-canvas"]' );
+		const container = canvas.locator( '.modal-kit.is-editor-preview' );
+
+		await editor.selectBlocks( container );
+		await editor.openDocumentSettingsSidebar();
+		const sidebar = page.getByRole( 'region', { name: 'Editor settings' } );
+		const toggle = sidebar.getByRole( 'checkbox', {
+			name: 'Scroll with the page',
+		} );
+
+		await expect( toggle ).toBeHidden();
+		await sidebar
+			.getByRole( 'radiogroup', { name: 'Layout' } )
+			.getByRole( 'radio', { name: 'Bar' } )
+			.click();
+		await toggle.click();
+		await expect( toggle ).toBeChecked();
+		await expect( container ).toHaveClass( /modal-kit--scrolls/ );
+
+		const [ block ] = await editor.getBlocks();
+		expect( block.attributes.scrollWithPage ).toBe( true );
+
+		// A bottom bar has nowhere to scroll from.
+		await sidebar
+			.getByRole( 'combobox', { name: 'Position' } )
+			.selectOption( 'bottom' );
+		await expect( toggle ).toBeHidden();
+		await expect( container ).not.toHaveClass( /modal-kit--scrolls/ );
+	} );
+
 	test( 'the sidebar switches layout, position and size', async ( {
 		admin,
 		editor,

@@ -594,6 +594,31 @@ export default function Inspector( {
 							}
 						/>
 					) }
+					{ resolved.layout === 'bar' &&
+						resolved.position === 'top' && (
+							<ToggleControl
+								__nextHasNoMarginBottom
+								label={ __(
+									'Scroll with the page',
+									'modal-kit'
+								) }
+								checked={ resolved.scrolls }
+								onChange={ ( scrollWithPage ) =>
+									setAttributes( { scrollWithPage } )
+								}
+								help={
+									resolved.mobileLayout === 'same'
+										? __(
+												'The bar sits at the top of the page and scrolls away with it. Off: it stays at the top of the screen.',
+												'modal-kit'
+											)
+										: __(
+												'The bar sits at the top of the page and scrolls away with it. Off: it stays at the top of the screen. On phones it follows “On mobile” and stays in view.',
+												'modal-kit'
+											)
+								}
+							/>
+						) }
 					{ resolved.layout !== 'inline' && (
 						<SelectControl
 							__next40pxDefaultSize

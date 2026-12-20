@@ -331,6 +331,24 @@ dialog.modal-kit:not([open]) {
 	}
 }
 
+// A top bar that scrolls with the page: it sits at the top of the page, in the
+// room the page makes for it, instead of at the top of the screen. On phones
+// only a bar that stays at the top does (On mobile: Same as desktop); one that
+// moves to the bottom stays in reach there.
+.modal-kit--scrolls:is(:not(.is-mobile), .modal-kit--m-bar-top) {
+
+	// The editor's canvas is a div, which keeps its own stage.
+	&:is(dialog) {
+		position: absolute;
+		inset-block-end: auto;
+	}
+
+	// The bar is as tall as its panel here, so a share of it would cut it off.
+	> .modal-kit__panel {
+		max-height: none;
+	}
+}
+
 // 04 Full-screen takeover.
 .modal-kit--full {
 

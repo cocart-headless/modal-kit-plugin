@@ -3,7 +3,7 @@
 /**
  * Room for bars: the edge a bar sits on, and the room each edge needs.
  */
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
 	edgeOf,
@@ -60,5 +60,121 @@ describe( 'bar space', () => {
 		expect( root.style.getPropertyValue( '--modal-kit-bar-top' ) ).toBe(
 			''
 		);
+	} );
+
+	describe( 'a bar that scrolls with the page', () => {
+		/**
+		 * Adds a bar and stands in for the styles the browser would compute.
+		 *
+		 * @param {Object} styles         Computed styles.
+		 * @param {string} styles.body    The body's position.
+		 * @param {string} styles.dialog  The bar's position.
+		 * @param {number} styles.scrollY How far down the page is.
+		 * @param {string} styles.classes More classes for the bar.
+		 * @return {HTMLDialogElement} Bar.
+		 */
+		const addBar = ( {
+			body = 'static',
+			dialog: position = 'absolute',
+			scrollY = 0,
+			classes = 'modal-kit--scrolls',
+		} = {} ) => {
+			window.innerHeight = 800;
+			document.body.innerHTML = `<dialog class="modal-kit modal-kit--bar ${ classes }"><div class="modal-kit__panel"></div></dialog>`;
+			const dialog = document.querySelector( 'dialog' );
+			dialog.querySelector( '.modal-kit__panel' ).getBoundingClientRect =
+				() => ( { top: -scrollY, height: 78 } );
+
+			vi.spyOn( window, 'scrollY', 'get' ).mockReturnValue( scrollY );
+			vi.spyOn( window, 'scrollBy' ).mockImplementation( () => {} );
+			vi.spyOn( window, 'getComputedStyle' ).mockImplementation(
+				( element ) =>
+					element === document.body
+						? {
+								position: body,
+								paddingBlockStart:
+									document.documentElement.style.getPropertyValue(
+										'--modal-kit-bar-top'
+									) || '0px',
+							}
+						: { position }
+			);
+
+			return dialog;
+		};
+
+		afterEach( () => vi.restoreAllMocks() );
+
+		it( 'keeps what the visitor is reading where it is', () => {
+			const dialog = addBar( { scrollY: 600 } );
+
+			reserveBarSpace( dialog );
+			expect( window.scrollBy ).toHaveBeenLastCalledWith( {
+				top: 78,
+				behavior: 'instant',
+			} );
+
+			releaseBarSpace( dialog );
+			expect( window.scrollBy ).toHaveBeenLastCalledWith( {
+				top: -78,
+				behavior: 'instant',
+			} );
+		} );
+
+		it( 'waits for a scroll under way to finish', () => {
+			vi.useFakeTimers();
+			const dialog = addBar( { scrollY: 600 } );
+
+			window.dispatchEvent( new window.Event( 'scroll' ) );
+			reserveBarSpace( dialog );
+			vi.advanceTimersByTime( 60 );
+			window.dispatchEvent( new window.Event( 'scroll' ) );
+			vi.advanceTimersByTime( 60 );
+			expect( window.scrollBy ).not.toHaveBeenCalled();
+
+			vi.advanceTimersByTime( 200 );
+			expect( window.scrollBy ).toHaveBeenCalledExactlyOnceWith( {
+				top: 78,
+				behavior: 'instant',
+			} );
+			releaseBarSpace( dialog );
+			vi.useRealTimers();
+		} );
+
+		it( 'leaves the scroll alone at the top of the page', () => {
+			const dialog = addBar();
+
+			reserveBarSpace( dialog );
+			releaseBarSpace( dialog );
+			expect( window.scrollBy ).not.toHaveBeenCalled();
+		} );
+
+		it( 'leaves the scroll alone for a bar that stays on the screen', () => {
+			const dialog = addBar( {
+				dialog: 'fixed',
+				scrollY: 600,
+				classes: '',
+			} );
+
+			reserveBarSpace( dialog );
+			releaseBarSpace( dialog );
+			expect( window.scrollBy ).not.toHaveBeenCalled();
+		} );
+
+		it( 'starts at the top of a body the theme positions', () => {
+			const dialog = addBar( { body: 'relative' } );
+
+			reserveBarSpace( dialog );
+			expect( dialog.style.insetBlockStart ).toBe( '0px' );
+			releaseBarSpace( dialog );
+		} );
+
+		it( 'keeps its place below the admin bar otherwise', () => {
+			const dialog = addBar();
+
+			reserveBarSpace( dialog );
+			expect( dialog.style.insetBlockStart ).toBe( '' );
+			releaseBarSpace( dialog );
+		} );
 	} );
 } );

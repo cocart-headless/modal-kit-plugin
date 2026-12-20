@@ -8,6 +8,22 @@
 
 const bars = new Map();
 
+// A scroll counts as finished after this long without moving (ms).
+const SETTLED = 100;
+
+let lastScroll = -Infinity;
+let waiting = 0;
+
+if ( typeof window !== 'undefined' ) {
+	window.addEventListener(
+		'scroll',
+		() => {
+			lastScroll = window.performance.now();
+		},
+		{ passive: true }
+	);
+}
+
 /**
  * Which edge a bar sits on: the one nearer its panel's middle. On phones a
  * top bar can move to the bottom (Settings → Display), so this is measured.
@@ -62,6 +78,56 @@ function update() {
 	}
 }
 
+/**
+ * Whether a bar sits on the page and scrolls away with it. One that has moved
+ * to the bottom of a phone's screen doesn't.
+ *
+ * @param {HTMLDialogElement} dialog Bar.
+ * @return {boolean} Scrolls.
+ */
+const scrolls = ( dialog ) =>
+	dialog.classList.contains( 'modal-kit--scrolls' ) &&
+	window.getComputedStyle( dialog ).position === 'absolute';
+
+/**
+ * Updates the room for a bar that scrolls with the page without moving what
+ * the visitor is reading: they may be further down, where it doesn't show.
+ * Moving the page stops a smooth scroll to a link part way, so this waits
+ * until the page is still.
+ */
+function updateInPlace() {
+	window.clearTimeout( waiting );
+	waiting = 0;
+
+	if ( window.performance.now() - lastScroll < SETTLED ) {
+		waiting = window.setTimeout( updateInPlace, SETTLED );
+		return;
+	}
+
+	const padding = () =>
+		parseFloat(
+			window.getComputedStyle( document.body ).paddingBlockStart
+		) || 0;
+	const before = padding();
+
+	update();
+
+	const moved = padding() - before;
+
+	if ( moved && window.scrollY > 0 ) {
+		window.scrollBy( { top: moved, behavior: 'instant' } );
+	}
+}
+
+/**
+ * Updates the room when a bar or the window changes size.
+ */
+function refresh() {
+	if ( ! waiting ) {
+		update();
+	}
+}
+
 let observer = null;
 
 /**
@@ -78,13 +144,24 @@ export function reserveBarSpace( dialog ) {
 
 	bars.set( dialog, panel );
 
+	const inPlace = scrolls( dialog );
+
+	// Where a theme positions the page's body, the bar's top is the body's,
+	// which is already below the admin bar.
+	if (
+		inPlace &&
+		window.getComputedStyle( document.body ).position !== 'static'
+	) {
+		dialog.style.insetBlockStart = '0px';
+	}
+
 	if ( ! observer && 'ResizeObserver' in window ) {
-		observer = new window.ResizeObserver( update );
-		window.addEventListener( 'resize', update );
+		observer = new window.ResizeObserver( refresh );
+		window.addEventListener( 'resize', refresh );
 	}
 
 	observer?.observe( panel );
-	update();
+	( inPlace ? updateInPlace : update )();
 }
 
 /**
@@ -101,5 +178,11 @@ export function releaseBarSpace( dialog ) {
 
 	observer?.unobserve( panel );
 	bars.delete( dialog );
-	update();
+
+	// A closed dialog has no position of its own to read.
+	( dialog.classList.contains( 'modal-kit--scrolls' ) &&
+		( ! dialog.classList.contains( 'is-mobile' ) ||
+			dialog.classList.contains( 'modal-kit--m-bar-top' ) )
+		? updateInPlace
+		: update )();
 }

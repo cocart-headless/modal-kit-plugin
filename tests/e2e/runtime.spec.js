@@ -376,6 +376,186 @@ test.describe( 'Runtime', () => {
 		await expect( link ).toBeFocused();
 	} );
 
+	for ( const [ name, mobileLayout, width, scrolls ] of [
+		[ 'on a wide screen', 'auto', 1280, true ],
+		[ 'not on a phone, where it moves to the bottom', 'auto', 390, false ],
+		[ 'on a phone when it stays at the top', 'same', 390, true ],
+	] ) {
+		test( `a top bar can scroll with the page: ${ name }`, async ( {
+			page,
+			requestUtils,
+		} ) => {
+			await createModal( requestUtils, {
+				slug: 'runtime',
+				attributes: {
+					modalLayout: 'bar',
+					position: 'top',
+					mobileLayout,
+					scrollWithPage: true,
+					animation: 'none',
+				},
+				meta: { triggers: [ { type: 'load', delay: 0 } ] },
+			} );
+			await page.setViewportSize( { width, height: 800 } );
+			await visit( page );
+			const panel = page.locator( '#modal-runtime > .modal-kit__panel' );
+			const top = () =>
+				panel.evaluate( ( el ) =>
+					Math.round( el.getBoundingClientRect().top )
+				);
+
+			await expect( panel ).toBeVisible();
+
+			// All of it shows, and the page makes room for it.
+			const { height, content, room } = await panel.evaluate(
+				( el ) => ( {
+					height: el.clientHeight,
+					content: el.scrollHeight,
+					room:
+						parseFloat(
+							window.getComputedStyle( el.ownerDocument.body )[
+								el.getBoundingClientRect().top < 400
+									? 'paddingTop'
+									: 'paddingBottom'
+							]
+						) || 0,
+				} )
+			);
+			expect( content ).toBeLessThanOrEqual( height + 1 );
+			expect( room ).toBeGreaterThanOrEqual( height );
+
+			const before = await top();
+			await page.evaluate( () => window.scrollTo( 0, 600 ) );
+			await expect
+				.poll( () => page.evaluate( () => window.scrollY ) )
+				.toBe( 600 );
+			expect( await top() ).toBe( scrolls ? before - 600 : before );
+		} );
+	}
+
+	test( 'a bar that scrolls with the page opens and closes without moving what is being read', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		await createModal( requestUtils, {
+			slug: 'runtime',
+			attributes: {
+				modalLayout: 'bar',
+				position: 'top',
+				scrollWithPage: true,
+				animation: 'none',
+			},
+			meta: { triggers: [ { type: 'load', delay: 2 } ] },
+		} );
+		await visit( page );
+		// The mark sits in the page, where the bar's room moves it.
+		await page.evaluate( () => {
+			const mark = document.createElement( 'p' );
+			mark.id = 'mark';
+			mark.textContent = 'Mark';
+			mark.style.marginBlock = '900px 2000px';
+			document.querySelector( '.wp-site-blocks' ).prepend( mark );
+			window.scrollTo( 0, 600 );
+		} );
+		const markTop = () =>
+			page
+				.locator( '#mark' )
+				.evaluate( ( el ) =>
+					Math.round( el.getBoundingClientRect().top )
+				);
+		const dialog = page.locator( '#modal-runtime' );
+		const before = await markTop();
+
+		await expect( dialog ).not.toHaveAttribute( 'open' );
+		await expect( dialog ).toHaveAttribute( 'open', '' );
+		expect( Math.abs( ( await markTop() ) - before ) ).toBeLessThan( 2 );
+
+		await dialog.evaluate( ( el ) => el.close() );
+		await expect( page.locator( 'html' ) ).not.toHaveClass(
+			/modal-kit-bar-top/
+		);
+		expect( Math.abs( ( await markTop() ) - before ) ).toBeLessThan( 2 );
+	} );
+
+	for ( const scrollWithPage of [ false, true ] ) {
+		test( `a bar opening part way does not stop a smooth scroll to a link (${
+			scrollWithPage ? 'scrolls with the page' : 'stays on the screen'
+		})`, async ( { page, requestUtils } ) => {
+			await createModal( requestUtils, {
+				slug: 'runtime',
+				attributes: {
+					modalLayout: 'bar',
+					position: 'top',
+					scrollWithPage,
+					animation: 'none',
+				},
+				meta: { triggers: [ { type: 'scroll', percent: 5 } ] },
+			} );
+			await visit( page );
+			const dialog = page.locator( '#modal-runtime' );
+
+			await page.evaluate( () => {
+				document.documentElement.style.scrollBehavior = 'smooth';
+				window.location.hash = 'workshops';
+			} );
+			await expect( dialog ).toHaveAttribute( 'open', '' );
+
+			// The section ends at the top of the screen (below the admin bar),
+			// or just below a bar that stays there.
+			const bar = await dialog
+				.locator( '> .modal-kit__panel' )
+				.evaluate( ( el ) => el.offsetHeight );
+			const adminBar = await page.evaluate(
+				() =>
+					parseFloat(
+						window.getComputedStyle( document.documentElement )
+							.scrollPaddingTop
+					) || 0
+			);
+			const target = adminBar + ( scrollWithPage ? 0 : bar );
+			await expect
+				.poll( () =>
+					page
+						.locator( '#workshops' )
+						.evaluate(
+							( el, y ) =>
+								Math.abs( el.getBoundingClientRect().top - y ),
+							target
+						)
+				)
+				.toBeLessThan( 3 );
+		} );
+	}
+
+	test( 'a bar that scrolls with the page sits right below the admin bar when the theme positions the body', async ( {
+		admin,
+		page,
+		requestUtils,
+	} ) => {
+		await createModal( requestUtils, {
+			slug: 'runtime',
+			attributes: {
+				modalLayout: 'bar',
+				position: 'top',
+				scrollWithPage: true,
+				animation: 'none',
+			},
+			meta: { triggers: [ { type: 'load', delay: 2 } ] },
+		} );
+		await admin.visitAdminPage( 'index.php' );
+		await page.goto( '/' );
+		await page.addStyleTag( { content: 'body { position: relative; }' } );
+
+		const panel = page.locator( '#modal-runtime > .modal-kit__panel' );
+		await expect( panel ).toBeVisible();
+
+		const [ bar, adminBar ] = await Promise.all( [
+			panel.boundingBox(),
+			page.locator( '#wpadminbar' ).boundingBox(),
+		] );
+		expect( Math.round( bar.y ) ).toBe( Math.round( adminBar.height ) );
+	} );
+
 	test( 'inline modals render in the content flow', async ( {
 		page,
 		requestUtils,

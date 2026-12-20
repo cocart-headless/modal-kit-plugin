@@ -119,6 +119,11 @@ export function resolve( attributes = {} ) {
 		size,
 		mobileLayout: choice,
 		mobile: mobileLayout( layout, position, choice ),
+		// Only a top bar has a place on the page to scroll away from.
+		scrolls:
+			layout === 'bar' &&
+			position === 'top' &&
+			!! attributes.scrollWithPage,
 		overlay: {
 			show: def.overlay && !! overlay.show,
 			color: String( overlay.color ?? '' ),
@@ -162,6 +167,10 @@ export function containerClasses( resolved ) {
 
 	if ( resolved.position ) {
 		classes.push( `modal-kit--pos-${ resolved.position }` );
+	}
+
+	if ( resolved.scrolls ) {
+		classes.push( 'modal-kit--scrolls' );
 	}
 
 	if ( resolved.overlay.show ) {

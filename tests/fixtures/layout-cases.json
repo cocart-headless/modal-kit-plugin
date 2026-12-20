@@ -98,6 +98,46 @@
 		"style": ""
 	},
 	{
+		"name": "top bar that scrolls with the page",
+		"attributes": { "modalLayout": "bar", "position": "top", "scrollWithPage": true },
+		"classes": [
+			"modal-kit",
+			"modal-kit--bar",
+			"modal-kit--size-m",
+			"modal-kit--m-bar-bottom",
+			"modal-kit--anim-fade-rise",
+			"modal-kit--pos-top",
+			"modal-kit--scrolls"
+		],
+		"style": ""
+	},
+	{
+		"name": "a bottom bar always stays on the screen",
+		"attributes": { "modalLayout": "bar", "position": "bottom", "scrollWithPage": true },
+		"classes": [
+			"modal-kit",
+			"modal-kit--bar",
+			"modal-kit--size-m",
+			"modal-kit--m-bar-bottom",
+			"modal-kit--anim-fade-rise",
+			"modal-kit--pos-bottom"
+		],
+		"style": ""
+	},
+	{
+		"name": "other layouts ignore scrolling with the page",
+		"attributes": { "modalLayout": "corner", "position": "top-right", "scrollWithPage": true },
+		"classes": [
+			"modal-kit",
+			"modal-kit--corner",
+			"modal-kit--size-m",
+			"modal-kit--m-toast",
+			"modal-kit--anim-fade-rise",
+			"modal-kit--pos-top-right"
+		],
+		"style": ""
+	},
+	{
 		"name": "centered switched to a sheet on mobile, overlay off",
 		"attributes": {
 			"modalLayout": "centered",

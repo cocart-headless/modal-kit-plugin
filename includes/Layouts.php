@@ -118,6 +118,8 @@ final class Layouts {
 			'size'         => $size,
 			'mobileLayout' => $mobile_choice,
 			'mobile'       => self::mobile( $layout, $position, $mobile_choice ),
+			// Only a top bar has a place on the page to scroll away from.
+			'scrolls'      => 'bar' === $layout && 'top' === $position && ! empty( $attributes['scrollWithPage'] ),
 			'overlay'      => array(
 				'show'        => $def['overlay'] && (bool) $overlay['show'],
 				'color'       => sanitize_key( (string) $overlay['color'] ),
@@ -188,6 +190,10 @@ final class Layouts {
 
 		if ( $resolved['position'] ) {
 			$classes[] = 'modal-kit--pos-' . $resolved['position'];
+		}
+
+		if ( ! empty( $resolved['scrolls'] ) ) {
+			$classes[] = 'modal-kit--scrolls';
 		}
 
 		if ( $resolved['overlay']['show'] ) {
