@@ -307,6 +307,42 @@ test.describe( 'Style picker', () => {
 		);
 	} );
 
+	test( 'a selected style shows its tick', async ( { admin, page } ) => {
+		for ( const screen of [ '', '&classic=1' ] ) {
+			await admin.visitAdminPage(
+				'edit.php',
+				`post_type=mk_modal&page=modal-kit-settings${ screen }#styles`
+			);
+			const box = page.getByRole( 'checkbox', { name: 'Select Harbor' } );
+			await box.check();
+
+			// The tick is centered on the box and drawn above it.
+			const tick = await box.evaluate( ( input ) => {
+				const svg = input.parentElement.querySelector( 'svg' );
+				const a = input.getBoundingClientRect();
+				const b = svg.getBoundingClientRect();
+				svg.style.pointerEvents = 'all';
+				const label = input.closest( '.components-checkbox-control' );
+				label.querySelector( 'label' ).style.pointerEvents = 'none';
+				const path = svg.querySelector( 'path' );
+				path.style.pointerEvents = 'all';
+				return {
+					x: Math.abs( a.x + a.width / 2 - b.x - b.width / 2 ),
+					y: Math.abs( a.y + a.height / 2 - b.y - b.height / 2 ),
+					onTop: svg.contains(
+						document.elementFromPoint(
+							a.x + a.width / 2,
+							a.y + a.height / 2
+						)
+					),
+				};
+			} );
+			expect( tick.x ).toBeLessThan( 1 );
+			expect( tick.y ).toBeLessThan( 1 );
+			expect( tick.onTop ).toBe( true );
+		}
+	} );
+
 	test( 'deleting a style in use asks which style its modals switch to', async ( {
 		admin,
 		page,
