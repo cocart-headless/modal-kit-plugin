@@ -149,7 +149,9 @@ test.describe( 'Admin accessibility', () => {
 		} );
 		await admin.visitAdminPage( ...DASHBOARD );
 		await expect(
-			page.getByRole( 'row', { name: /Autumn sale/ } )
+			page
+				.locator( '#modal-kit-panel-modals' )
+				.getByRole( 'row', { name: /Autumn sale/ } )
 		).toBeVisible();
 		await expect(
 			page.locator( '.modal-kit-tiles.is-loading' )
