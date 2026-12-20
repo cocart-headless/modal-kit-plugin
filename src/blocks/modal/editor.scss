@@ -11,6 +11,17 @@
 @use "../../components/style-options/style" as style-options;
 @use "../../components/style-picker/style" as style-picker;
 
+// On a colored or dark background (the selected List View row, a pressed
+// button, the drag label), the whole block icon is one color.
+.block-editor-list-view-leaf.is-selected,
+.components-button.is-pressed,
+.block-editor-block-draggable-chip {
+
+	.modal-kit-mark__center {
+		fill: currentcolor;
+	}
+}
+
 .modal-kit-stage {
 
 	// The modal is the whole document; the title lives in the top bar.

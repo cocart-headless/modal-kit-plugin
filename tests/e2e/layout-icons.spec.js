@@ -173,6 +173,37 @@ test.describe( 'Layout icons', () => {
 		await expect( toggle ).toContainText( 'Corner' );
 	} );
 
+	test( 'the Modal block has the Modal Kit mark as its icon', async ( {
+		admin,
+		editor,
+		page,
+	} ) => {
+		await newBlankModal( admin, page, { title: 'Mark' } );
+		const canvas = page.frameLocator( 'iframe[name="editor-canvas"]' );
+		await editor.selectBlocks(
+			canvas.locator( '.modal-kit.is-editor-preview' )
+		);
+		await expect(
+			page
+				.getByRole( 'toolbar', { name: 'Block tools' } )
+				.locator( '.modal-kit-mark' )
+		).toBeVisible();
+
+		await page
+			.getByRole( 'region', { name: 'Editor top bar' } )
+			.getByRole( 'button', { name: 'Document Overview' } )
+			.click();
+		const row = page.locator( '.block-editor-list-view-leaf.is-selected' );
+		const center = row.locator( '.modal-kit-mark__center' );
+		await expect( center ).toBeVisible();
+
+		// One color with the row's text, so it shows on the selected row.
+		const color = await row
+			.locator( '.modal-kit-mark' )
+			.evaluate( ( svg ) => window.getComputedStyle( svg ).color );
+		await expect( center ).toHaveCSS( 'fill', color );
+	} );
+
 	test.describe( 'stay sharp', () => {
 		for ( const scale of [ 1, 2 ] ) {
 			test.describe( `at ${ scale * 100 }%`, () => {

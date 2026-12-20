@@ -13,8 +13,10 @@ import { InnerBlocks } from '@wordpress/block-editor';
 import './style.scss';
 import Edit from './edit';
 import metadata from './block.json';
+import mark from '../../icons/mark';
 
 registerBlockType( metadata.name, {
+	icon: mark,
 	edit: Edit,
 	// Dynamic block: PHP renders the dialog, but inner blocks still need saving.
 	save: () => <InnerBlocks.Content />,
