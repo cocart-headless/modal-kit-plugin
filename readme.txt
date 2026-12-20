@@ -150,10 +150,14 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 * New: Settings → Dashboard for usage counts, problem checks, milestones, guides and the WordPress Dashboard widget.
 * New: Settings → Access to choose which roles can view results, edit, publish, pause and change settings.
 * New: Mobile layouts for every Modal Kit admin screen.
+* New: Scroll with the page, a setting for top bars: the bar scrolls away with the page instead of staying on the screen.
 * Improved: Settings page rebuilt, with search, a save bar, a live preview and clearer layout icons. Every setting is kept.
 * Improved: Loading states that keep the page steady while numbers load.
 * Improved: Settings → Display: the layout sizes are easier to read, and the preview stays in view while you scroll.
 * Improved: Settings → Updates opens with a card that says whether Modal Kit is up to date and when it last checked.
+* Improved: The Modal block has the Modal Kit mark as its icon, so it is easier to spot in the editor.
+* Fix: A style's custom accent, its button color, takes any theme color, as the overlay does. Colors a theme writes as a variable, a name or a mix were ignored.
+* Fix: Settings → Styles: a selected style's checkbox shows its tick.
 * Privacy: Usage counts store no personal data and set no cookies. They can be turned off in Settings → Dashboard.
 
 = 1.0.3 - 2026-12-12 =
