@@ -160,9 +160,12 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 * Improved: The Modal block has the Modal Kit mark as its icon, so it is easier to spot in the editor.
 * Improved: The Modal block's Styles tab picks a style from a menu instead of a wall of tiles, with filters for theme styles, Modal Kit styles and your own. Hovering or arrowing through it still previews each style.
 * Improved: The Accent and Fonts choices have a line between each option, like the block editor's Color panel.
+* Privacy: Usage counts store no personal data and set no cookies. They can be turned off in Settings → Dashboard.
+
+= 1.0.4 - 2026-12-21 =
 * Fix: A style's custom accent, its button color, takes any theme color, as the overlay does. Colors a theme writes as a variable, a name or a mix were ignored.
 * Fix: Settings → Styles: a selected style's checkbox shows its tick.
-* Privacy: Usage counts store no personal data and set no cookies. They can be turned off in Settings → Dashboard.
+* Fix: In the video lightbox, captions, links, buttons and the Close label use the style's dark colors, so they can be read on the dark backdrop in every built-in style.
 
 = 1.0.3 - 2026-12-12 =
 * Fix: With Modal Kit Pro active, opening the editor on a template (such as the video block's "Turn it into a modal") no longer stops with an error.

@@ -31,14 +31,17 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - The Modal block's Styles tab picks a style from a menu instead of a wall of tiles, with filters for theme styles, Modal Kit styles and your own. Hovering or arrowing through it still previews each style.
 - The Accent and Fonts choices have a line between each option, like the block editor's Color panel.
 
+### Privacy
+
+- Usage counts store no personal data and set no cookies. They can be turned off in Settings → Dashboard.
+
+## 1.0.4 - 2026-12-21
+
 ### Fixed
 
 - A style's custom accent, its button color, takes any theme color, as the overlay does. Colors a theme writes as a variable, a name or a mix were ignored.
 - Settings → Styles: a selected style's checkbox shows its tick.
-
-### Privacy
-
-- Usage counts store no personal data and set no cookies. They can be turned off in Settings → Dashboard.
+- In the video lightbox, captions, links, buttons and the Close label use the style's dark colors, so they can be read on the dark backdrop in every built-in style.
 
 ## 1.0.3 - 2026-12-12
 

@@ -64,8 +64,9 @@ $beat-theme: ":not(#mk-id)";
 	--wp--style--block-gap: var(--mk-space-3);
 }
 
-// Full-screen and bars use the style's dark trio.
-.mk-style:is(.modal-kit--full, .modal-kit--bar) {
+// Full-screen, bars and the video lightbox, whose text sits on its dark
+// backdrop, use the style's dark trio.
+.mk-style:is(.modal-kit--full, .modal-kit--bar, .modal-kit--video) {
 	--mk-surface: var(--mk-full-bg);
 	--mk-ink: var(--mk-full-ink);
 	--mk-accent: var(--mk-full-accent);
@@ -530,7 +531,7 @@ $stacked-blocks: "h1, h2, h3, h4, h5, h6, p, .wp-block-list, .wp-block-quote, .w
 	gap: var(--mk-space-2);
 }
 
-.mk-style:is(.modal-kit--full, .modal-kit--bar) {
+.mk-style:is(.modal-kit--full, .modal-kit--bar, .modal-kit--video) {
 	--mk-button-strong: color-mix(in srgb, var(--mk-full-button) 85%, var(--mk-full-bg));
 }
 
