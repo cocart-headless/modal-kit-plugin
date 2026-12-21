@@ -30,6 +30,7 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - The Modal block has the Modal Kit mark as its icon, so it is easier to spot in the editor.
 - The Modal block's Styles tab picks a style from a menu instead of a wall of tiles, with filters for theme styles, Modal Kit styles and your own. Hovering or arrowing through it still previews each style.
 - The Accent and Fonts choices have a line between each option, like the block editor's Color panel.
+- Modal Kit's own styles use one spacing scale: the padding, widths, gaps and the close button's place are the same for each kind of modal. Split modals are wider, so their text has more room, and videos fill their panel with the close button just above. Styles that follow your theme don't change.
 
 ### Privacy
 
@@ -42,6 +43,7 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - A style's custom accent, its button color, takes any theme color, as the overlay does. Colors a theme writes as a variable, a name or a mix were ignored.
 - Settings → Styles: a selected style's checkbox shows its tick.
 - In the video lightbox, captions, links, buttons and the Close label use the style's dark colors, so they can be read on the dark backdrop in every built-in style.
+- In Modal Kit's own styles, blocks inside groups, columns and steps use the style's spacing instead of the theme's, so text is spaced the same in every layout.
 
 ## 1.0.3 - 2026-12-12
 
