@@ -295,7 +295,11 @@ test.describe( 'Fixed styles', () => {
 			sidebar.getByRole( 'radiogroup', { name: 'Accent' } )
 		).toHaveCount( 0 );
 
-		await sidebar.getByRole( 'radio', { name: 'Night' } ).click();
+		await sidebar.getByRole( 'button', { name: /^Style: / } ).click();
+		await page
+			.getByRole( 'radiogroup', { name: 'Style' } )
+			.getByRole( 'radio', { name: 'Night' } )
+			.click();
 		await expect( container ).toHaveClass( /mk-style-night/ );
 
 		const accent = sidebar.getByRole( 'radiogroup', { name: 'Accent' } );
