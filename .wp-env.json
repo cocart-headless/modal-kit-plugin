@@ -19,9 +19,11 @@
 	},
 	"config": {
 		"WP_DEBUG": true,
+		"WP_MEMORY_LIMIT": "512M",
+		"WP_MAX_MEMORY_LIMIT": "512M",
 		"SCRIPT_DEBUG": false
 	},
 	"lifecycleScripts": {
-		"afterStart": "npx @wordpress/env@12 run cli wp plugin activate modal-kit && npx @wordpress/env@12 run cli wp plugin deactivate woocommerce simply-static"
+		"afterStart": "npx @wordpress/env@12 run cli wp plugin activate modal-kit && npx @wordpress/env@12 run cli wp plugin deactivate woocommerce simply-static && npx @wordpress/env@12 run cli wp theme activate twentytwentyfive"
 	}
 }

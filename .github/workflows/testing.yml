@@ -74,6 +74,8 @@ jobs:
       - run: mkdir -p artifacts/static-export
       # Docker is native on GitHub runners; locally the suite runs against Laragon.
       - run: npx @wordpress/env@12 start
+      # The suite expects Twenty Twenty-Five with WooCommerce off (afterStart).
+      - run: npx @wordpress/env@12 run cli wp theme list --status=active --field=name && npx @wordpress/env@12 run cli wp plugin list --status=active --field=name
       - run: npx wp-scripts test-playwright
       - uses: actions/upload-artifact@v4
         if: failure()
