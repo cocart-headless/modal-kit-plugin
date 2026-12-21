@@ -145,11 +145,21 @@
 }
 
 // Settings → Styles.
+// As wide as the table, so the search lines up with its edge.
 .modal-kit-styles__bar {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 12px;
 	align-items: center;
 	margin: 16px 0;
+	max-width: 960px;
+}
+
+// The search sits at the end of the bar, on the right.
+.modal-kit-styles__search {
+	width: 240px;
+	max-width: 100%;
+	margin-inline-start: auto;
 }
 
 .modal-kit-styles__table {

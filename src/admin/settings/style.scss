@@ -547,6 +547,13 @@ $phone: 781px;
 	margin: 8px 0 16px;
 }
 
+// The search sits at the end of the bar, on the right.
+.modal-kit-styles__search {
+	width: 240px;
+	max-width: 100%;
+	margin-inline-start: auto;
+}
+
 .modal-kit-styles__table {
 
 	.check-column.check-column {

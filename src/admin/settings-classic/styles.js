@@ -14,6 +14,7 @@ import {
 	CheckboxControl,
 	Modal,
 	Notice,
+	SearchControl,
 	SelectControl,
 	Spinner,
 	TextControl,
@@ -60,6 +61,7 @@ export default function Styles( { notify } ) {
 	const [ deleting, setDeleting ] = useState( null );
 	const [ editing, setEditing ] = useState( null );
 	const [ error, setError ] = useState( '' );
+	const [ query, setQuery ] = useState( '' );
 	const settings = window.modalKitSettings ?? {};
 	const [ note, setNote ] = useState( () =>
 		( settings.proListings ?? [] ).find(
@@ -126,6 +128,11 @@ export default function Styles( { notify } ) {
 
 		window.location.assign( url.toString() );
 	};
+
+	const needle = query.trim().toLowerCase();
+	const shown = styles.filter( ( item ) =>
+		item.label.toLowerCase().includes( needle )
+	);
 
 	const first = styles.find( ( style ) => style.slug === selected[ 0 ] );
 
@@ -245,6 +252,14 @@ export default function Styles( { notify } ) {
 						</Button>
 					</>
 				) }
+				<SearchControl
+					__nextHasNoMarginBottom
+					className="modal-kit-styles__search"
+					label={ __( 'Search styles', 'modal-kit' ) }
+					placeholder={ __( 'Style name…', 'modal-kit' ) }
+					value={ query }
+					onChange={ setQuery }
+				/>
 			</div>
 
 			<table className="widefat striped modal-kit-styles__table">
@@ -266,7 +281,7 @@ export default function Styles( { notify } ) {
 					</tr>
 				</thead>
 				<tbody>
-					{ styles.map( ( item ) => (
+					{ shown.map( ( item ) => (
 						<tr key={ item.slug }>
 							<td className="check-column">
 								<CheckboxControl
@@ -430,6 +445,17 @@ export default function Styles( { notify } ) {
 							</td>
 						</tr>
 					) ) }
+					{ shown.length === 0 && (
+						<tr>
+							<td colSpan={ 5 }>
+								{ sprintf(
+									/* translators: %s: search text. */
+									__( 'No styles match “%s”.', 'modal-kit' ),
+									query.trim()
+								) }
+							</td>
+						</tr>
+					) }
 				</tbody>
 			</table>
 

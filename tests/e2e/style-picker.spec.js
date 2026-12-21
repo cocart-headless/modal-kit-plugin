@@ -358,6 +358,37 @@ test.describe( 'Style picker', () => {
 		}
 	} );
 
+	test( 'the search in Settings finds styles by name', async ( {
+		admin,
+		page,
+	} ) => {
+		for ( const screen of [ '', '&classic=1' ] ) {
+			await admin.visitAdminPage(
+				'edit.php',
+				`post_type=mk_modal&page=modal-kit-settings${ screen }#styles`
+			);
+			const search = page.getByRole( 'searchbox', {
+				name: 'Search styles',
+			} );
+			const names = page.locator(
+				'.modal-kit-styles__table tbody th[scope="row"] b'
+			);
+
+			// Night's description says "amber", which isn't its name.
+			await search.fill( 'BE' );
+			await expect( names ).toHaveText( [ 'Bee-eater' ] );
+
+			await search.fill( 'neon' );
+			await expect( names ).toHaveCount( 0 );
+			await expect(
+				page.getByText( 'No styles match “neon”.' )
+			).toBeVisible();
+
+			await search.fill( '' );
+			await expect( names ).toHaveCount( 8 );
+		}
+	} );
+
 	test( 'deleting a style in use asks which style its modals switch to', async ( {
 		admin,
 		page,
