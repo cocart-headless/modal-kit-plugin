@@ -23,7 +23,7 @@ Requires WordPress 6.8+ and PHP 7.4+.
 ## What you get
 
 - **Nine layouts.** Centered dialog, slide-in corner, top or bottom bar, full-screen takeover, side drawer, split image and content, bottom sheet, inline panel and video lightbox. Each one adapts to phones by itself.
-- **Six styles.** Native, Soft and Editorial follow your theme. Fieldnote, Harbor and Night bring their own look, which stays the same in any theme.
+- **Eleven styles.** Native, Soft and Editorial follow your theme. Fieldnote, Harbor, Night, Alpine, Bee-eater, Koi, Moonlake and Premiere bring their own look, which stays the same in any theme.
 - **Opens when you want.** From any link or button, after a delay, at a scroll depth, when a visitor is about to leave, after time on the site, after inactivity, or when a block scrolls into view.
 - **Polite by default.** Choose the pages, how often a modal shows, which devices and dates, and how many automatic modals a page can show.
 - **Private.** No cookies and nothing personal. What a visitor has already seen stays in their own browser.

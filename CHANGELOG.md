@@ -18,6 +18,8 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - Settings → Access to choose which roles can view results, edit, publish, pause and change settings.
 - Mobile layouts for every Modal Kit admin screen.
 - Scroll with the page, a setting for top bars: the bar scrolls away with the page instead of staying on the screen.
+- Five new styles with their own look: Alpine, Bee-eater, Koi, Moonlake and Premiere.
+- Settings → Styles has a search field, to find a style by name.
 
 ### Changed
 
@@ -26,6 +28,8 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - Settings → Display: the layout sizes are easier to read, and the preview stays in view while you scroll.
 - Settings → Updates opens with a card that says whether Modal Kit is up to date and when it last checked.
 - The Modal block has the Modal Kit mark as its icon, so it is easier to spot in the editor.
+- The Modal block's Styles tab picks a style from a menu instead of a wall of tiles, with filters for theme styles, Modal Kit styles and your own. Hovering or arrowing through it still previews each style.
+- The Accent and Fonts choices have a line between each option, like the block editor's Color panel.
 
 ### Fixed
 

@@ -20,11 +20,11 @@ Every feature described here is free to use, with nothing locked or time-limited
 
 Centered dialog, slide-in corner, top or bottom bar, full-screen takeover, side drawer, split image and content, bottom sheet, inline panel and video lightbox. Each layout has a mobile behavior built in: split layouts become bottom sheets, corner slide-ins become full-width toasts, bars move to the bottom within thumb reach.
 
-= Six styles =
+= Eleven styles =
 
-Native, Soft and Editorial follow your theme's colors, fonts and radius. When a theme's presets are thin, Fieldnote, Harbor and Night bring their own colors, type, spacing and radius, and look the same in any theme. Their accent can follow your theme's primary color or any color you pick (with a warning if it's hard to read), and they can use your theme's fonts instead of their own. Their fonts are bundled with the plugin and load only on pages that show one of these modals.
+Native, Soft and Editorial follow your theme's colors, fonts and radius. When a theme's presets are thin, Fieldnote, Harbor, Night, Alpine, Bee-eater, Koi, Moonlake and Premiere bring their own colors, type, spacing and radius, and look the same in any theme. Their accent can follow your theme's primary color or any color you pick (with a warning if it's hard to read), and they can use your theme's fonts instead of their own. Their fonts are bundled with the plugin and load only on pages that show one of these modals.
 
-Pick a style from tiles in the block's Styles tab, previewed as you hover or use the arrow keys. Import, export, duplicate and delete styles in Settings → Styles; an imported style is checked first, and text that may be hard to read is pointed out.
+Pick a style from a menu in the block's Styles tab, previewed as you hover or use the arrow keys. Import, export, duplicate and delete styles in Settings → Styles; an imported style is checked first, and text that may be hard to read is pointed out.
 
 = Opens when you want =
 
@@ -74,7 +74,7 @@ The JavaScript and CSS in `build/` are compiled with @wordpress/scripts from the
 
 == Credits ==
 
-The Fieldnote, Harbor and Night styles use Instrument Sans and Instrument Serif (Copyright 2022 The Instrument Sans and Instrument Serif Project Authors) and IBM Plex Mono (Copyright 2017 IBM Corp.), all under the SIL Open Font License 1.1. The fonts and their licenses are in `assets/fonts`; they are served from your site, never from a font service.
+The fixed styles use Instrument Sans and Instrument Serif (Copyright 2022 The Instrument Sans and Instrument Serif Project Authors) and IBM Plex Mono (Copyright 2017 IBM Corp.), all under the SIL Open Font License 1.1. The fonts and their licenses are in `assets/fonts`; they are served from your site, never from a font service.
 
 == Installation ==
 
@@ -151,11 +151,15 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 * New: Settings → Access to choose which roles can view results, edit, publish, pause and change settings.
 * New: Mobile layouts for every Modal Kit admin screen.
 * New: Scroll with the page, a setting for top bars: the bar scrolls away with the page instead of staying on the screen.
+* New: Five new styles with their own look: Alpine, Bee-eater, Koi, Moonlake and Premiere.
+* New: Settings → Styles has a search field, to find a style by name.
 * Improved: Settings page rebuilt, with search, a save bar, a live preview and clearer layout icons. Every setting is kept.
 * Improved: Loading states that keep the page steady while numbers load.
 * Improved: Settings → Display: the layout sizes are easier to read, and the preview stays in view while you scroll.
 * Improved: Settings → Updates opens with a card that says whether Modal Kit is up to date and when it last checked.
 * Improved: The Modal block has the Modal Kit mark as its icon, so it is easier to spot in the editor.
+* Improved: The Modal block's Styles tab picks a style from a menu instead of a wall of tiles, with filters for theme styles, Modal Kit styles and your own. Hovering or arrowing through it still previews each style.
+* Improved: The Accent and Fonts choices have a line between each option, like the block editor's Color panel.
 * Fix: A style's custom accent, its button color, takes any theme color, as the overlay does. Colors a theme writes as a variable, a name or a mix were ignored.
 * Fix: Settings → Styles: a selected style's checkbox shows its tick.
 * Privacy: Usage counts store no personal data and set no cookies. They can be turned off in Settings → Dashboard.
