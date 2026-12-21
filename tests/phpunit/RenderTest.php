@@ -53,6 +53,25 @@ class RenderTest extends WP_UnitTestCase {
 		$this->assertTrue( $context['modal'] );
 	}
 
+	public function test_blocks_with_their_own_gap_are_marked() {
+		$group = static function ( $style, $name ) {
+			return '<!-- wp:group {' . $style . '"layout":{"type":"flex","orientation":"vertical"}} --><div class="wp-block-group ' . $name . '"><!-- wp:paragraph --><p>Text</p><!-- /wp:paragraph --></div><!-- /wp:group -->';
+		};
+		$html  = Render::dialog(
+			$this->modal(
+				array(),
+				$group( '', 'plain' ) . $group( '"style":{"spacing":{"blockGap":"0"}},', 'own' )
+			)
+		);
+
+		$processor = new WP_HTML_Tag_Processor( $html );
+		$this->assertTrue( $processor->next_tag( array( 'class_name' => 'plain' ) ) );
+		$this->assertFalse( $processor->has_class( 'mk-own-gap' ) );
+		$this->assertTrue( $processor->next_tag( array( 'class_name' => 'own' ) ) );
+		$this->assertTrue( $processor->has_class( 'mk-own-gap' ) );
+		$this->assertFalse( has_filter( 'render_block', array( Render::class, 'mark_gap' ) ) );
+	}
+
 	public function test_add_ons_can_change_the_modal_block_before_it_renders() {
 		$filter = static function ( $block ) {
 			if ( 'modal-kit/modal' === $block['blockName'] ) {

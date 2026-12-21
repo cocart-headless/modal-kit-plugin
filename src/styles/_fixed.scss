@@ -99,13 +99,13 @@ $beat-theme: ":not(#mk-id)";
 
 // Stack gap, in the panel and in everything stacked inside it (groups,
 // columns, covers and steps), where the theme's own gap would otherwise apply.
-// A gap set on the block (a wp-container class) wins.
+// A gap set on the block (`mk-own-gap`, from Render::mark_gap()) wins.
 $inner-stacks: ":is(.wp-block-group, .wp-block-column, .wp-block-cover__inner-container, .modal-kit__step):is(.is-layout-flow, .is-layout-constrained)";
 
 .mk-style > .modal-kit__panel,
 .mk-style > .modal-kit__panel #{$inner-stacks} {
 
-	&:not([class*="wp-container-"]) {
+	&:not(.mk-own-gap) {
 
 		> * {
 			margin-block: 0;
@@ -121,6 +121,18 @@ $inner-stacks: ":is(.wp-block-group, .wp-block-column, .wp-block-cover__inner-co
 		> * + .wp-block-buttons {
 			margin-block-start: calc(var(--mk-space-3) + var(--mk-space-2));
 		}
+	}
+}
+
+// Rows, vertical stacks, grids and forms get the same gap, and columns more.
+.mk-style > .modal-kit__panel {
+
+	:is(.wp-block-group, .modal-kit-form):is(.is-layout-flex, .is-layout-grid):not(.mk-own-gap) {
+		gap: var(--mk-space-3);
+	}
+
+	.wp-block-columns:not(.mk-own-gap) {
+		gap: var(--mk-space-5);
 	}
 }
 
@@ -217,8 +229,8 @@ $wrapped-blocks: "h1, h2, h3, h4, h5, h6, p, .wp-block-list li, .wp-block-quote,
 $stacked-blocks: "h1, h2, h3, h4, h5, h6, p, .wp-block-list, .wp-block-quote, .wp-block-table, .wp-block-details, .wp-block-separator, .wp-block-search, .wp-block-code";
 
 // The stack gap again, for the blocks themes give their own margins.
-.mk-style#{$beat-theme} > .modal-kit__panel:not([class*="wp-container-"]),
-.mk-style#{$beat-theme} > .modal-kit__panel #{$inner-stacks}:not([class*="wp-container-"]) {
+.mk-style#{$beat-theme} > .modal-kit__panel:not(.mk-own-gap),
+.mk-style#{$beat-theme} > .modal-kit__panel #{$inner-stacks}:not(.mk-own-gap) {
 
 	> :where(#{$stacked-blocks}) {
 		margin-block: 0;
@@ -513,7 +525,7 @@ $stacked-blocks: "h1, h2, h3, h4, h5, h6, p, .wp-block-list, .wp-block-quote, .w
 }
 
 // Action gap between buttons (a gap set on the block wins).
-.mk-style#{$beat-theme} > .modal-kit__panel .wp-block-buttons:not([class*="wp-container-"]) {
+.mk-style#{$beat-theme} > .modal-kit__panel .wp-block-buttons:not(.mk-own-gap) {
 	gap: var(--mk-space-2);
 }
 
