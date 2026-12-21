@@ -124,7 +124,7 @@ test.describe( 'Style spacing', () => {
 			corner: { width: 360, padding: [ 48, 24, 24 ], close: [ 4, 4 ] },
 			split: { width: 720, padding: [ 48, 0, 48 ], close: [ 4, 4 ] },
 			full: { width: 1280, padding: [ 64, 32, 64 ], close: [ 16, 16 ] },
-			bar: { width: 1280, padding: [ 16, 64, 16 ], close: [ null, 8 ] },
+			bar: { width: 1280, padding: [ 16, 48, 16 ], close: [ null, 4 ] },
 		};
 		await page.setViewportSize( { width: 1280, height: 800 } );
 

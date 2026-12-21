@@ -204,30 +204,32 @@ $beat-theme: ":not(#mk-id)";
 	padding: var(--mk-space-8) var(--mk-panel-padding);
 }
 
-// Bars: the same room on both sides, so the row is centred on the page.
+// Bars: the same room on both sides, so the row is centred on the page, and
+// just enough for the close button, which keeps long bars on one row.
 .mk-style.modal-kit--bar > .modal-kit__panel {
-	gap: var(--mk-space-2) var(--mk-space-5);
+	gap: var(--mk-space-2) var(--mk-space-4);
 	padding-block: var(--mk-space-4);
-	padding-inline: var(--mk-space-8);
+	padding-inline: var(--mk-space-7);
 
 	> .modal-kit__close {
 		inset-block-start: 50%;
-		inset-inline-end: var(--mk-space-2);
+		inset-inline-end: var(--mk-space-1);
 	}
 }
 
 .mk-style.is-mobile.modal-kit--bar > .modal-kit__panel {
 	padding-block: var(--mk-space-3);
-	padding-inline: var(--mk-space-4) var(--mk-space-8);
+	padding-inline: var(--mk-space-4) var(--mk-space-7);
 }
 
 // Video: the player and its text fill the panel, so the close button is 8px
-// above the player's corner. The height keeps room for text and a button.
+// above the player's corner. The height keeps room for a few lines and a
+// button.
 .mk-style.modal-kit--video {
 	--modal-kit-content: 100%;
 
 	> .modal-kit__panel {
-		width: min(100% - 2 * var(--modal-kit-gutter), 960px, (100dvh - 256px) * var(--modal-kit-video-ratio));
+		width: min(100% - 2 * var(--modal-kit-gutter), 960px, (100dvh - 304px) * var(--modal-kit-video-ratio));
 		padding: calc(44px + var(--mk-space-2)) 0 var(--mk-space-4);
 
 		> .modal-kit__close {
