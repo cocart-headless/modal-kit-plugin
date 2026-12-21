@@ -62,7 +62,12 @@ function wp( args ) {
 		);
 	}
 
-	return result.stdout.trim();
+	// wp-env adds its own status lines (ℹ Starting…, ✔ Ran…) to the output.
+	return result.stdout
+		.split( '\n' )
+		.filter( ( line ) => ! /^\s*[ℹ✔✖]/.test( line ) )
+		.join( '\n' )
+		.trim();
 }
 
 const sleep = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
@@ -144,8 +149,11 @@ async function exportSite( paths ) {
 		'echo Simply_Static\\Plugin::instance()->run_static_export() ? "started" : "blocked";',
 	] );
 
-	if ( started !== 'started' ) {
-		throw new Error( 'Simply Static did not start the export.' );
+	// The answer is the last line: PHP notices can come before it.
+	if ( started.split( '\n' ).pop().trim() !== 'started' ) {
+		throw new Error(
+			`Simply Static did not start the export:\n${ started }`
+		);
 	}
 
 	const deadline = Date.now() + 10 * 60 * 1000;
