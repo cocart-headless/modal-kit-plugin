@@ -31,6 +31,7 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - The Modal block's Styles tab picks a style from a menu instead of a wall of tiles, with filters for theme styles, Modal Kit styles and your own. Hovering or arrowing through it still previews each style.
 - The Accent and Fonts choices have a line between each option, like the block editor's Color panel.
 - Modal Kit's own styles use one spacing scale: the padding, widths, gaps and the close button's place are the same for each kind of modal. Split modals are wider, so their text has more room, and videos fill their panel with the close button just above. Styles that follow your theme don't change.
+- A Video block with no video yet shows an outlined frame with a play mark, instead of empty space.
 
 ### Privacy
 

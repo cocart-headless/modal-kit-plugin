@@ -161,6 +161,7 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 * Improved: The Modal block's Styles tab picks a style from a menu instead of a wall of tiles, with filters for theme styles, Modal Kit styles and your own. Hovering or arrowing through it still previews each style.
 * Improved: The Accent and Fonts choices have a line between each option, like the block editor's Color panel.
 * Improved: Modal Kit's own styles use one spacing scale: the padding, widths, gaps and the close button's place are the same for each kind of modal. Split modals are wider, so their text has more room, and videos fill their panel with the close button just above. Styles that follow your theme don't change.
+* Improved: A Video block with no video yet shows an outlined frame with a play mark, instead of empty space.
 * Privacy: Usage counts store no personal data and set no cookies. They can be turned off in Settings → Dashboard.
 
 = 1.0.4 - 2026-12-21 =

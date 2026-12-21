@@ -615,6 +615,29 @@ dialog.modal-kit:not([open]) {
 	}
 }
 
+// A Video block with no video yet prints an empty figure: an outlined frame
+// with a play mark holds its place, in the modal's text color.
+.modal-kit .wp-block-video:empty {
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 100%;
+	aspect-ratio: var(--modal-kit-video-ratio, 16 / 9);
+	border: 2px dashed color-mix(in srgb, currentcolor 45%, transparent);
+	border-radius: 8px;
+	background: color-mix(in srgb, currentcolor 6%, transparent);
+
+	&::before {
+		content: "";
+		width: 0;
+		height: 0;
+		margin-inline-start: 8px;
+		border-block: 20px solid transparent;
+		border-inline-start: 32px solid currentcolor;
+		opacity: 0.6;
+	}
+}
+
 .is-mobile.modal-kit--m-video > .modal-kit__panel {
 	display: flex;
 	flex-direction: column;

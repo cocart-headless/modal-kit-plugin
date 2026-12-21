@@ -210,6 +210,28 @@ ${ TEXT }`,
 		expect( button.y + button.height ).toBeLessThan( 800 );
 	} );
 
+	test( 'an empty video block holds its place', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		for ( const style of [ '', 'is-style-harbor' ] ) {
+			const slug = `empty-video-${ style || 'theme' }`;
+			await createModal( requestUtils, {
+				slug,
+				attributes: { modalLayout: 'video', className: style },
+				inner: `<!-- wp:video -->
+<figure class="wp-block-video"></figure>
+<!-- /wp:video -->`,
+			} );
+			await page.goto( `/?modal=${ slug }` );
+			const frame = page.locator( `#modal-${ slug } .wp-block-video` );
+			await expect( frame ).toBeVisible();
+			await expect( frame ).toHaveCSS( 'border-top-style', 'dashed' );
+			const box = await frame.boundingBox();
+			expect( box.width / box.height ).toBeCloseTo( 16 / 9, 1 );
+		}
+	} );
+
 	test( 'styles that follow the theme keep its gap', async ( { page } ) => {
 		await page.goto( '/?modal=gap-theme' );
 		const dialog = page.locator( '#modal-gap-theme' );
