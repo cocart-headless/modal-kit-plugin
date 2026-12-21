@@ -149,11 +149,12 @@ test.describe( 'Layouts', () => {
 		} );
 
 		await sidebar.getByRole( 'tab', { name: 'Styles' } ).click();
+		await sidebar.getByRole( 'button', { name: /^Style: / } ).click();
 		await expect(
-			sidebar.getByRole( 'radio', { name: 'Soft' } )
+			page.getByRole( 'radio', { name: 'Soft' } )
 		).toBeVisible();
 		await expect(
-			sidebar.getByRole( 'radio', { name: 'Editorial' } )
+			page.getByRole( 'radio', { name: 'Editorial' } )
 		).toBeVisible();
 	} );
 

@@ -485,7 +485,7 @@ export default function Inspector( {
 						}
 						onChange={ target.onChange }
 					/>
-					{ /* Accent and Fonts below the tiles. */ }
+					{ /* Accent and Fonts below the style. */ }
 					{ targetSlug && (
 						<StyleOptions
 							styleSlug={ targetSlug }

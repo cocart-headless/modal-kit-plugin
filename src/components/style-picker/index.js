@@ -1,27 +1,32 @@
 /**
  * The style picker, in the Modal block's Styles tab.
  *
- * Every style is a tile drawn from its own tokens, grouped into "Follows your
- * theme", "{Modal Kit} styles" and "Your styles". The tiles are one radio
- * group with a roving tabindex: hovering or arrowing previews a style on the
- * canvas without saving, click, Enter or Space applies it (one undo step),
- * and mouse-out or Esc reverts. With seven or more styles a search shows;
- * results become list rows with the match marked. The ⋮ menu imports,
- * exports, duplicates and links to Settings → Styles. Styles: _style.scss.
+ * A button showing the applied style opens a menu of every style, each a row
+ * with a small tile drawn from its own tokens, grouped into "Follows your
+ * theme", "{Modal Kit} styles" and "Your styles", with a filter for each
+ * group. The rows are one radio group with a roving tabindex: hovering or
+ * arrowing previews a style on the canvas without saving, click, Enter or
+ * Space applies it (one undo step) and closes the menu, and mouse-out or Esc
+ * reverts. With seven or more styles a search shows, with the match marked.
+ * The ⋮ menu imports, exports, duplicates and links to Settings → Styles.
+ * Styles: _style.scss.
  */
 import { __, _n, sprintf } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 import {
 	Button,
+	Dropdown,
 	DropdownMenu,
+	Icon,
 	MenuGroup,
 	MenuItem,
 	Modal,
 	SearchControl,
 	TextControl,
 } from '@wordpress/components';
+import { useMergeRefs, useRefEffect } from '@wordpress/compose';
 import { useRef, useState } from '@wordpress/element';
-import { moreVertical } from '@wordpress/icons';
+import { chevronDown, moreVertical } from '@wordpress/icons';
 
 import StyleTile from '../style-tile';
 import StyleImport from '../style-import';
@@ -171,6 +176,7 @@ export function download( name, text ) {
 export default function StylePicker( { value, onChange, onPreview } ) {
 	const [ fixed, setFixed ] = useState( () => ( { ...fixedStyles() } ) );
 	const [ query, setQuery ] = useState( '' );
+	const [ filter, setFilter ] = useState( 'all' );
 	const [ focused, setFocused ] = useState( null );
 	const [ importing, setImporting ] = useState( false );
 	const [ duplicating, setDuplicating ] = useState( null );
@@ -178,27 +184,49 @@ export default function StylePicker( { value, onChange, onPreview } ) {
 	const editor = window.modalKitEditor ?? {};
 
 	const groups = styleGroups( fixed );
-	const all = groups.flatMap( ( group ) => group.styles );
+	const all = groups.flatMap( ( item ) => item.styles );
 	const searchable = all.length >= 7;
 	const needle = searchable ? query.trim().toLowerCase() : '';
+	// A filter whose group has gone (its last style deleted) shows all.
+	const shownGroup = groups.some( ( item ) => item.id === filter )
+		? filter
+		: 'all';
+	const filtered =
+		shownGroup === 'all'
+			? groups
+			: groups.filter( ( item ) => item.id === shownGroup );
 	const shown = needle
-		? groups
-				.map( ( group ) => ( {
-					...group,
-					styles: group.styles.filter( ( style ) =>
+		? filtered
+				.map( ( item ) => ( {
+					...item,
+					styles: item.styles.filter( ( style ) =>
 						`${ style.label } ${ style.description }`
 							.toLowerCase()
 							.includes( needle )
 					),
 				} ) )
-				.filter( ( group ) => group.styles.length > 0 )
-		: groups;
-	const order = shown.flatMap( ( group ) => group.styles );
-	// The tile that takes Tab: the applied one, else the first shown.
+				.filter( ( item ) => item.styles.length > 0 )
+		: filtered;
+	const order = shown.flatMap( ( item ) => item.styles );
+	// The row that takes Tab: the applied one, else the first shown.
 	const tabStop = order.some( ( style ) => style.slug === value )
 		? value
 		: order[ 0 ]?.slug;
 	const applied = all.find( ( style ) => style.slug === value );
+	// On open, focus moves to the applied style (else the first), like a select.
+	const focusApplied = useRefEffect( ( node ) => {
+		(
+			node.querySelector( '[aria-checked="true"]' ) ??
+			node.querySelector( '[role="radio"]' )
+		)?.focus();
+	}, [] );
+	const listRefs = useMergeRefs( [ listRef, focusApplied ] );
+	const filterLabels = {
+		all: __( 'All', 'modal-kit' ),
+		theme: __( 'Theme', 'modal-kit' ),
+		builtin: __( 'Modal Kit', 'modal-kit' ),
+		yours: __( 'Yours', 'modal-kit' ),
+	};
 
 	const focusTile = ( slug ) => {
 		listRef.current?.querySelector( `[data-style="${ slug }"]` )?.focus();
@@ -217,9 +245,8 @@ export default function StylePicker( { value, onChange, onPreview } ) {
 		} else if ( event.key === 'End' ) {
 			next = order[ order.length - 1 ];
 		} else if ( event.key === 'Escape' ) {
-			event.stopPropagation();
+			// The menu closes too.
 			onPreview( null );
-			focusTile( value );
 			return;
 		}
 
@@ -230,9 +257,13 @@ export default function StylePicker( { value, onChange, onPreview } ) {
 		}
 	};
 
+	// Closes the menu, when it's open.
+	const closeMenu = useRef( () => {} );
+
 	const apply = ( slug ) => {
 		onPreview( null );
 		onChange( slug );
+		closeMenu.current();
 	};
 
 	// A new style from the server (import or duplicate): add it and use it.
@@ -320,9 +351,31 @@ export default function StylePicker( { value, onChange, onPreview } ) {
 		</div>
 	);
 
-	return (
-		<div className="modal-kit-style-picker">
-			<div className="modal-kit-style-picker__bar">
+	const menu = ( { onClose } ) => {
+		closeMenu.current = onClose;
+
+		return (
+			<div className="modal-kit-style-picker__menu">
+				<div
+					className="modal-kit-style-picker__filter"
+					role="group"
+					aria-label={ __( 'Show styles', 'modal-kit' ) }
+				>
+					{ [ 'all', ...groups.map( ( item ) => item.id ) ].map(
+						( id ) => (
+							<Button
+								key={ id }
+								size="small"
+								isPressed={ shownGroup === id }
+								aria-pressed={ shownGroup === id }
+								onClick={ () => setFilter( id ) }
+							>
+								{ filterLabels[ id ] }
+							</Button>
+						)
+					) }
+				</div>
+
 				{ searchable && (
 					<SearchControl
 						__nextHasNoMarginBottom
@@ -342,10 +395,142 @@ export default function StylePicker( { value, onChange, onPreview } ) {
 						} }
 					/>
 				) }
+
+				{ needle && (
+					<p className="modal-kit-style-picker__count" role="status">
+						{ sprintf(
+							/* translators: 1: styles shown, 2: all styles. */
+							_n(
+								'%1$d of %2$d style',
+								'%1$d of %2$d styles',
+								all.length,
+								'modal-kit'
+							),
+							order.length,
+							all.length
+						) }
+					</p>
+				) }
+
+				<div
+					ref={ listRefs }
+					role="radiogroup"
+					aria-label={ __( 'Style', 'modal-kit' ) }
+					// The rows take focus (roving tabindex), not the group.
+					tabIndex={ -1 }
+					className="modal-kit-style-picker__groups"
+					onKeyDown={ onKeyDown }
+					onMouseLeave={ () => onPreview( null ) }
+					onBlur={ ( event ) => {
+						if (
+							! event.currentTarget.contains(
+								event.relatedTarget
+							)
+						) {
+							onPreview( null );
+						}
+					} }
+				>
+					{ shown.map( ( item ) => (
+						<div
+							key={ item.id }
+							className="modal-kit-style-picker__group"
+							role="group"
+							aria-label={ item.label }
+						>
+							<span className="modal-kit-style-picker__label">
+								{ item.label }
+								{ item.note && (
+									<span className="modal-kit-style-picker__note">
+										{ item.note }
+									</span>
+								) }
+							</span>
+							<div className="modal-kit-style-picker__rows">
+								{ item.styles.map( ( style ) =>
+									radio( style, true )
+								) }
+							</div>
+						</div>
+					) ) }
+				</div>
+
+				{ needle && order.length === 0 && (
+					<p className="modal-kit-style-picker__empty">
+						{ sprintf(
+							/* translators: %s: search text. */
+							__( 'No styles match “%s”.', 'modal-kit' ),
+							query.trim()
+						) }{ ' ' }
+						{ editor.canManageStyles && (
+							<Button
+								variant="link"
+								onClick={ () => {
+									onClose();
+									setImporting( true );
+								} }
+							>
+								{ __( 'Import a style', 'modal-kit' ) }
+							</Button>
+						) }
+					</p>
+				) }
+			</div>
+		);
+	};
+
+	return (
+		<div className="modal-kit-style-picker">
+			<div className="modal-kit-style-picker__bar">
+				<Dropdown
+					className="modal-kit-style-picker__dropdown"
+					// The menu focuses the applied style itself (focusApplied).
+					focusOnMount={ false }
+					popoverProps={ {
+						placement: 'bottom-start',
+						shift: true,
+						className: 'modal-kit-style-picker__popover',
+					} }
+					onToggle={ ( open ) => {
+						if ( ! open ) {
+							onPreview( null );
+							setQuery( '' );
+							closeMenu.current = () => {};
+						}
+					} }
+					renderToggle={ ( { isOpen, onToggle } ) => (
+						<Button
+							className="modal-kit-style-picker__toggle"
+							onClick={ onToggle }
+							aria-haspopup="true"
+							aria-expanded={ isOpen }
+							aria-label={ sprintf(
+								/* translators: %s: style name. */
+								__( 'Style: %s', 'modal-kit' ),
+								applied?.label ?? ''
+							) }
+						>
+							<StyleTile slug={ value } small />
+							<span className="modal-kit-style-picker__name">
+								{ applied?.label }
+							</span>
+							{ applied?.description && (
+								<span className="modal-kit-style-picker__description">
+									{ applied.description }
+								</span>
+							) }
+							<Icon
+								icon={ chevronDown }
+								className="modal-kit-style-picker__chevron"
+							/>
+						</Button>
+					) }
+					renderContent={ menu }
+				/>
 				<DropdownMenu
 					icon={ moreVertical }
 					label={ __( 'Style actions', 'modal-kit' ) }
-					// As tall as the search field beside it.
+					// As tall as the style button beside it.
 					toggleProps={ { __next40pxDefaultSize: true } }
 				>
 					{ ( { onClose } ) => (
@@ -405,88 +590,6 @@ export default function StylePicker( { value, onChange, onPreview } ) {
 					) }
 				</DropdownMenu>
 			</div>
-
-			{ needle && (
-				<p className="modal-kit-style-picker__count" role="status">
-					{ sprintf(
-						/* translators: 1: styles shown, 2: all styles. */
-						_n(
-							'%1$d of %2$d style',
-							'%1$d of %2$d styles',
-							all.length,
-							'modal-kit'
-						),
-						order.length,
-						all.length
-					) }
-				</p>
-			) }
-
-			{  }
-			<div
-				ref={ listRef }
-				role="radiogroup"
-				aria-label={ __( 'Style', 'modal-kit' ) }
-				// The tiles take focus (roving tabindex), not the group.
-				tabIndex={ -1 }
-				className="modal-kit-style-picker__groups"
-				onKeyDown={ onKeyDown }
-				onMouseLeave={ () => onPreview( null ) }
-				onBlur={ ( event ) => {
-					if (
-						! event.currentTarget.contains( event.relatedTarget )
-					) {
-						onPreview( null );
-					}
-				} }
-			>
-				{ shown.map( ( group ) => (
-					<div
-						key={ group.id }
-						className="modal-kit-style-picker__group"
-						role="group"
-						aria-label={ group.label }
-					>
-						<span className="modal-kit-style-picker__label">
-							{ group.label }
-							{ group.note && (
-								<span className="modal-kit-style-picker__note">
-									{ group.note }
-								</span>
-							) }
-						</span>
-						<div
-							className={
-								needle
-									? 'modal-kit-style-picker__rows'
-									: 'modal-kit-style-picker__tiles'
-							}
-						>
-							{ group.styles.map( ( style ) =>
-								radio( style, !! needle )
-							) }
-						</div>
-					</div>
-				) ) }
-			</div>
-
-			{ needle && order.length === 0 && (
-				<p className="modal-kit-style-picker__empty">
-					{ sprintf(
-						/* translators: %s: search text. */
-						__( 'No styles match “%s”.', 'modal-kit' ),
-						query.trim()
-					) }{ ' ' }
-					{ editor.canManageStyles && (
-						<Button
-							variant="link"
-							onClick={ () => setImporting( true ) }
-						>
-							{ __( 'Import a style', 'modal-kit' ) }
-						</Button>
-					) }
-				</p>
-			) }
 
 			{ importing && (
 				<StyleImport

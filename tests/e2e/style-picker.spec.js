@@ -93,7 +93,7 @@ async function deleteStyles( requestUtils ) {
  * @param {Object} admin  Admin utils.
  * @param {Object} editor Editor utils.
  * @param {Object} page   Page.
- * @return {Promise<Object>} { sidebar, container, group }.
+ * @return {Promise<Object>} { sidebar, container, toggle, group }.
  */
 async function openPicker( admin, editor, page ) {
 	await newBlankModal( admin, page, { title: 'Picker' } );
@@ -108,7 +108,9 @@ async function openPicker( admin, editor, page ) {
 	return {
 		sidebar,
 		container,
-		group: sidebar.getByRole( 'radiogroup', { name: 'Style' } ),
+		toggle: sidebar.getByRole( 'button', { name: /^Style: / } ),
+		// The menu opens in a popover, outside the sidebar.
+		group: page.getByRole( 'radiogroup', { name: 'Style' } ),
 	};
 }
 
@@ -130,14 +132,22 @@ test.describe( 'Style picker', () => {
 		requestUtils,
 	} ) => {
 		await requestUtils.activateTheme( 'twentytwentyfive' );
-		const { group, container } = await openPicker( admin, editor, page );
+		const { toggle, group, container } = await openPicker(
+			admin,
+			editor,
+			page
+		);
 
-		// Core's block style buttons are gone; the tiles replace them.
+		// Core's block style buttons are gone; the menu replaces them.
 		await expect(
 			page.locator( '.block-editor-block-styles' )
 		).toHaveCount( 0 );
+		await expect( toggle ).toHaveAccessibleName( 'Style: Native' );
 
+		// Opened, the menu focuses the applied style, like a select.
+		await toggle.click();
 		const native = group.getByRole( 'radio', { name: 'Native' } );
+		await expect( native ).toBeFocused();
 		await expect( native ).toHaveAttribute( 'aria-checked', 'true' );
 		await expect( native ).toHaveAttribute( 'tabindex', '0' );
 		await expect(
@@ -145,9 +155,8 @@ test.describe( 'Style picker', () => {
 		).toHaveAttribute( 'tabindex', '-1' );
 
 		// Arrow to Fieldnote (Native, Soft, Editorial, Fieldnote).
-		await native.focus();
 		for ( let step = 0; step < 3; step++ ) {
-			await page.keyboard.press( 'ArrowRight' );
+			await page.keyboard.press( 'ArrowDown' );
 		}
 		await expect(
 			group.getByRole( 'radio', { name: 'Fieldnote' } )
@@ -157,27 +166,32 @@ test.describe( 'Style picker', () => {
 			undefined
 		);
 
-		// Esc reverts to what's applied.
+		// Esc reverts to what's applied and closes the menu.
 		await page.keyboard.press( 'Escape' );
 		await expect( container ).not.toHaveClass( /mk-style-fieldnote/ );
+		await expect( group ).toBeHidden();
 
-		// Arrow to Harbor and apply it.
-		await group.getByRole( 'radio', { name: 'Fieldnote' } ).focus();
-		await page.keyboard.press( 'ArrowRight' );
+		// Arrow to Harbor and apply it; the menu closes.
+		await toggle.click();
+		for ( let step = 0; step < 4; step++ ) {
+			await page.keyboard.press( 'ArrowDown' );
+		}
 		await page.keyboard.press( 'Enter' );
-		await expect(
-			group.getByRole( 'radio', { name: 'Harbor' } )
-		).toHaveAttribute( 'aria-checked', 'true' );
+		await expect( group ).toBeHidden();
+		await expect( toggle ).toHaveAccessibleName( 'Style: Harbor' );
 		await expect( container ).toHaveClass( /mk-style-harbor/ );
 		expect( ( await editor.getBlocks() )[ 0 ].attributes.className ).toBe(
 			'is-style-harbor'
 		);
 
 		// Hover previews, mouse-out reverts.
+		await toggle.click();
 		await group.getByRole( 'radio', { name: 'Night' } ).hover();
 		await expect( container ).toHaveClass( /mk-style-night/ );
 		await page.mouse.move( 0, 0 );
 		await expect( container ).toHaveClass( /mk-style-harbor/ );
+		await page.keyboard.press( 'Escape' );
+		await expect( group ).toBeHidden();
 
 		// One undo step back to Native.
 		await page.keyboard.press( 'Control+z' );
@@ -189,22 +203,12 @@ test.describe( 'Style picker', () => {
 			.toBeFalsy();
 	} );
 
-	test( 'search shows with 7 or more styles and marks the match', async ( {
+	test( 'the menu filters by group, and search marks the match', async ( {
 		admin,
 		editor,
 		page,
 		requestUtils,
 	} ) => {
-		const { group: few, sidebar: before } = await openPicker(
-			admin,
-			editor,
-			page
-		);
-		await expect( few ).toBeVisible();
-		await expect(
-			before.getByRole( 'searchbox', { name: 'Search styles' } )
-		).toHaveCount( 0 );
-
 		const base = JSON.parse( TERRACOTTA );
 		await importStyle( requestUtils, base );
 		await importStyle( requestUtils, {
@@ -214,33 +218,44 @@ test.describe( 'Style picker', () => {
 			description: 'Calm and clean',
 		} );
 
-		const { sidebar, group } = await openPicker( admin, editor, page );
-		const search = sidebar.getByRole( 'searchbox', {
+		const { toggle, group } = await openPicker( admin, editor, page );
+		await toggle.click();
+		const filter = page.getByRole( 'group', { name: 'Show styles' } );
+		const search = page.getByRole( 'searchbox', {
 			name: 'Search styles',
 		} );
 
-		await expect(
-			sidebar.getByRole( 'group', { name: 'Your styles' } )
-		).toBeVisible();
-		await search.fill( 'dark' );
-		await expect( sidebar.getByText( '2 of 8 styles' ) ).toBeVisible();
+		// Three styles follow the theme, eight are Modal Kit's, two are yours.
+		await expect( group.getByRole( 'radio' ) ).toHaveCount( 13 );
+		await filter.getByRole( 'button', { name: 'Yours' } ).click();
 		await expect( group.getByRole( 'radio' ) ).toHaveCount( 2 );
+		await expect(
+			page.getByRole( 'group', { name: 'Your styles' } )
+		).toBeVisible();
+		await filter.getByRole( 'button', { name: 'Theme' } ).click();
+		await expect( group.getByRole( 'radio' ) ).toHaveCount( 3 );
+		await filter.getByRole( 'button', { name: 'All' } ).click();
+
+		await search.fill( 'dark' );
+		await expect( page.getByText( '3 of 13 styles' ) ).toBeVisible();
+		await expect( group.getByRole( 'radio' ) ).toHaveCount( 3 );
 		await expect( group.locator( 'mark' ).first() ).toHaveText( /dark/i );
 		await expect(
-			sidebar.getByRole( 'group', { name: 'Your styles' } )
+			page.getByRole( 'group', { name: 'Your styles' } )
 		).toHaveCount( 0 );
 
 		await search.fill( 'neon' );
 		await expect(
-			sidebar.getByText( 'No styles match “neon”.' )
+			page.getByText( 'No styles match “neon”.' )
 		).toBeVisible();
 		await expect(
-			sidebar.getByRole( 'button', { name: 'Import a style' } )
+			page.getByRole( 'button', { name: 'Import a style' } )
 		).toBeVisible();
 
+		// Esc clears the search first, then closes the menu.
 		await search.press( 'Escape' );
 		await expect( search ).toHaveValue( '' );
-		await expect( group.getByRole( 'radio' ) ).toHaveCount( 8 );
+		await expect( group.getByRole( 'radio' ) ).toHaveCount( 13 );
 	} );
 
 	test( 'import → apply → export gives the same JSON', async ( {
@@ -403,12 +418,10 @@ test.describe( 'Style picker', () => {
 		} ) => {
 			await requestUtils.activateTheme( theme );
 			await page.setViewportSize( { width: 1280, height: 1100 } );
-			const { sidebar } = await openPicker( admin, editor, page );
-			const panel = sidebar
-				.getByRole( 'radiogroup', { name: 'Style' } )
-				.locator(
-					'xpath=ancestor::div[contains(@class,"components-panel__body")][1]'
-				);
+			const { toggle, group } = await openPicker( admin, editor, page );
+			const panel = toggle.locator(
+				'xpath=ancestor::div[contains(@class,"components-panel__body")][1]'
+			);
 
 			await expect( panel ).toHaveScreenshot(
 				`style-picker-${ theme }.png`,
@@ -416,6 +429,15 @@ test.describe( 'Style picker', () => {
 					maxDiffPixelRatio: 0.02,
 				}
 			);
+
+			await toggle.click();
+			await expect(
+				group.locator(
+					'xpath=ancestor::div[contains(@class,"components-popover__content")][1]'
+				)
+			).toHaveScreenshot( `style-picker-menu-${ theme }.png`, {
+				maxDiffPixelRatio: 0.02,
+			} );
 		} );
 	}
 } );
