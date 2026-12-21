@@ -122,6 +122,73 @@ test.describe( 'Video', () => {
 			.toBe( true );
 	} );
 
+	test( 'text and Close stay readable on the dark backdrop in fixed styles', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		for ( const style of [ 'fieldnote', 'harbor' ] ) {
+			await createModal( requestUtils, {
+				slug: `tour-${ style }`,
+				attributes: {
+					modalLayout: 'video',
+					className: `is-style-${ style }`,
+				},
+				inner:
+					EMBED +
+					'<!-- wp:paragraph --><p>Three minutes, <a href="#more">start to finish</a></p><!-- /wp:paragraph -->',
+			} );
+
+			await page.goto( `/?modal=tour-${ style }` );
+			const dialog = page.locator( `#modal-tour-${ style }` );
+			await expect( dialog ).toBeVisible();
+			await expect( dialog ).toHaveClass(
+				new RegExp( `mk-style-${ style }` )
+			);
+
+			const ratios = await dialog.evaluate( ( el ) => {
+				const canvas = document.createElement( 'canvas' );
+				const context = canvas.getContext( '2d', {
+					willReadFrequently: true,
+				} );
+				const luminance = ( color ) => {
+					context.clearRect( 0, 0, 1, 1 );
+					context.fillStyle = color;
+					context.fillRect( 0, 0, 1, 1 );
+					const [ r, g, b ] = [
+						...context.getImageData( 0, 0, 1, 1 ).data,
+					].map( ( value ) => {
+						const channel = value / 255;
+						return channel <= 0.04045
+							? channel / 12.92
+							: ( ( channel + 0.055 ) / 1.055 ) ** 2.4;
+					} );
+					return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+				};
+				const back = luminance(
+					window.getComputedStyle( el, '::before' ).backgroundColor
+				);
+				return [ 'h3', 'p', 'p a', '.modal-kit__close' ].map(
+					( selector ) => {
+						const text = luminance(
+							window.getComputedStyle(
+								el.querySelector(
+									`.modal-kit__panel > ${ selector }`
+								)
+							).color
+						);
+						return (
+							( Math.max( text, back ) + 0.05 ) /
+							( Math.min( text, back ) + 0.05 )
+						);
+					}
+				);
+			} );
+			for ( const ratio of ratios ) {
+				expect( ratio ).toBeGreaterThan( 4.5 );
+			}
+		}
+	} );
+
 	test( 'on a phone the player spans the screen', async ( {
 		page,
 		requestUtils,

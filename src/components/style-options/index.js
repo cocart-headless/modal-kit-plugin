@@ -19,7 +19,8 @@ import {
 import { useInstanceId, useRefEffect } from '@wordpress/compose';
 import { check } from '@wordpress/icons';
 
-import { accentProblem, contrast, textOn, toHex } from '../../styles/contrast';
+import { accentProblem, contrast, textOn } from '../../styles/contrast';
+import { readColor } from '../../styles/read-color';
 import { fixedStyles } from '../../styles';
 
 /**
@@ -201,7 +202,7 @@ function swatchFor( colors, hex ) {
 	);
 
 	return (
-		flat.find( ( { color } ) => toHex( color ) === hex.toLowerCase() )
+		flat.find( ( { color } ) => readColor( color ) === hex.toLowerCase() )
 			?.color ?? hex
 	);
 }
@@ -305,11 +306,16 @@ export function StyleOptions( {
 					value={ swatchFor( colors, value.accentColor ) }
 					clearable={ false }
 					enableAlpha={ false }
-					// Saved as hex: themes often give their colors as oklch(),
-					// which the contrast check and the site can't use.
-					onChange={ ( next ) =>
-						onChange( { accentColor: toHex( next ) } )
-					}
+					// Saved as hex: themes often give their colors as oklch()
+					// or var(), which the contrast check and the site can't
+					// use. One that can't be read changes nothing.
+					onChange={ ( next ) => {
+						const picked = readColor( next );
+
+						if ( picked ) {
+							onChange( { accentColor: picked } );
+						}
+					} }
 				/>
 			) }
 			{ ! problem && (
