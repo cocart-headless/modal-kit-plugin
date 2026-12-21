@@ -2,6 +2,14 @@
 
 All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.0.4 - 2026-12-21
+
+### Fixed
+
+- A style's custom accent, its button color, takes any theme color, as the overlay does. Colors a theme writes as a variable, a name or a mix were ignored.
+- Settings → Styles: a selected style's checkbox shows its tick.
+- In the video lightbox, captions, links, buttons and the Close label use the style's dark colors, so they can be read on the dark backdrop in every built-in style.
+
 ## 1.0.3 - 2026-12-12
 
 ### Fixed
