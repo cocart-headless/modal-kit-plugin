@@ -97,21 +97,14 @@ $beat-theme: ":not(#mk-id)";
 	}
 }
 
-.mk-style > .modal-kit__panel {
-	color-scheme: var(--mk-scheme, light);
-	font-size: var(--mk-text-body);
-	font-style: normal;
-	line-height: var(--mk-line-height, 1.55);
-	letter-spacing: normal;
-	text-align: start;
-	text-transform: none;
-	text-wrap: pretty;
-	word-break: normal;
-	word-spacing: normal;
-	overflow-wrap: break-word;
-	hyphens: manual;
+// Stack gap, in the panel and in everything stacked inside it (groups,
+// columns, covers and steps), where the theme's own gap would otherwise apply.
+// A gap set on the block (a wp-container class) wins.
+$inner-stacks: ":is(.wp-block-group, .wp-block-column, .wp-block-cover__inner-container, .modal-kit__step):is(.is-layout-flow, .is-layout-constrained)";
 
-	// Stack gap. A gap set on the block (a wp-container class) wins.
+.mk-style > .modal-kit__panel,
+.mk-style > .modal-kit__panel #{$inner-stacks} {
+
 	&:not([class*="wp-container-"]) {
 
 		> * {
@@ -125,10 +118,25 @@ $beat-theme: ":not(#mk-id)";
 			margin-block-start: var(--mk-space-3);
 		}
 
-		> .wp-block-buttons {
+		> * + .wp-block-buttons {
 			margin-block-start: calc(var(--mk-space-3) + var(--mk-space-2));
 		}
 	}
+}
+
+.mk-style > .modal-kit__panel {
+	color-scheme: var(--mk-scheme, light);
+	font-size: var(--mk-text-body);
+	font-style: normal;
+	line-height: var(--mk-line-height, 1.55);
+	letter-spacing: normal;
+	text-align: start;
+	text-transform: none;
+	text-wrap: pretty;
+	word-break: normal;
+	word-spacing: normal;
+	overflow-wrap: break-word;
+	hyphens: manual;
 
 	:where(h1, h2, h3, h4, h5, h6) {
 		color: inherit;
@@ -209,7 +217,8 @@ $wrapped-blocks: "h1, h2, h3, h4, h5, h6, p, .wp-block-list li, .wp-block-quote,
 $stacked-blocks: "h1, h2, h3, h4, h5, h6, p, .wp-block-list, .wp-block-quote, .wp-block-table, .wp-block-details, .wp-block-separator, .wp-block-search, .wp-block-code";
 
 // The stack gap again, for the blocks themes give their own margins.
-.mk-style#{$beat-theme} > .modal-kit__panel:not([class*="wp-container-"]) {
+.mk-style#{$beat-theme} > .modal-kit__panel:not([class*="wp-container-"]),
+.mk-style#{$beat-theme} > .modal-kit__panel #{$inner-stacks}:not([class*="wp-container-"]) {
 
 	> :where(#{$stacked-blocks}) {
 		margin-block: 0;
