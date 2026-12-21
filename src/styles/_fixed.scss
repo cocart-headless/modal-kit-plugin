@@ -36,6 +36,7 @@ $beat-theme: ":not(#mk-id)";
 	--mk-space-5: 24px;
 	--mk-space-6: 32px;
 	--mk-space-7: 48px;
+	--mk-space-8: 64px;
 	--mk-panel-padding: var(--mk-space-6);
 	--mk-control-height: 46px;
 }
@@ -81,8 +82,16 @@ $beat-theme: ":not(#mk-id)";
 	--mk-shadow: none;
 }
 
-// Panel widths: S 400, M 520, L 720 where the layout follows the size.
-.mk-style:is(.modal-kit--centered, .modal-kit--split, .modal-kit--sheet, .modal-kit--inline) {
+// Panel widths by layout and size. Full-screen and bars are as wide as the
+// screen, and "Wide" is the content width above except where it's listed. A
+// split modal's media takes half, so its text has 216, 296 or 376px.
+//               S    M    L    Wide
+//   Centered    400  520  720          (and Sheet, Inline)
+//   Split       560  720  880          (half of it is the media)
+//   Corner      320  360  440  520
+//   Drawer      360  400  480  640
+//   Video       960, or what fits the screen's height
+.mk-style:is(.modal-kit--centered, .modal-kit--sheet, .modal-kit--inline) {
 
 	&.modal-kit--size-s {
 		--modal-kit-width: 400px;
@@ -94,6 +103,209 @@ $beat-theme: ":not(#mk-id)";
 
 	&.modal-kit--size-l {
 		--modal-kit-width: 720px;
+	}
+}
+
+.mk-style.modal-kit--split {
+
+	&.modal-kit--size-s {
+		--modal-kit-width: 560px;
+	}
+
+	&.modal-kit--size-m {
+		--modal-kit-width: 720px;
+	}
+
+	&.modal-kit--size-l {
+		--modal-kit-width: 880px;
+	}
+}
+
+.mk-style.modal-kit--corner {
+	--modal-kit-width: 360px;
+
+	&.modal-kit--size-s {
+		--modal-kit-width: 320px;
+	}
+
+	&.modal-kit--size-l {
+		--modal-kit-width: 440px;
+	}
+
+	&.modal-kit--size-wide {
+		--modal-kit-width: 520px;
+	}
+}
+
+.mk-style.modal-kit--drawer {
+	--modal-kit-width: 400px;
+
+	&.modal-kit--size-s {
+		--modal-kit-width: 360px;
+	}
+
+	&.modal-kit--size-l {
+		--modal-kit-width: 480px;
+	}
+
+	&.modal-kit--size-wide {
+		--modal-kit-width: 640px;
+	}
+}
+
+// Panel padding: 32px (24px on phones and in a corner) on every side, and
+// 48px above when there's a close button: its 44px and the 4px around it.
+.mk-style.modal-kit--corner {
+	--mk-panel-padding: var(--mk-space-5);
+}
+
+.mk-style:is(.modal-kit--centered, .modal-kit--corner, .modal-kit--sheet, .modal-kit--drawer, .modal-kit--inline, .modal-kit--age-gate:not(.modal-kit--pos-full)) > .modal-kit__panel {
+	padding: var(--mk-space-7) var(--mk-panel-padding) var(--mk-panel-padding);
+
+	&:where(:not(:has(> .modal-kit__close))) {
+		padding-block-start: var(--mk-panel-padding);
+	}
+}
+
+// The text beside the media is centred, so it has the same room below.
+.mk-style.modal-kit--split > .modal-kit__panel {
+	padding-block: var(--mk-space-7);
+}
+
+.mk-style.is-mobile.modal-kit--split.modal-kit--m-sheet > .modal-kit__panel {
+	padding-block-end: var(--mk-panel-padding);
+}
+
+.mk-style:is(.modal-kit--full, .modal-kit--age-gate.modal-kit--pos-full) > .modal-kit__panel {
+	padding: var(--mk-space-8) var(--mk-panel-padding);
+}
+
+// The close button is 4px from the panel's edges, 16px from the screen's, and
+// centred in a bar. The pause button sits 4px before it.
+.mk-style > .modal-kit__panel > .modal-kit__close {
+	inset-block-start: var(--mk-space-1);
+	inset-inline-end: var(--mk-space-1);
+}
+
+.mk-style:is(.modal-kit--full, .is-mobile.modal-kit--m-full:not(.modal-kit--split)) > .modal-kit__panel {
+
+	> .modal-kit__close {
+		inset-block-start: var(--mk-space-4);
+		inset-inline-end: var(--mk-space-4);
+	}
+
+	> .modal-kit__pause {
+		inset-block-start: var(--mk-space-4);
+		inset-inline-end: var(--mk-space-8);
+	}
+}
+
+.mk-style.is-mobile.modal-kit--m-full:not(.modal-kit--split) > .modal-kit__panel {
+	padding: var(--mk-space-8) var(--mk-panel-padding);
+}
+
+// Bars: the same room on both sides, so the row is centred on the page.
+.mk-style.modal-kit--bar > .modal-kit__panel {
+	gap: var(--mk-space-2) var(--mk-space-5);
+	padding-block: var(--mk-space-4);
+	padding-inline: var(--mk-space-8);
+
+	> .modal-kit__close {
+		inset-block-start: 50%;
+		inset-inline-end: var(--mk-space-2);
+	}
+}
+
+.mk-style.is-mobile.modal-kit--bar > .modal-kit__panel {
+	padding-block: var(--mk-space-3);
+	padding-inline: var(--mk-space-4) var(--mk-space-8);
+}
+
+// Video: the player and its text fill the panel, so the close button is 8px
+// above the player's corner. The height keeps room for text and a button.
+.mk-style.modal-kit--video {
+	--modal-kit-content: 100%;
+
+	> .modal-kit__panel {
+		width: min(100% - 2 * var(--modal-kit-gutter), 960px, (100dvh - 256px) * var(--modal-kit-video-ratio));
+		padding: calc(44px + var(--mk-space-2)) 0 var(--mk-space-4);
+
+		> .modal-kit__close {
+			inset-block-start: 0;
+			inset-inline-end: 0;
+		}
+	}
+
+	&.is-mobile.modal-kit--m-video > .modal-kit__panel {
+		width: 100%;
+		padding: var(--mk-space-8) 0 var(--mk-space-5);
+
+		> .modal-kit__close {
+			inset-block-start: var(--mk-space-2);
+			inset-inline-end: var(--mk-space-2);
+		}
+
+		// The player spans the screen; the text keeps off its edges.
+		> :is(p, h1, h2, h3, h4, h5, h6, .wp-block-buttons, .wp-block-list),
+		> .modal-kit__step > :is(p, h1, h2, h3, h4, h5, h6, .wp-block-buttons, .wp-block-list) {
+			box-sizing: border-box;
+			padding-inline: var(--mk-space-4);
+		}
+	}
+}
+
+// Small cards on phones keep the same distance from the screen as the rest.
+.mk-style.is-mobile:is(.modal-kit--m-toast, .modal-kit--m-corner) > .modal-kit__panel {
+	max-width: calc(100% - 2 * var(--modal-kit-gutter));
+	margin: var(--modal-kit-gutter);
+}
+
+.mk-style.is-mobile.modal-kit--m-sheet:not(.modal-kit--split) > .modal-kit__panel {
+	padding-block-start: var(--mk-space-7);
+}
+
+// Stack gap: 12px between blocks and 24px above the buttons, in the panel and
+// in everything stacked inside it (groups, columns, covers and steps), where
+// the theme's own gap would otherwise apply. A gap set on the block (a
+// wp-container class) wins.
+$inner-stacks: ":is(.wp-block-group, .wp-block-column, .wp-block-cover__inner-container, .modal-kit__step):is(.is-layout-flow, .is-layout-constrained)";
+
+.mk-style > .modal-kit__panel,
+.mk-style > .modal-kit__panel #{$inner-stacks} {
+
+	&:not([class*="wp-container-"]) {
+
+		> * {
+			margin-block: 0;
+		}
+
+		// Not the close and pause buttons: they're placed absolutely, and a
+		// margin would push them off centre. :where() keeps the old weight,
+		// so layout rules still win over the gap.
+		> * + :where(:not(.modal-kit__close, .modal-kit__pause)) {
+			margin-block-start: var(--mk-space-3);
+		}
+
+		> * + .wp-block-buttons {
+			margin-block-start: var(--mk-space-5);
+		}
+	}
+}
+
+// Steps: 16px below the progress, and nothing above the first line without
+// one. The spoken step count takes no room.
+.mk-style > .modal-kit__panel {
+
+	> .modal-kit-step-status {
+		position: absolute;
+	}
+
+	&:not([class*="wp-container-"]) > :is(.modal-kit__step, .modal-kit-step-status:first-child + *) {
+		margin-block-start: 0;
+	}
+
+	&:not([class*="wp-container-"]) > .modal-kit-progress ~ .modal-kit__step {
+		margin-block-start: var(--mk-space-4);
 	}
 }
 
@@ -110,25 +322,6 @@ $beat-theme: ":not(#mk-id)";
 	word-spacing: normal;
 	overflow-wrap: break-word;
 	hyphens: manual;
-
-	// Stack gap. A gap set on the block (a wp-container class) wins.
-	&:not([class*="wp-container-"]) {
-
-		> * {
-			margin-block: 0;
-		}
-
-		// Not the close and pause buttons: they're placed absolutely, and a
-		// margin would push them off centre. :where() keeps the old weight,
-		// so layout rules still win over the gap.
-		> * + :where(:not(.modal-kit__close, .modal-kit__pause)) {
-			margin-block-start: var(--mk-space-3);
-		}
-
-		> .wp-block-buttons {
-			margin-block-start: calc(var(--mk-space-3) + var(--mk-space-2));
-		}
-	}
 
 	:where(h1, h2, h3, h4, h5, h6) {
 		color: inherit;
@@ -209,7 +402,8 @@ $wrapped-blocks: "h1, h2, h3, h4, h5, h6, p, .wp-block-list li, .wp-block-quote,
 $stacked-blocks: "h1, h2, h3, h4, h5, h6, p, .wp-block-list, .wp-block-quote, .wp-block-table, .wp-block-details, .wp-block-separator, .wp-block-search, .wp-block-code";
 
 // The stack gap again, for the blocks themes give their own margins.
-.mk-style#{$beat-theme} > .modal-kit__panel:not([class*="wp-container-"]) {
+.mk-style#{$beat-theme} > .modal-kit__panel:not([class*="wp-container-"]),
+.mk-style#{$beat-theme} > .modal-kit__panel #{$inner-stacks}:not([class*="wp-container-"]) {
 
 	> :where(#{$stacked-blocks}) {
 		margin-block: 0;
