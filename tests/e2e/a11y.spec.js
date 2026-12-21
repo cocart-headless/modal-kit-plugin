@@ -21,7 +21,16 @@ const LAYOUTS = {
 	bar: { modalLayout: 'bar', position: 'bottom' },
 };
 
-const STYLES = [ 'fieldnote', 'harbor', 'night' ];
+const STYLES = [
+	'fieldnote',
+	'harbor',
+	'night',
+	'alpine',
+	'bee-eater',
+	'koi',
+	'moonlake',
+	'premiere',
+];
 
 const STARTERS = [
 	'monthly-letter',

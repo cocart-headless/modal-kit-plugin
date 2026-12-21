@@ -1,0 +1,34 @@
+{
+  "slug": "alpine",
+  "label": "Alpine",
+  "description": "Capital blue, bright yellow, dark",
+  "version": 1,
+  "color": {
+    "surface": "#1A4157",
+    "ink": "#EEF2EE",
+    "muted": "#B9CAD2",
+    "line": "#2C5870",
+    "field": "#7E9AAA",
+    "accent": "#EEDD55",
+    "accent-strong": "#F2E680",
+    "on-accent": "#1A4157",
+    "tint": "#21506A",
+    "overlay": "rgba(6,22,31,0.6)",
+    "full-bg": "#0F2B3B",
+    "full-ink": "#D3DED5",
+    "full-accent": "#EEDD55"
+  },
+  "font": {
+    "head": "'Instrument Sans', sans-serif",
+    "body": "'Instrument Sans', sans-serif",
+    "mono": "'IBM Plex Mono', monospace",
+    "head-weight": 700,
+    "head-tracking": "-0.025em"
+  },
+  "radius": {
+    "panel": "14px",
+    "button": "8px",
+    "field": "8px"
+  },
+  "shadow": "0 0 0 1px #2C5870, 0 30px 80px rgba(0,0,0,.5)"
+}

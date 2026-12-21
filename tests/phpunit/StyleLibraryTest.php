@@ -237,7 +237,8 @@ class StyleLibraryTest extends WP_UnitTestCase {
 		);
 
 		$this->assertSame( array( $modal ), UserStyles::modals_using( 'terracotta' ) );
-		$this->assertSame( 1, $this->call( 'GET', '/styles' )->get_data()['styles'][3]['usedBy'] ?? null );
+		$listed = array_column( $this->call( 'GET', '/styles' )->get_data()['styles'], 'usedBy', 'slug' );
+		$this->assertSame( 1, $listed['terracotta'] ?? null );
 
 		$this->assertSame( 409, $this->call( 'DELETE', '/styles/terracotta' )->get_status() );
 		$this->assertSame( 400, $this->call( 'DELETE', '/styles/night' )->get_status() );

@@ -51,7 +51,8 @@ class StylesTest extends WP_UnitTestCase {
 	public function test_built_in_styles_come_from_their_json_files() {
 		$styles = Styles::all();
 
-		$this->assertSame( array( 'fieldnote', 'harbor', 'night' ), array_keys( $styles ) );
+		// Fieldnote, Harbor and Night first, then the rest by slug.
+		$this->assertSame( array( 'fieldnote', 'harbor', 'night', 'alpine', 'bee-eater', 'koi', 'moonlake', 'premiere' ), array_keys( $styles ) );
 		$this->assertSame( 'Harbor', $styles['harbor']['label'] );
 		$this->assertTrue( $styles['harbor']['builtin'] );
 		$this->assertSame( '36px', $styles['harbor']['font']['head-size'] );
@@ -61,7 +62,7 @@ class StylesTest extends WP_UnitTestCase {
 		$registered = WP_Block_Styles_Registry::get_instance()->get_registered_styles_for_block( 'modal-kit/modal' );
 
 		// Native, Soft and Editorial are in block.json.
-		foreach ( array( 'fieldnote', 'harbor', 'night' ) as $name ) {
+		foreach ( array_keys( Styles::all() ) as $name ) {
 			$this->assertArrayHasKey( $name, $registered, $name );
 		}
 	}

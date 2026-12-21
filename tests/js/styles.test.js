@@ -29,11 +29,16 @@ const PAIRS = [
 ];
 
 describe( 'fixed styles', () => {
-	it( 'ships Fieldnote, Harbor and Night', () => {
+	it( 'ships the fixed styles', () => {
 		expect( styles.map( ( style ) => style.slug ) ).toEqual( [
+			'alpine',
+			'bee-eater',
 			'fieldnote',
 			'harbor',
+			'koi',
+			'moonlake',
 			'night',
+			'premiere',
 		] );
 	} );
 

@@ -1,0 +1,35 @@
+{
+  "slug": "moonlake",
+  "label": "Moonlake",
+  "description": "Deep blue, serif, coral",
+  "version": 1,
+  "color": {
+    "surface": "#102438",
+    "ink": "#F1ECDA",
+    "muted": "#A9B9C6",
+    "line": "#25405A",
+    "field": "#6F8499",
+    "accent": "#F27A5E",
+    "accent-strong": "#F59B86",
+    "on-accent": "#102438",
+    "tint": "#18324A",
+    "overlay": "rgba(5,16,28,0.6)",
+    "full-bg": "#0A1828",
+    "full-ink": "#F1ECDA",
+    "full-accent": "#F2C98F"
+  },
+  "font": {
+    "head": "'Instrument Serif', serif",
+    "body": "'Instrument Sans', sans-serif",
+    "mono": "'IBM Plex Mono', monospace",
+    "head-weight": 400,
+    "head-tracking": "-0.01em",
+    "head-size": "36px"
+  },
+  "radius": {
+    "panel": "6px",
+    "button": "4px",
+    "field": "4px"
+  },
+  "shadow": "0 0 0 1px #25405A, 0 30px 80px rgba(2,10,20,.55)"
+}

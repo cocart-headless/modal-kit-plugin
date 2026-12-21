@@ -10,8 +10,8 @@ namespace ModalKit;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Fieldnote, Harbor and Night bring their own colors, fonts and radius,
- * unlike Native, Soft and Editorial, which follow the theme. Each is a
+ * Fieldnote, Harbor, Night and the other fixed styles bring their own colors,
+ * fonts and radius, unlike Native, Soft and Editorial, which follow the theme. Each is a
  * token set: the built-in ones come from `src/styles/*.json` (copied to
  * `build/styles/`, and compiled into style.scss by bin/build-styles.mjs);
  * `modal_kit_styles` adds more, and their rules are printed inline.
@@ -188,7 +188,20 @@ final class Styles {
 			}
 		}
 
-		ksort( $styles );
+		// Fieldnote, Harbor and Night first, then the rest by slug.
+		$first = array( 'fieldnote', 'harbor', 'night' );
+
+		uksort(
+			$styles,
+			static function ( $a, $b ) use ( $first ) {
+				$rank_a = array_search( $a, $first, true );
+				$rank_b = array_search( $b, $first, true );
+				$rank_a = false === $rank_a ? count( $first ) : $rank_a;
+				$rank_b = false === $rank_b ? count( $first ) : $rank_b;
+
+				return $rank_a === $rank_b ? strcmp( (string) $a, (string) $b ) : $rank_a - $rank_b;
+			}
+		);
 
 		return $styles;
 	}

@@ -1,0 +1,35 @@
+{
+  "slug": "premiere",
+  "label": "Premiere",
+  "description": "Black, gold, serif, square",
+  "version": 1,
+  "color": {
+    "surface": "#1E1D1A",
+    "ink": "#F4EEE3",
+    "muted": "#BDB4A4",
+    "line": "#3A3730",
+    "field": "#807868",
+    "accent": "#E3B866",
+    "accent-strong": "#EACA8C",
+    "on-accent": "#1E1D1A",
+    "tint": "#2A2823",
+    "overlay": "rgba(0,0,0,0.6)",
+    "full-bg": "#121110",
+    "full-ink": "#F4EEE3",
+    "full-accent": "#E3B866"
+  },
+  "font": {
+    "head": "'Instrument Serif', serif",
+    "body": "'Instrument Sans', sans-serif",
+    "mono": "'IBM Plex Mono', monospace",
+    "head-weight": 400,
+    "head-tracking": "0em",
+    "head-size": "38px"
+  },
+  "radius": {
+    "panel": "0px",
+    "button": "0px",
+    "field": "0px"
+  },
+  "shadow": "0 0 0 1px #6B5A3A, 0 30px 80px rgba(0,0,0,.5)"
+}

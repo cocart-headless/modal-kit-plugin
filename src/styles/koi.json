@@ -1,0 +1,34 @@
+{
+  "slug": "koi",
+  "label": "Koi",
+  "description": "Sky blue, koi orange, round",
+  "version": 1,
+  "color": {
+    "surface": "#FFFFFF",
+    "ink": "#173248",
+    "muted": "#5A6D7B",
+    "line": "#DCE7F1",
+    "field": "#87949F",
+    "accent": "#C4482B",
+    "accent-strong": "#8D341F",
+    "on-accent": "#FFFFFF",
+    "tint": "#E4F0FB",
+    "overlay": "rgba(23,50,72,0.5)",
+    "full-bg": "#173248",
+    "full-ink": "#F3F8FC",
+    "full-accent": "#9CC6EE"
+  },
+  "font": {
+    "head": "'Instrument Sans', sans-serif",
+    "body": "'Instrument Sans', sans-serif",
+    "mono": "'IBM Plex Mono', monospace",
+    "head-weight": 600,
+    "head-tracking": "-0.02em"
+  },
+  "radius": {
+    "panel": "20px",
+    "button": "12px",
+    "field": "12px"
+  },
+  "shadow": "0 24px 60px rgba(23,50,72,.24)"
+}

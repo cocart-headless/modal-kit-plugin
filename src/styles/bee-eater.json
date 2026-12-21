@@ -1,0 +1,34 @@
+{
+  "slug": "bee-eater",
+  "label": "Bee-eater",
+  "description": "Mazarine, dandelion, pill buttons",
+  "version": 1,
+  "color": {
+    "surface": "#F5F3EB",
+    "ink": "#1C2756",
+    "muted": "#5D6483",
+    "line": "#E2DECF",
+    "field": "#85899C",
+    "accent": "#2A407E",
+    "accent-strong": "#1C2B5A",
+    "on-accent": "#F0E130",
+    "tint": "#E3EFF3",
+    "overlay": "rgba(28,39,86,0.5)",
+    "full-bg": "#2A407E",
+    "full-ink": "#F5F3EB",
+    "full-accent": "#F0E130"
+  },
+  "font": {
+    "head": "'Instrument Sans', sans-serif",
+    "body": "'Instrument Sans', sans-serif",
+    "mono": "'IBM Plex Mono', monospace",
+    "head-weight": 700,
+    "head-tracking": "-0.02em"
+  },
+  "radius": {
+    "panel": "20px",
+    "button": "999px",
+    "field": "12px"
+  },
+  "shadow": "0 24px 60px rgba(28,39,86,.26)"
+}

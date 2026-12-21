@@ -3,9 +3,14 @@
  * is a fixed one, and the dialog classes and inline accent tokens it gets.
  */
 import { textOn } from './contrast';
+import alpine from './alpine.json';
+import beeEater from './bee-eater.json';
 import fieldnote from './fieldnote.json';
 import harbor from './harbor.json';
+import koi from './koi.json';
+import moonlake from './moonlake.json';
 import night from './night.json';
+import premiere from './premiere.json';
 
 export const ACCENTS = [ 'style', 'theme', 'custom' ];
 export const FONTS = [ 'style', 'theme' ];
@@ -30,6 +35,11 @@ const BUILT_IN = {
 	fieldnote: summary( fieldnote ),
 	harbor: summary( harbor ),
 	night: summary( night ),
+	alpine: summary( alpine ),
+	'bee-eater': summary( beeEater ),
+	koi: summary( koi ),
+	moonlake: summary( moonlake ),
+	premiere: summary( premiere ),
 };
 
 /**

@@ -131,6 +131,11 @@ const FIXED_DESCRIPTIONS = {
 	fieldnote: __( 'The Modal Kit palette. Clean, violet, sans.', 'modal-kit' ),
 	harbor: __( 'Paper, serif headings, square corners.', 'modal-kit' ),
 	night: __( 'Dark panel, amber accent, pill buttons.', 'modal-kit' ),
+	alpine: __( 'Deep blue panel, bright yellow accent.', 'modal-kit' ),
+	'bee-eater': __( 'Navy and yellow, pill buttons.', 'modal-kit' ),
+	koi: __( 'White, koi orange, round corners.', 'modal-kit' ),
+	moonlake: __( 'Night blue, serif headings, coral accent.', 'modal-kit' ),
+	premiere: __( 'Black and gold, serif headings, square.', 'modal-kit' ),
 };
 
 /**
