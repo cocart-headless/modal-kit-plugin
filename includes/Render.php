@@ -320,6 +320,30 @@ final class Render {
 	}
 
 	/**
+	 * Marks a block that has a block gap of its own. WordPress adds the same
+	 * classes with and without one, and the fixed styles' gaps need to know.
+	 *
+	 * @param string               $html  Block markup.
+	 * @param array<string, mixed> $block Parsed block.
+	 * @return string
+	 */
+	public static function mark_gap( $html, $block ) {
+		$gap = $block['attrs']['style']['spacing']['blockGap'] ?? null;
+
+		if ( null === $gap || '' === $gap ) {
+			return $html;
+		}
+
+		$processor = new WP_HTML_Tag_Processor( $html );
+
+		if ( $processor->next_tag() ) {
+			$processor->add_class( 'mk-own-gap' );
+		}
+
+		return $processor->get_updated_html();
+	}
+
+	/**
 	 * Builds the <dialog> markup for one modal.
 	 *
 	 * @param WP_Post              $post     Modal post.
@@ -348,6 +372,7 @@ final class Render {
 
 		$rules = Meta::get( $post->ID, 'rules' );
 		$a11y  = Accessibility::for_modal( $post->ID );
+		add_filter( 'render_block', array( self::class, 'mark_gap' ), 10, 2 );
 		$panel = ( new WP_Block(
 			$parsed,
 			array(
@@ -355,6 +380,7 @@ final class Render {
 				'postType' => $post->post_type,
 			)
 		) )->render();
+		remove_filter( 'render_block', array( self::class, 'mark_gap' ), 10 );
 
 		// Embed URLs become players through WP_Embed, which normally runs on
 		// the_content; modals are rendered outside it.

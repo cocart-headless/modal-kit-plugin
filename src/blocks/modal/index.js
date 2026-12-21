@@ -11,6 +11,7 @@ import domReady from '@wordpress/dom-ready';
 import { InnerBlocks } from '@wordpress/block-editor';
 
 import './style.scss';
+import './own-gap';
 import Edit from './edit';
 import metadata from './block.json';
 import mark from '../../icons/mark';

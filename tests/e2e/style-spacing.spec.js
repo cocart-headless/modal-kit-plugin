@@ -39,6 +39,17 @@ ${ group(
 	'{"className":"has-own-gap","style":{"spacing":{"blockGap":"40px"}},"layout":{"type":"constrained"}}'
 ).replace( '"wp-block-group"', '"wp-block-group has-own-gap"' ) }`;
 
+// WordPress gives both rows the same kind of layout class.
+const ROWS = [ '', '"style":{"spacing":{"blockGap":"40px"}},' ]
+	.map(
+		( own, i ) => `
+
+<!-- wp:group {"className":"row-${ i }",${ own }"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
+<div class="wp-block-group row-${ i }">${ TEXT }</div>
+<!-- /wp:group -->`
+	)
+	.join( '' );
+
 /**
  * The distances between the blocks inside an element.
  *
@@ -61,7 +72,7 @@ test.describe( 'Style spacing', () => {
 		await createModal( requestUtils, {
 			slug: 'gap-fixed',
 			attributes: { className: 'is-style-fieldnote' },
-			inner: NESTED,
+			inner: NESTED + ROWS,
 		} );
 		await createModal( requestUtils, {
 			slug: 'gap-theme',
@@ -81,7 +92,7 @@ test.describe( 'Style spacing', () => {
 		await expect( dialog ).toBeVisible();
 
 		const nested = dialog.locator(
-			'.wp-block-group:not(.has-own-gap), .wp-block-column'
+			'.is-layout-constrained.wp-block-group:not(.has-own-gap), .wp-block-column'
 		);
 		await expect( nested ).toHaveCount( 2 );
 		for ( const stack of await nested.all() ) {
@@ -90,6 +101,13 @@ test.describe( 'Style spacing', () => {
 
 		// A gap set on the block wins.
 		expect( await gaps( dialog.locator( '.has-own-gap' ) ) ).toEqual( [
+			40, 40, 40,
+		] );
+
+		expect( await gaps( dialog.locator( '.row-0' ) ) ).toEqual( [
+			12, 12, 12,
+		] );
+		expect( await gaps( dialog.locator( '.row-1' ) ) ).toEqual( [
 			40, 40, 40,
 		] );
 	} );
