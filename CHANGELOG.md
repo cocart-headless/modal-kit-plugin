@@ -32,6 +32,7 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - The Accent and Fonts choices have a line between each option, like the block editor's Color panel.
 - Modal Kit's own styles use one spacing scale: the padding, widths, gaps and the close button's place are the same for each kind of modal. Split modals are wider, so their text has more room, and videos fill their panel with the close button just above. Styles that follow your theme don't change.
 - A Video block with no video yet shows an outlined frame with a play mark, instead of empty space.
+- Video modals with a style that follows your theme put the close button 8px above the player's corner, as Modal Kit's own styles do, and the player fills the panel (#20).
 
 ### Privacy
 

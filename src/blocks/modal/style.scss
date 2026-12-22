@@ -559,13 +559,18 @@ dialog.modal-kit:not([open]) {
 .modal-kit--video {
 	--modal-kit-video-ratio: 16 / 9;
 
+	// The player and its text fill the panel, so the close button sits just
+	// above the player's corner instead of out at the panel's edge.
+	--modal-kit-content: 100%;
+	--wp--style--global--content-size: 100%;
+
 	&.has-overlay::before {
 		opacity: max(var(--modal-kit-overlay-opacity, 0.92), 0.85);
 	}
 
 	> .modal-kit__panel {
-		width: min(100% - 2 * var(--modal-kit-gutter), 70rem, (100dvh - 9rem) * var(--modal-kit-video-ratio));
-		padding: 3.5rem 0 1rem;
+		width: min(100% - 2 * var(--modal-kit-gutter), 70rem, (100dvh - 24rem) * var(--modal-kit-video-ratio));
+		padding: calc(44px + 0.5rem) 0 1rem;
 		overflow: visible;
 		border-radius: 0;
 		background: transparent;
@@ -648,6 +653,11 @@ dialog.modal-kit:not([open]) {
 	max-height: 100%;
 	margin: 0;
 	padding: 4rem 0 1.5rem;
+
+	> .modal-kit__close {
+		inset-block-start: 0.5rem;
+		inset-inline-end: 0.5rem;
+	}
 }
 
 // Click-to-load screen: nothing loads from a video service until tapped.

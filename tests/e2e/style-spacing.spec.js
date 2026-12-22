@@ -174,41 +174,51 @@ test.describe( 'Style spacing', () => {
 		}
 	} );
 
-	test( 'the video fills its panel, just below the close button', async ( {
-		page,
-		requestUtils,
-	} ) => {
-		await createModal( requestUtils, {
-			slug: 'space-video',
-			attributes: {
-				modalLayout: 'video',
-				className: 'is-style-harbor',
-			},
-			inner: `<!-- wp:video -->
+	// A Modal Kit style, and one that follows the theme.
+	for ( const [ slug, className ] of [
+		[ 'space-video', 'is-style-harbor' ],
+		[ 'space-video-theme', undefined ],
+	] ) {
+		test( `the video fills its panel, just below the close button (${ className || 'theme' })`, async ( {
+			page,
+			requestUtils,
+		} ) => {
+			await createModal( requestUtils, {
+				slug,
+				attributes: {
+					modalLayout: 'video',
+					...( className ? { className } : {} ),
+				},
+				inner: `<!-- wp:video -->
 <figure class="wp-block-video"><video controls src="/missing.mp4"></video></figure>
 <!-- /wp:video -->
 
 ${ TEXT }`,
+			} );
+			await page.setViewportSize( { width: 1280, height: 800 } );
+			await page.goto( `/?modal=${ slug }` );
+			const dialog = page.locator( `#modal-${ slug }` );
+			await expect( dialog ).toBeVisible();
+
+			const player = await dialog
+				.locator( '.wp-block-video' )
+				.boundingBox();
+			const close = await dialog
+				.getByRole( 'button', { name: 'Close' } )
+				.boundingBox();
+			expect( player.y - close.y - close.height ).toBeCloseTo( 8, 0 );
+			expect( close.x + close.width ).toBeCloseTo(
+				player.x + player.width,
+				0
+			);
+
+			// The text and button below it are on the screen too.
+			const button = await dialog
+				.locator( '.wp-block-button' )
+				.boundingBox();
+			expect( button.y + button.height ).toBeLessThan( 800 );
 		} );
-		await page.setViewportSize( { width: 1280, height: 800 } );
-		await page.goto( '/?modal=space-video' );
-		const dialog = page.locator( '#modal-space-video' );
-		await expect( dialog ).toBeVisible();
-
-		const player = await dialog.locator( '.wp-block-video' ).boundingBox();
-		const close = await dialog
-			.getByRole( 'button', { name: 'Close' } )
-			.boundingBox();
-		expect( player.y - close.y - close.height ).toBeCloseTo( 8, 0 );
-		expect( close.x + close.width ).toBeCloseTo(
-			player.x + player.width,
-			0
-		);
-
-		// The text and button below it are on the screen too.
-		const button = await dialog.locator( '.wp-block-button' ).boundingBox();
-		expect( button.y + button.height ).toBeLessThan( 800 );
-	} );
+	}
 
 	test( 'an empty video block holds its place', async ( {
 		page,
