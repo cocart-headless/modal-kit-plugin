@@ -202,6 +202,49 @@ test.describe( 'Layouts', () => {
 		} );
 	}
 
+	// A Cover saves its minimum height as an inline style.
+	for ( const position of [ 'media-left', 'media-right' ] ) {
+		test( `a tall Cover fills its half of a split modal: ${ position }`, async ( {
+			page,
+			requestUtils,
+		} ) => {
+			const post = await createModal( requestUtils, {
+				slug: 'tall-cover',
+				attributes: { modalLayout: 'split', position },
+				inner: `<!-- wp:cover {"customOverlayColor":"#6a584b","isUserOverlayColor":true,"minHeight":700} -->
+<div class="wp-block-cover" style="min-height:700px"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim" style="background-color:#6a584b"></span><div class="wp-block-cover__inner-container"></div></div>
+<!-- /wp:cover -->
+
+<!-- wp:paragraph -->
+<p>New coffee on Monday.</p>
+<!-- /wp:paragraph -->`,
+			} );
+
+			await page.setViewportSize( VIEWPORTS.desktop );
+			await page.goto( '/?modal=tall-cover' );
+			const panel = page.locator(
+				'#modal-tall-cover > .modal-kit__panel'
+			);
+			await expect( panel ).toBeVisible();
+
+			const { height, content, media } = await panel.evaluate(
+				( node ) => ( {
+					height: node.clientHeight,
+					content: node.scrollHeight,
+					media: node.querySelector( '.wp-block-cover' ).offsetHeight,
+				} )
+			);
+			expect( content ).toBe( height );
+			expect( media ).toBe( height );
+
+			await requestUtils.rest( {
+				path: `/wp/v2/mk_modal/${ post.id }`,
+				method: 'DELETE',
+				params: { force: true },
+			} );
+		} );
+	}
+
 	for ( const [ viewportName, viewport ] of Object.entries( VIEWPORTS ) ) {
 		for ( const [ layout ] of LAYOUTS ) {
 			test( `${ layout } matches in the editor and on the front end (${ viewportName })`, async ( {
