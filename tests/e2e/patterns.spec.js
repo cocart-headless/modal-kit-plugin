@@ -13,6 +13,7 @@ const PATTERNS = [
 	[ 'Product drop', 'corner' ],
 	[ 'Event announcement', 'drawer' ],
 	[ 'Video tour', 'video' ],
+	[ 'Maintenance notice', 'centered' ],
 ];
 
 const HARD_CODED_COLOR = /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|oklch\(/i;
@@ -145,14 +146,14 @@ test.describe( 'Pattern picker', () => {
 			.getByRole( 'list', { name: 'Starters' } )
 			.getByRole( 'listitem' );
 
-		await expect( cards ).toHaveCount( 7 );
+		await expect( cards ).toHaveCount( 8 );
 
 		await picker
 			.getByRole( 'button', { name: /^Promo & discount/ } )
 			.click();
 		await expect( cards ).toHaveCount( 2 );
 
-		await picker.getByRole( 'button', { name: /^All\s*7$/ } ).click();
+		await picker.getByRole( 'button', { name: /^All\s*8$/ } ).click();
 		await picker
 			.getByRole( 'button', { name: 'Drawer', exact: true } )
 			.click();

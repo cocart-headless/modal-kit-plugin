@@ -2,6 +2,12 @@
 
 All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.2.0 - Unreleased
+
+### Added
+
+- Maintenance notice, a starter for planned work or a move. Set its dates in Display rules and it shows only while you need it.
+
 ## 1.1.0 - Unreleased
 
 ### Added

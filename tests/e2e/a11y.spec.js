@@ -40,6 +40,7 @@ const STARTERS = [
 	'product-drop',
 	'event-announcement',
 	'video-tour',
+	'maintenance-notice',
 ];
 
 /**

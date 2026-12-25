@@ -23,6 +23,7 @@ class PatternsTest extends WP_UnitTestCase {
 		'modal-kit/product-drop'       => 'corner',
 		'modal-kit/event-announcement' => 'drawer',
 		'modal-kit/video-tour'         => 'video',
+		'modal-kit/maintenance-notice' => 'centered',
 	);
 
 	public function test_starters_are_registered_for_modals_only() {
