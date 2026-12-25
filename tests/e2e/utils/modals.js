@@ -176,7 +176,9 @@ function resetDismissals( requestUtils ) {
 }
 
 module.exports = {
+	CONTENT,
 	SHORT_SPLIT,
+	SPLIT_CONTENT,
 	createModal,
 	deleteAllModals,
 	freshStorage,

@@ -281,6 +281,53 @@ test.describe( 'Video', () => {
 		await expect( link ).toBeFocused();
 	} );
 
+	test( 'a video file fits the lightbox’s player, whatever its size', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		const created = await requestUtils.createPage( {
+			title: 'Film page',
+			status: 'publish',
+			content: `<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"modalKitVideoLightbox":true} -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://example.com/film.mp4">Watch the film</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->`,
+		} );
+		await page.route( 'https://example.com/film.mp4', ( route ) =>
+			route.abort()
+		);
+
+		for ( const viewport of [
+			{ width: 1280, height: 800 },
+			{ width: 390, height: 844 },
+		] ) {
+			await page.setViewportSize( viewport );
+			await page.goto( new URL( created.link ).pathname );
+			await page.getByRole( 'link', { name: 'Watch the film' } ).click();
+
+			const video = page.locator( '#modal-video-lightbox video' );
+			await expect( video ).toBeVisible();
+			// The size of a 1080p file, which this test doesn't have.
+			await video.evaluate( ( node ) => {
+				node.width = 1920;
+				node.height = 1080;
+			} );
+
+			const [ player, film ] = await video.evaluate( ( node ) =>
+				[ node.parentElement, node ].map( ( element ) => {
+					const { x, y, width, height } =
+						element.getBoundingClientRect();
+					return [ x, y, width, height ].map( Math.round );
+				} )
+			);
+			expect( film ).toEqual( player );
+			expect( film[ 0 ] + film[ 2 ] ).toBeLessThanOrEqual(
+				viewport.width
+			);
+		}
+	} );
+
 	test( 'the Video panel appears for modals with video', async ( {
 		admin,
 		editor,

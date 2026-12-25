@@ -2,6 +2,13 @@
 
 All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- A video file played in the video lightbox fits its player. A file larger than the player ran off the screen.
+- With Modal Kit Pro, a modal in an A/B test keeps its layout: a split modal keeps its two halves, a full-screen modal its centered column, and a bar its row.
+
 ## 1.0.4 - 2026-12-25
 
 ### Fixed

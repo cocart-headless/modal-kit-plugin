@@ -123,6 +123,20 @@ dialog.modal-kit:not([open]) {
 	--modal-kit-width: var(--modal-kit-wide);
 }
 
+// The blocks in the panel. Pro wraps them in an A/B variant, whose wrapper has
+// no box of its own (`display: contents`), so the blocks of the variant
+// showing take the rules too. `:where` keeps them as easy to override as the
+// panel's own.
+$variant: ":where(.modal-kit__variant:is([data-modal-kit-variant-active], .is-variant-active))";
+
+@mixin panel-blocks {
+
+	&,
+	> #{$variant} {
+		@content;
+	}
+}
+
 .modal-kit__panel {
 	position: relative;
 	z-index: 1;
@@ -139,8 +153,11 @@ dialog.modal-kit:not([open]) {
 	box-shadow: var(--mk-shadow, none);
 	place-self: center;
 
-	> :first-child {
-		margin-block-start: 0;
+	@include panel-blocks {
+
+		> :first-child {
+			margin-block-start: 0;
+		}
 	}
 }
 
@@ -312,9 +329,12 @@ dialog.modal-kit:not([open]) {
 		border-radius: 0;
 		place-self: start stretch;
 
-		> :not(.modal-kit__close) {
-			max-width: none;
-			margin: 0 !important;
+		@include panel-blocks {
+
+			> :not(.modal-kit__close) {
+				max-width: none;
+				margin: 0 !important;
+			}
 		}
 	}
 
@@ -360,14 +380,17 @@ dialog.modal-kit:not([open]) {
 	> .modal-kit__panel {
 		text-align: center;
 
-		> :not(.modal-kit__close, .modal-kit__pause, .alignfull) {
-			width: 100%;
-			max-width: var(--modal-kit-content);
-			margin-inline: auto;
-		}
+		@include panel-blocks {
 
-		> .wp-block-buttons:not([class*="is-content-justification-"]) {
-			justify-content: center;
+			> :not(.modal-kit__close, .modal-kit__pause, .alignfull) {
+				width: 100%;
+				max-width: var(--modal-kit-content);
+				margin-inline: auto;
+			}
+
+			> .wp-block-buttons:not([class*="is-content-justification-"]) {
+				justify-content: center;
+			}
 		}
 	}
 }
@@ -420,51 +443,58 @@ dialog.modal-kit:not([open]) {
 		overflow: hidden auto;
 		border-radius: max(var(--mk-radius-panel, 0px), 0.25rem);
 
-		> :not(:first-child, .modal-kit__close) {
-			box-sizing: border-box;
-			width: auto;
-			max-width: none;
+		@include panel-blocks {
 
-			margin-inline: 50% 0 !important;
-			padding-inline: var(--modal-kit-split-space);
+			> :not(:first-child, .modal-kit__close) {
+				box-sizing: border-box;
+				width: auto;
+				max-width: none;
 
-			[dir="rtl"] & {
-				margin-inline: 0 50% !important;
+				margin-inline: 50% 0 !important;
+				padding-inline: var(--modal-kit-split-space);
+
+				[dir="rtl"] & {
+					margin-inline: 0 50% !important;
+				}
 			}
-		}
 
-		// Physical, like every position (see Corner), and not a logical inset either:
-		// that follows the block's own direction, and a Cover's isn't the page's.
-		> :first-child {
-			position: absolute;
-			inset: 0 auto 0 0;
-			box-sizing: border-box;
-			width: 50%;
-			max-width: none;
-			height: 100%;
-			min-height: 0;
-			margin: 0 !important;
-		}
+			// Physical, like every position (see Corner), and not a logical inset
+			// either: that follows the block's own direction, and a Cover's isn't
+			// the page's.
+			> :first-child {
+				position: absolute;
+				inset: 0 auto 0 0;
+				box-sizing: border-box;
+				width: 50%;
+				max-width: none;
+				height: 100%;
+				min-height: 0;
+				margin: 0 !important;
+			}
 
-		> :first-child img {
-			width: 100%;
-			height: 100%;
-			object-fit: cover;
+			> :first-child:where(:not(.modal-kit__variant)) img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
 		}
 	}
 
 	&.modal-kit--pos-media-right > .modal-kit__panel {
 
-		> :not(:first-child, .modal-kit__close) {
-			margin-inline: 0 50% !important;
+		@include panel-blocks {
 
-			[dir="rtl"] & {
-				margin-inline: 50% 0 !important;
+			> :not(:first-child, .modal-kit__close) {
+				margin-inline: 0 50% !important;
+
+				[dir="rtl"] & {
+					margin-inline: 50% 0 !important;
+				}
 			}
-		}
 
-		> :first-child {
-			inset: 0 0 0 auto;
+			> :first-child {
+				inset: 0 0 0 auto;
+			}
 		}
 	}
 
@@ -475,17 +505,20 @@ dialog.modal-kit:not([open]) {
 		min-height: 0;
 		padding-block-start: 0;
 
-		> :not(:first-child, .modal-kit__close) {
-			margin-inline: 0 !important;
-		}
+		@include panel-blocks {
 
-		> :first-child {
-			position: relative;
-			inset: auto;
-			width: 100%;
-			min-height: 0 !important;
-			height: 12rem;
-			margin: 0 0 var(--modal-kit-split-space) !important;
+			> :not(:first-child, .modal-kit__close) {
+				margin-inline: 0 !important;
+			}
+
+			> :first-child {
+				position: relative;
+				inset: auto;
+				width: 100%;
+				min-height: 0 !important;
+				height: 12rem;
+				margin: 0 0 var(--modal-kit-split-space) !important;
+			}
 		}
 	}
 }
@@ -586,7 +619,7 @@ dialog.modal-kit:not([open]) {
 		}
 	}
 
-	.wp-block-embed__wrapper iframe,
+	.wp-block-embed__wrapper :is(iframe, video),
 	.wp-block-video video {
 		position: absolute;
 		inset: 0;
@@ -710,8 +743,11 @@ dialog.modal-kit:not([open]) {
 .is-mobile.modal-kit--bar > .modal-kit__panel {
 	justify-content: flex-start;
 
-	> .is-layout-flex {
-		justify-content: flex-start;
+	@include panel-blocks {
+
+		> .is-layout-flex {
+			justify-content: flex-start;
+		}
 	}
 }
 
@@ -769,17 +805,20 @@ dialog.modal-kit:not([open]) {
 	min-height: 0;
 	padding-block-start: 0;
 
-	> :not(:first-child, .modal-kit__close) {
-		margin-inline: 0 !important;
-	}
+	@include panel-blocks {
 
-	> :first-child {
-		position: relative;
-		inset: auto;
-		width: 100%;
-		min-height: 0 !important;
-		height: 10rem;
-		margin: 0 0 var(--modal-kit-split-space) !important;
+		> :not(:first-child, .modal-kit__close) {
+			margin-inline: 0 !important;
+		}
+
+		> :first-child {
+			position: relative;
+			inset: auto;
+			width: 100%;
+			min-height: 0 !important;
+			height: 10rem;
+			margin: 0 0 var(--modal-kit-split-space) !important;
+		}
 	}
 }
 
