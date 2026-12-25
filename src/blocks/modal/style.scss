@@ -468,7 +468,8 @@ $variant: ":where(.modal-kit__variant:is([data-modal-kit-variant-active], .is-va
 				width: 50%;
 				max-width: none;
 				height: 100%;
-				min-height: 0;
+				// A Cover saves its minimum height inline.
+				min-height: 0 !important;
 				margin: 0 !important;
 			}
 
