@@ -2,14 +2,15 @@
  * Import a style: reads a .json file, draws its tile, lets the
  * name and description change, and runs the checks before saving: what was
  * found and filled in from Fieldnote, the contrast test (a warning: low
- * contrast can still be imported), fonts the site doesn't have, and a
- * name that's taken. The server
+ * contrast can still be imported), fonts the site doesn't have, with an
+ * offer to install those Google Fonts has, and a name that's taken. The server
  * runs the same checks again (StyleSchema.php) and decides.
  */
 import { __, _n, sprintf } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 import {
 	Button,
+	CheckboxControl,
 	FormFileUpload,
 	Modal,
 	Notice,
@@ -19,6 +20,7 @@ import {
 import { useEffect, useState } from '@wordpress/element';
 
 import StyleTile from '../style-tile';
+import { findFonts, installFont } from './google-fonts';
 import {
 	contrastCheck,
 	freeSlug,
@@ -57,12 +59,20 @@ export function tileOf( style ) {
  */
 export function missingFonts( style, have ) {
 	const known = have.map( ( name ) => name.toLowerCase() );
+	// Fonts devices have themselves (Styles::DEVICE_FONTS).
 	const generic = [
 		'serif',
 		'sans-serif',
 		'monospace',
 		'system-ui',
 		'cursive',
+		'ui-monospace',
+		'ui-sans-serif',
+		'ui-serif',
+		'ui-rounded',
+		'-apple-system',
+		'blinkmacsystemfont',
+		'georgia',
 	];
 	const missing = [];
 
@@ -121,6 +131,11 @@ export default function StyleImport( {
 	const [ library, setLibrary ] = useState( null );
 	const [ error, setError ] = useState( '' );
 	const [ busy, setBusy ] = useState( false );
+	// Missing fonts Google Fonts has, and those not to install.
+	const [ google, setGoogle ] = useState( [] );
+	const [ skipped, setSkipped ] = useState( [] );
+	// The saved style, when a font it uses couldn't be installed.
+	const [ partly, setPartly ] = useState( null );
 
 	useEffect( () => {
 		apiFetch( { path: '/modal-kit/v1/styles' } )
@@ -135,6 +150,26 @@ export default function StyleImport( {
 	const contrast = style ? contrastCheck( style ) : null;
 	const fonts =
 		style && library ? missingFonts( style, library.fonts ?? [] ) : [];
+	const missing = fonts.map( ( item ) => item.font ).join( '|' );
+
+	useEffect( () => {
+		let current = true;
+
+		setGoogle( [] );
+
+		if ( missing ) {
+			// People who can't add fonts, and sites that can't reach the
+			// list, keep the plain warning.
+			findFonts( readStyle( raw ).style.font )
+				.then( ( found ) => current && setGoogle( found ) )
+				.catch( () => {} );
+		}
+
+		return () => {
+			current = false;
+		};
+	}, [ missing, raw ] );
+
 	const existing = style
 		? ( library?.styles ?? [] ).find(
 				( item ) =>
@@ -181,6 +216,7 @@ export default function StyleImport( {
 				setLabel( result.style.label );
 				setDescription( result.style.description );
 				setMode( 'copy' );
+				setSkipped( [] );
 			} )
 			.catch( () => {
 				setRaw( null );
@@ -208,6 +244,24 @@ export default function StyleImport( {
 					mode: replaceable ? mode : 'copy',
 				},
 			} );
+
+			// The style is saved whatever happens to its fonts.
+			const failed = [];
+
+			for ( const font of google ) {
+				if ( ! skipped.includes( font.font ) ) {
+					await installFont( font ).catch( () =>
+						failed.push( font.font )
+					);
+				}
+			}
+
+			if ( failed.length ) {
+				setPartly( { result, failed } );
+				setBusy( false );
+				return;
+			}
+
 			onImported( result );
 		} catch ( failure ) {
 			setError( failure.message );
@@ -217,6 +271,35 @@ export default function StyleImport( {
 
 	const colors = read?.found?.color ?? 0;
 	const corners = read?.found?.radius ?? 0;
+
+	if ( partly ) {
+		const done = () => onImported( partly.result );
+
+		return (
+			<Modal
+				title={ __( 'Style imported', 'modal-kit' ) }
+				onRequestClose={ done }
+				className="modal-kit-style-import"
+			>
+				<Notice status="warning" isDismissible={ false }>
+					{ sprintf(
+						/* translators: 1: style name, 2: list of fonts. */
+						__(
+							'“%1$s” is ready to use, but these fonts couldn’t be installed: %2$s. Add them in Appearance → Fonts.',
+							'modal-kit'
+						),
+						partly.result.item.label,
+						partly.failed.join( ', ' )
+					) }
+				</Notice>
+				<div className="modal-kit-style-import__actions">
+					<Button variant="primary" onClick={ done }>
+						{ __( 'Done', 'modal-kit' ) }
+					</Button>
+				</div>
+			</Modal>
+		);
+	}
 
 	return (
 		<Modal
@@ -398,16 +481,56 @@ export default function StyleImport( {
 									),
 									item.font
 								) }
-								<span className="modal-kit-style-import__detail">
-									{ sprintf(
-										/* translators: %s: fallback font family. */
-										__(
-											'%s is used until you upload it in Appearance → Fonts.',
+								{ google.some(
+									( { font } ) => font === item.font
+								) && (
+									<CheckboxControl
+										__nextHasNoMarginBottom
+										className="modal-kit-style-import__font"
+										label={ sprintf(
+											/* translators: %s: font family. */
+											__(
+												'Install %s from Google Fonts',
+												'modal-kit'
+											),
+											item.font
+										) }
+										help={ __(
+											'Your browser downloads it from Google once. Visitors get it from your site.',
 											'modal-kit'
-										),
-										item.fallback
-									) }
-								</span>
+										) }
+										checked={
+											! skipped.includes( item.font )
+										}
+										disabled={ busy }
+										onChange={ ( on ) =>
+											setSkipped(
+												on
+													? skipped.filter(
+															( font ) =>
+																font !==
+																item.font
+														)
+													: [ ...skipped, item.font ]
+											)
+										}
+									/>
+								) }
+								{ ( skipped.includes( item.font ) ||
+									! google.some(
+										( { font } ) => font === item.font
+									) ) && (
+									<span className="modal-kit-style-import__detail">
+										{ sprintf(
+											/* translators: %s: fallback font family. */
+											__(
+												'%s is used until you upload it in Appearance → Fonts.',
+												'modal-kit'
+											),
+											item.fallback
+										) }
+									</span>
+								) }
 							</Check>
 						) ) }
 						{ renamed && (

@@ -4,7 +4,7 @@
  * import → apply → export round trip that gives the same JSON, deleting a
  * style in use, and the picker's look in Twenty Twenty-Five and Ollie.
  */
-const { writeFileSync, mkdtempSync } = require( 'node:fs' );
+const { readFileSync, writeFileSync, mkdtempSync } = require( 'node:fs' );
 const { join } = require( 'node:path' );
 const { tmpdir } = require( 'node:os' );
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
@@ -256,6 +256,213 @@ test.describe( 'Style picker', () => {
 		await search.press( 'Escape' );
 		await expect( search ).toHaveValue( '' );
 		await expect( group.getByRole( 'radio' ) ).toHaveCount( 13 );
+	} );
+
+	test.describe( 'a missing Google font', () => {
+		const LORA = 'https://fonts.gstatic.com/s/lora/';
+
+		const removeLora = async ( requestUtils ) => {
+			const families = await requestUtils.rest( {
+				path: '/wp/v2/font-families',
+				params: { slug: 'lora' },
+			} );
+
+			for ( const { id } of families ) {
+				await requestUtils.rest( {
+					path: `/wp/v2/font-families/${ id }`,
+					params: { force: true },
+					method: 'DELETE',
+				} );
+			}
+		};
+
+		/**
+		 * Opens the import dialog with a style whose headings use Lora.
+		 *
+		 * @param {Object} page Page.
+		 * @return {Promise<Object>} The dialog.
+		 */
+		const chooseLora = async ( page ) => {
+			const style = JSON.parse( TERRACOTTA );
+			style.font.head = 'Lora, Georgia, serif';
+			const file = join(
+				mkdtempSync( join( tmpdir(), 'modal-kit-style-' ) ),
+				'lora.json'
+			);
+			writeFileSync( file, JSON.stringify( style ) );
+
+			// What Google Fonts has, without asking it.
+			await page.route( /style-fonts/, ( route ) =>
+				route.request().method() === 'GET'
+					? route.fulfill( {
+							json: {
+								fonts: [
+									{
+										font: 'Lora',
+										name: 'Lora',
+										slug: 'lora',
+										fontFamily: 'Lora, serif',
+										fontFace: [
+											{
+												src: `${ LORA }400.woff2`,
+												fontWeight: '400',
+												fontStyle: 'normal',
+												fontFamily: 'Lora',
+											},
+										],
+									},
+								],
+							},
+						} )
+					: route.continue()
+			);
+
+			const chooser = page.waitForEvent( 'filechooser' );
+			const dialog = page.getByRole( 'dialog', {
+				name: 'Import a style',
+			} );
+			await dialog
+				.getByRole( 'button', { name: 'Choose a file' } )
+				.click();
+			await ( await chooser ).setFiles( file );
+
+			return dialog;
+		};
+
+		const openImport = async ( { admin, editor, page } ) => {
+			const { sidebar } = await openPicker( admin, editor, page );
+			await sidebar
+				.getByRole( 'button', { name: 'Style actions' } )
+				.click();
+			await page
+				.getByRole( 'menuitem', { name: /Import style/ } )
+				.click();
+		};
+
+		// Out of the Font Library, and turned off for the site.
+		const forgetLora = async ( { requestUtils } ) => {
+			await removeLora( requestUtils );
+
+			const [ theme ] = await requestUtils.rest( {
+				path: '/wp/v2/themes',
+				params: { status: 'active' },
+			} );
+			const path = new URL(
+				theme._links[ 'wp:user-global-styles' ][ 0 ].href
+			).href.match( /\/wp\/v2\/global-styles\/\d+/ )[ 0 ];
+			const { settings } = await requestUtils.rest( {
+				path,
+				params: { context: 'edit' },
+			} );
+			const custom = settings?.typography?.fontFamilies?.custom;
+
+			if ( custom ) {
+				settings.typography.fontFamilies.custom = custom.filter(
+					( { slug } ) => slug !== 'lora'
+				);
+				await requestUtils.rest( {
+					path,
+					method: 'POST',
+					data: { settings },
+				} );
+			}
+		};
+
+		test.beforeEach( forgetLora );
+		test.afterAll( forgetLora );
+
+		test( 'is installed to the site and used', async ( {
+			admin,
+			editor,
+			page,
+		} ) => {
+			await page.route( `${ LORA }**`, ( route ) =>
+				route.fulfill( {
+					contentType: 'font/woff2',
+					headers: { 'access-control-allow-origin': '*' },
+					body: readFileSync(
+						'assets/fonts/ibm-plex-mono-latin-400.woff2'
+					),
+				} )
+			);
+			await openImport( { admin, editor, page } );
+			const dialog = await chooseLora( page );
+
+			await expect(
+				dialog.getByLabel( 'Install Lora from Google Fonts' )
+			).toBeChecked();
+			await dialog
+				.getByRole( 'button', { name: 'Import and apply' } )
+				.click();
+			// Five requests, one after another.
+			await expect( dialog ).toBeHidden( { timeout: 20000 } );
+
+			// It shows in the canvas without a reload.
+			expect(
+				await page
+					.frame( 'editor-canvas' )
+					.evaluate( () =>
+						[ ...document.fonts ].some(
+							( { family } ) => family === 'Lora'
+						)
+					)
+			).toBe( true );
+
+			// Visitors get the file from the site.
+			await page.goto( '/' );
+			const css = await page
+				.locator( 'style.wp-fonts-local' )
+				.textContent();
+			const [ , src ] = css.match(
+				/font-family:\s*Lora;[^}]*url\(['"]?([^'")]+)/
+			);
+			expect( new URL( src ).host ).toBe( new URL( page.url() ).host );
+			expect( ( await page.request.get( src ) ).status() ).toBe( 200 );
+		} );
+
+		test( 'can be left out, and a failed download still imports the style', async ( {
+			admin,
+			editor,
+			page,
+			requestUtils,
+		} ) => {
+			let asked = 0;
+			await page.route( `${ LORA }**`, ( route ) => {
+				asked++;
+				return route.abort();
+			} );
+			await openImport( { admin, editor, page } );
+			const dialog = await chooseLora( page );
+			const box = dialog.getByLabel( 'Install Lora from Google Fonts' );
+
+			await box.uncheck();
+			await expect( dialog ).toContainText(
+				'Georgia is used until you upload it in Appearance → Fonts.'
+			);
+			expect( asked ).toBe( 0 );
+
+			await box.check();
+			await dialog
+				.getByRole( 'button', { name: 'Import and apply' } )
+				.click();
+
+			const done = page.getByRole( 'dialog', { name: 'Style imported' } );
+			await expect( done ).toContainText(
+				'these fonts couldn’t be installed: Lora'
+			);
+			await done.getByRole( 'button', { name: 'Done' } ).click();
+			await expect( done ).toBeHidden();
+
+			expect(
+				( await editor.getBlocks() )[ 0 ].attributes.className
+			).toBe( 'is-style-terracotta' );
+			expect(
+				await requestUtils.rest( {
+					path: '/wp/v2/font-families',
+					params: { slug: 'lora' },
+				} )
+			).toEqual( [] );
+		} );
 	} );
 
 	test( 'import → apply → export gives the same JSON', async ( {

@@ -2,6 +2,17 @@
 
 All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.2.0 - Unreleased
+
+### Added
+
+- Importing a style can install its fonts. When a style uses a Google font your site doesn't have, a ticked box in the import dialog installs it to your site, with only the weights the style uses.
+
+### Fixed
+
+- Importing a style no longer says Georgia and system fonts are missing.
+- Importing a style now says when a font is in your Font Library but turned off.
+
 ## 1.1.0 - Unreleased
 
 ### Added
