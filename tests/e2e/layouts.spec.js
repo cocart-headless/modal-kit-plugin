@@ -9,6 +9,7 @@ const {
 	createModal,
 	deleteAllModals,
 	newBlankModal,
+	SHORT_SPLIT,
 } = require( './utils/modals' );
 
 const LAYOUTS = [
@@ -120,6 +121,49 @@ test.describe( 'Layouts', () => {
 			sidebar.getByRole( 'radio', { name: 'Editorial' } )
 		).toBeVisible();
 	} );
+
+	// Short text once left a gap above the media (the split's minimum height).
+	for ( const [ name, viewportName, attributes ] of [
+		[ 'a phone sheet', 'mobile', { position: 'media-left' } ],
+		[ 'media on top', 'desktop', { position: 'media-top' } ],
+		[
+			'media on top, full screen on a phone',
+			'mobile',
+			{ position: 'media-top', mobileLayout: 'full' },
+		],
+	] ) {
+		test( `split media starts at the panel's top with short text: ${ name }`, async ( {
+			page,
+			requestUtils,
+		} ) => {
+			const post = await createModal( requestUtils, {
+				slug: 'short-split',
+				attributes: { modalLayout: 'split', ...attributes },
+				inner: SHORT_SPLIT,
+			} );
+
+			await page.setViewportSize( VIEWPORTS[ viewportName ] );
+			await page.goto( '/?modal=short-split' );
+			const panel = page.locator(
+				'#modal-short-split > .modal-kit__panel'
+			);
+			await expect( panel ).toBeVisible();
+
+			// Offsets ignore the opening animation's transform.
+			const { gap, media } = await panel.evaluate( ( node ) => ( {
+				gap: node.firstElementChild.offsetTop - node.scrollTop,
+				media: node.firstElementChild.offsetHeight,
+			} ) );
+			expect( gap ).toBe( 0 );
+			expect( media ).toBeGreaterThan( 100 );
+
+			await requestUtils.rest( {
+				path: `/wp/v2/mk_modal/${ post.id }`,
+				method: 'DELETE',
+				params: { force: true },
+			} );
+		} );
+	}
 
 	for ( const [ viewportName, viewport ] of Object.entries( VIEWPORTS ) ) {
 		for ( const [ layout ] of LAYOUTS ) {

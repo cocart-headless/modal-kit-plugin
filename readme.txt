@@ -143,6 +143,7 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 * Fix: Settings → Styles: a selected style's checkbox shows its tick.
 * Fix: In the video lightbox, captions, links, buttons and the Close label use the style's dark colors, so they can be read on the dark backdrop in every built-in style.
 * Fix: In Modal Kit's own styles, blocks inside groups, rows, columns, forms and steps use the style's spacing instead of the theme's, so text is spaced the same in every layout.
+* Fix: Split modals with the photo on top, as they are on phones, have no gap above the photo when the text is short.
 
 = 1.0.3 - 2026-12-12 =
 * Fix: With Modal Kit Pro active, opening the editor on a template (such as the video block's "Turn it into a modal") no longer stops with an error.

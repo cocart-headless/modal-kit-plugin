@@ -43,7 +43,10 @@ class IntegrationsTest extends WP_UnitTestCase {
 	 */
 	private function modals_on_page( $on_page ) {
 		$property = new ReflectionProperty( Render::class, 'on_page' );
-		$property->setAccessible( true );
+		// Needed before PHP 8.1, deprecated in 8.5.
+		if ( PHP_VERSION_ID < 80100 ) {
+			$property->setAccessible( true );
+		}
 		$property->setValue( null, $on_page );
 	}
 
@@ -60,7 +63,9 @@ class IntegrationsTest extends WP_UnitTestCase {
 		);
 
 		$this->assertSame( array( $this->folder(), '/wp-content/plugins/an-add-on/' ), Optimizers::paths() );
-		$this->assertStringEndsWith( '/modal-kit/', $this->folder() );
+		// The folder's name depends on where the plugin is checked out.
+		$this->assertStringStartsWith( '/wp-content/plugins/', $this->folder() );
+		$this->assertStringEndsWith( '/', $this->folder() );
 	}
 
 	/**

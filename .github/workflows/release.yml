@@ -9,23 +9,47 @@ name: Release
 # publish signs the zip and makes the GitHub release (zip and .sig). Sites get
 # their updates from packages.cocartheadless.com. Modal Kit isn't on
 # WordPress.org.
+#
+# It can also be run by hand from the Actions tab, to finish a release that
+# failed or to release without pushing a tag. Choose the branch to release and
+# type its version. The same stages run, then the tag is made. If the tag is
+# already on another commit, tick "Move the tag". A version that has its zip
+# and signature is never replaced.
 
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, such as 1.0.4. It must match the plugin's.
+        required: true
+        type: string
+      move_tag:
+        description: Move the tag here if it's on another commit
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
+concurrency:
+  group: release-${{ inputs.version && format('v{0}', inputs.version) || github.ref_name }}
+
 jobs:
   version:
-    name: Check the tag matches the plugin's version
+    name: Check the version can be released
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          version="${GITHUB_REF_NAME#v}"
-          grep -Eq "^ \* Version: +${version}\s*$" modal-kit.php
+      - id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
+          MOVE_TAG: ${{ inputs.move_tag }}
+        run: bash bin/release-check.sh
 
   development:
     needs: version
@@ -37,10 +61,12 @@ jobs:
 
   publish:
     name: Build and publish Modal Kit
-    needs: testing
+    needs: [version, testing]
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -56,14 +82,31 @@ jobs:
         env:
           MODAL_KIT_SIGNING_KEY: ${{ secrets.MODAL_KIT_SIGNING_KEY }}
           MODAL_KIT_PREVIOUS_PUBLIC_KEY: ${{ vars.MODAL_KIT_PREVIOUS_PUBLIC_KEY }}
-        run: node bin/sign-package.mjs "releases/modal-kit-${GITHUB_REF_NAME#v}.zip"
+        run: node bin/sign-package.mjs "releases/modal-kit-${VERSION}.zip"
       - name: Publish the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          case "$GITHUB_REF_NAME" in
+          tag="v${VERSION}"
+          files=("releases/modal-kit-${VERSION}.zip" "releases/modal-kit-${VERSION}.zip.sig")
+
+          case "$VERSION" in
             *-*) prerelease=--prerelease ;;
             *) prerelease= ;;
           esac
-          gh release create "$GITHUB_REF_NAME" releases/modal-kit-*.zip releases/modal-kit-*.zip.sig \
-            --title "Modal Kit ${GITHUB_REF_NAME#v}" --generate-notes $prerelease
+
+          # A run by hand makes the tag, or moves it: the version job has
+          # checked that it may. A tag made with this token starts no new run.
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            git tag -f "$tag"
+            git push -f origin "refs/tags/$tag"
+          fi
+
+          # An earlier attempt can have left the release with no files.
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release upload "$tag" "${files[@]}" --clobber
+            gh release edit "$tag" --draft=false
+          else
+            gh release create "$tag" "${files[@]}" --verify-tag \
+              --title "Modal Kit ${VERSION}" --generate-notes $prerelease
+          fi
