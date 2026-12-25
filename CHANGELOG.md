@@ -2,7 +2,7 @@
 
 All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://semver.org/).
 
-## 1.0.4 - 2026-12-21
+## 1.0.4 - 2026-12-25
 
 ### Fixed
 
