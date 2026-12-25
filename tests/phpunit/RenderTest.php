@@ -153,4 +153,50 @@ class RenderTest extends WP_UnitTestCase {
 		$this->assertSame( 'var(--wp--preset--color--base)', ThemeTokens::to_css( 'var:preset|color|base' ) );
 		$this->assertSame( '', ThemeTokens::sanitize_css_value( 'red;}body{display:none' ) );
 	}
+
+	public function test_companions_are_printed_first_and_never_open_by_themselves() {
+		$lead      = $this->modal();
+		$companion = $this->modal();
+		$draft     = $this->modal();
+		wp_update_post(
+			array(
+				'ID'        => $companion->ID,
+				'post_name' => 'stand-in',
+			)
+		);
+		wp_update_post(
+			array(
+				'ID'          => $draft->ID,
+				'post_status' => 'draft',
+			)
+		);
+
+		$away = static function ( $targeted, $post ) use ( $companion ) {
+			return $post->ID === $companion->ID ? false : $targeted;
+		};
+		$add  = static function ( $companions, $post ) use ( $lead, $companion, $draft ) {
+			return $post->ID === $lead->ID ? array( $companion, get_post( $draft->ID ), $lead, 12 ) : $companions;
+		};
+		add_filter( 'modal_kit_targets_request', $away, 10, 2 );
+		add_filter( 'modal_kit_companion_modals', $add, 10, 2 );
+
+		$this->assertSame( array( $companion->ID ), wp_list_pluck( Render::companions( $lead ), 'ID' ) );
+
+		ob_start();
+		( new Render() )->print_modals();
+		$html = (string) ob_get_clean();
+
+		remove_filter( 'modal_kit_targets_request', $away, 10 );
+		remove_filter( 'modal_kit_companion_modals', $add, 10 );
+
+		$contexts  = array();
+		$processor = new WP_HTML_Tag_Processor( $html );
+
+		while ( $processor->next_tag( 'dialog' ) ) {
+			$context    = json_decode( (string) $processor->get_attribute( 'data-wp-context' ), true );
+			$contexts[] = array( $context['id'], $context['targeted'] );
+		}
+
+		$this->assertSame( array( array( $companion->ID, false ), array( $lead->ID, true ) ), $contexts );
+	}
 }

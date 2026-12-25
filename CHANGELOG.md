@@ -2,6 +2,14 @@
 
 All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.2.0 - Unreleased
+
+### Developers
+
+- `modal_kit_companion_modals` filter: print other modals along with a modal, wherever it's printed.
+- `data-modal-kit-instead="slug"` on a modal's dialog opens another modal in its place. The first modal's rules, frequency and counts apply, and `modal-kit:open` and `modal-kit:close` carry its dialog as `lead` (also in `data-modal-kit-lead`, its id).
+- `modal_kit_opens_by_itself` filter: leave a modal out of the overlap checks.
+
 ## 1.1.0 - Unreleased
 
 ### Added

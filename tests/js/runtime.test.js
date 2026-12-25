@@ -7,7 +7,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { urlMatches } from '../../src/runtime/triggers/url';
 import { slugFromUrl } from '../../src/runtime/links';
-import { registerModal } from '../../src/runtime/modals';
+import {
+	closeModal,
+	leadOf,
+	on,
+	openModal,
+	registerModal,
+} from '../../src/runtime/modals';
 import {
 	clearAll,
 	read,
@@ -175,5 +181,61 @@ describe( 'visitSeconds', () => {
 
 		vi.setSystemTime( new Date( '2026-10-22T10:31:00Z' ) );
 		expect( visitSeconds() ).toBe( 0 );
+	} );
+} );
+
+describe( 'one modal in place of another', () => {
+	const add = ( slug ) => {
+		const dialog = document.createElement( 'dialog' );
+		dialog.id = `modal-${ slug }`;
+		dialog.className = 'modal-kit--anim-none';
+		dialog.show = dialog.showModal = () => {
+			dialog.open = true;
+		};
+		dialog.close = () => {
+			dialog.open = false;
+			dialog.dispatchEvent( new Event( 'close' ) );
+		};
+		document.body.append( dialog );
+		registerModal( dialog, { slug, layout: 'centered', modal: true } );
+		return dialog;
+	};
+
+	it( 'opens the other one, and says which was asked for', () => {
+		const first = add( 'first' );
+		const second = add( 'second' );
+		const leads = [];
+		const events = [];
+		on( 'open', ( entry ) => leads.push( leadOf( entry ).config.slug ) );
+		document.addEventListener( 'modal-kit:open', ( event ) =>
+			events.push( [ event.target.id, event.detail.lead?.id ?? null ] )
+		);
+
+		first.dataset.modalKitInstead = 'second';
+		window.history.replaceState( null, '', '/#modal-first' );
+		expect( openModal( 'first', { source: 'link' } ) ).toBe( true );
+		expect( [ first.open, second.open ] ).toEqual( [ false, true ] );
+		expect( openModal( 'first', { source: 'link' } ) ).toBe( false );
+
+		// The address stops asking for the first one.
+		closeModal( second );
+		expect( window.location.hash ).toBe( '' );
+
+		// Asked for by its own name, it speaks for itself.
+		openModal( 'second', { source: 'link' } );
+		closeModal( second );
+
+		// An unknown stand-in changes nothing.
+		first.dataset.modalKitInstead = 'gone';
+		openModal( 'first', { source: 'link' } );
+		expect( first.open ).toBe( true );
+		closeModal( first );
+
+		expect( leads ).toEqual( [ 'first', 'second', 'first' ] );
+		expect( events ).toEqual( [
+			[ 'modal-second', 'modal-first' ],
+			[ 'modal-second', null ],
+			[ 'modal-first', null ],
+		] );
 	} );
 } );
