@@ -468,7 +468,11 @@ dialog.modal-kit:not([open]) {
 		}
 	}
 
+	// The minimum height and centring are for media beside the text. With media on
+	// top, they would leave a gap above it when the text is short.
 	&.modal-kit--pos-media-top > .modal-kit__panel {
+		justify-content: flex-start;
+		min-height: 0;
 		padding-block-start: 0;
 
 		> :not(:first-child, .modal-kit__close) {
@@ -753,8 +757,16 @@ dialog.modal-kit:not([open]) {
 	}
 }
 
-// Split → sheet: the image becomes a short header above the content.
+// Split with media on top → full screen: the media stays at the top.
+.modal-kit--split.modal-kit--pos-media-top.is-mobile.modal-kit--m-full > .modal-kit__panel {
+	justify-content: flex-start;
+}
+
+// Split → sheet: the image becomes a short header above the content, so the
+// panel is as tall as they are, with no gap above the image.
 .modal-kit--split.is-mobile.modal-kit--m-sheet > .modal-kit__panel {
+	justify-content: flex-start;
+	min-height: 0;
 	padding-block-start: 0;
 
 	> :not(:first-child, .modal-kit__close) {
