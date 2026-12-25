@@ -6,7 +6,7 @@
  *   CI: STATIC_ENV=wp-env runs WP-CLI inside wp-env; artifacts/static-export
  *   is mapped into the container (.wp-env.json).
  */
-import { mkdirSync, rmSync } from 'node:fs';
+import { mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { ROOT, loadEnv, pluginDir } from './lib.mjs';
@@ -96,6 +96,18 @@ function endTime() {
 }
 
 /**
+ * What Simply Static says it has done in its last export.
+ *
+ * @return {string} Messages, as JSON.
+ */
+function exportLog() {
+	return wp( [
+		'eval',
+		"$o = get_option( 'simply-static', array() ); echo wp_json_encode( $o['archive_status_messages'] ?? array() );",
+	] );
+}
+
+/**
  * Runs the Simply Static export and waits for it to finish.
  *
  * @param {Object<string, string>} paths Fixture page paths, by slug.
@@ -170,15 +182,19 @@ async function exportSite( paths ) {
 
 		if ( Date.now() > deadline ) {
 			throw new Error(
-				'Simply Static export timed out after 10 minutes.'
+				`Simply Static export timed out after 10 minutes. Its log:\n${ exportLog() }`
 			);
 		}
 	}
 }
 
 async function main() {
-	rmSync( EXPORT_DIR, { recursive: true, force: true } );
+	// Emptied, not replaced: wp-env's containers have this folder mounted, and
+	// would keep writing to the old one.
 	mkdirSync( EXPORT_DIR, { recursive: true } );
+	for ( const name of readdirSync( EXPORT_DIR ) ) {
+		rmSync( join( EXPORT_DIR, name ), { recursive: true, force: true } );
+	}
 
 	console.log( '› Activating plugins and seeding fixtures' );
 	wp( [ 'plugin', 'activate', 'modal-kit', 'simply-static', '--quiet' ] );
