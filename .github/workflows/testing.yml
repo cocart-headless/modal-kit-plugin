@@ -54,7 +54,7 @@ jobs:
       - run: composer install --no-interaction --no-progress
       - run: npm ci
       - run: npm run build
-      - run: bash bin/install-wp-tests.sh wordpress_test root root 127.0.0.1 ${{ matrix.wp }}
+      - run: bash bin/install-wp-tests.sh wordpress_test root root 127.0.0.1 ${{ matrix.wp }} true
       - run: npm run test:php
 
   e2e:
@@ -74,6 +74,9 @@ jobs:
       - run: mkdir -p artifacts/static-export
       # Docker is native on GitHub runners; locally the suite runs against Laragon.
       - run: npx @wordpress/env@12 start
+      # The suite expects Twenty Twenty-Five with WooCommerce and Simply Static
+      # off. wp-env activates its plugins after afterStart, so turn them off here.
+      - run: npx @wordpress/env@12 run cli wp plugin deactivate woocommerce simply-static && npx @wordpress/env@12 run cli wp theme activate twentytwentyfive
       - run: npx wp-scripts test-playwright
       - uses: actions/upload-artifact@v4
         if: failure()
@@ -96,6 +99,9 @@ jobs:
       - run: npm run build
       - run: mkdir -p artifacts/static-export
       - run: npx @wordpress/env@12 start
+      # A static site has no shop: the fixtures are exported without WooCommerce,
+      # as they are locally. wp-env activates its plugins after afterStart.
+      - run: npx @wordpress/env@12 run cli wp plugin deactivate woocommerce && npx @wordpress/env@12 run cli wp theme activate twentytwentyfive
       # Exports the wp-env site with Simply Static, serves it, runs tests/static.
       - run: npm run test:static
         env:
