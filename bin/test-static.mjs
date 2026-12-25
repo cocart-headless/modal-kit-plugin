@@ -149,8 +149,9 @@ async function exportSite( paths ) {
 		'echo Simply_Static\\Plugin::instance()->run_static_export() ? "started" : "blocked";',
 	] );
 
-	// The answer is the last line: PHP notices can come before it.
-	if ( started.split( '\n' ).pop().trim() !== 'started' ) {
+	// PHP notices can come before the answer, and Simply Static's own
+	// progress straight after it.
+	if ( ! /(^|\n)started/.test( started ) ) {
 		throw new Error(
 			`Simply Static did not start the export:\n${ started }`
 		);
