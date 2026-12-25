@@ -19,6 +19,21 @@ add_action(
 	0
 );
 
+/*
+ * In wp-env the site's own address (localhost:8889) only works outside the
+ * containers. Requests the site sends itself, as Simply Static's export does,
+ * connect to the web server's container instead, at the same address.
+ */
+if ( defined( 'MODAL_KIT_E2E_LOOPBACK' ) ) {
+	add_action(
+		'http_api_curl',
+		static function ( $handle ) {
+			$home = wp_parse_url( home_url() );
+			curl_setopt( $handle, CURLOPT_CONNECT_TO, array( $home['host'] . ':' . ( $home['port'] ?? 80 ) . ':' . MODAL_KIT_E2E_LOOPBACK ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt -- WordPress has no option for it.
+		}
+	);
+}
+
 add_filter(
 	'pre_oembed_result',
 	static function ( $result, $url ) {
