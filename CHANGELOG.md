@@ -43,6 +43,7 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - With Modal Kit Pro, the template picker's preview stays in view as you scroll. Choosing a template far down the list showed an empty panel.
 - Fixed styles: blocks in an A/B test's variant get the style's spacing and muted text color, as they do in any other modal.
 - The Editorial style and the Full screen layout are solid on themes whose text color is see-through, such as Ipsum, the default theme in WordPress 7.2.
+- The template picker opens faster. Previews are drawn as you scroll to them, not all at once.
 
 ### Privacy
 
