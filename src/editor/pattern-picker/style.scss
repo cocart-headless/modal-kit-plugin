@@ -229,13 +229,26 @@
 }
 
 .modal-kit-picker__pane {
+	border-left: 1px solid #e0e0e0;
+	background: #f6f7f7;
+}
+
+// The panel is as tall as the list, so its content follows the scroll. It's no
+// taller than the space between the modal's header and footer.
+.modal-kit-picker__pane-content {
+	position: sticky;
+	top: 0;
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
+	box-sizing: border-box;
+	max-height: calc(100vh - 240px);
 	padding: 16px;
 	overflow: auto;
-	border-left: 1px solid #e0e0e0;
-	background: #f6f7f7;
+
+	> * {
+		flex-shrink: 0;
+	}
 }
 
 .modal-kit-picker__devices {
