@@ -175,7 +175,22 @@ export function openModal( slug, { source, trigger = null } ) {
 	if ( config.modal ) {
 		dialog.showModal();
 	} else {
+		const { scrollX: left, scrollY: top } = window;
+
+		// The browser's own focusing steps scroll to the dialog, which can be
+		// far from where the visitor is. Only a link or a click goes there: an
+		// inert dialog isn't focused.
+		dialog.inert = entry.quiet;
 		dialog.show();
+		dialog.inert = false;
+
+		// Put back only if it moved: this stops a smooth scroll to a link.
+		if (
+			entry.quiet &&
+			( window.scrollX !== left || window.scrollY !== top )
+		) {
+			window.scrollTo( { left, top, behavior: 'instant' } );
+		}
 
 		// A bar takes its own room instead of covering the page.
 		if ( dialog.classList.contains( 'modal-kit--bar' ) ) {
