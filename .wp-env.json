@@ -1,6 +1,5 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
-	"$comment": "Used by CI only. Local development runs on Laragon (see .env.example).",
 	"core": null,
 	"testsEnvironment": false,
 	"port": 8889,
@@ -20,9 +19,12 @@
 	},
 	"config": {
 		"WP_DEBUG": true,
-		"SCRIPT_DEBUG": false
+		"WP_MEMORY_LIMIT": "512M",
+		"WP_MAX_MEMORY_LIMIT": "512M",
+		"SCRIPT_DEBUG": false,
+		"MODAL_KIT_E2E_LOOPBACK": "wordpress:80"
 	},
 	"lifecycleScripts": {
-		"afterStart": "npx @wordpress/env@12 run cli wp plugin activate modal-kit && npx @wordpress/env@12 run cli wp plugin deactivate woocommerce simply-static"
+		"afterStart": "npx @wordpress/env@12 run cli wp plugin activate modal-kit && npx @wordpress/env@12 run cli wp plugin deactivate woocommerce simply-static && npx @wordpress/env@12 run cli wp theme activate twentytwentyfive"
 	}
 }

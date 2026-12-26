@@ -167,6 +167,50 @@ test.describe( 'Pattern picker', () => {
 		await expect( cards.first() ).toContainText( 'Discount code' );
 	} );
 
+	for ( const height of [ 900, 600 ] ) {
+		test( `the preview stays in view for a starter far down the list (${ height }px tall)`, async ( {
+			admin,
+			page,
+		} ) => {
+			await page.setViewportSize( { width: 1280, height } );
+			await admin.createNewPost( { postType: 'mk_modal' } );
+			await page.evaluate( () =>
+				window.wp.hooks.addFilter(
+					'modalKit.pickerPreview',
+					'modal-kit-e2e/preview',
+					() => true
+				)
+			);
+
+			const picker = page.getByRole( 'dialog', {
+				name: 'Choose a starting layout',
+			} );
+			const last = picker
+				.getByRole( 'list', { name: 'Starters' } )
+				.getByRole( 'listitem' )
+				.last()
+				.getByRole( 'button' )
+				.first();
+			await last.scrollIntoViewIfNeeded();
+			await last.click();
+
+			const pane = picker.getByRole( 'complementary', {
+				name: 'Preview',
+			} );
+			await expect(
+				pane.getByRole( 'button', { name: 'Desktop' } )
+			).toBeInViewport( { ratio: 1 } );
+			await expect(
+				pane.locator( '.modal-kit-picker__pane-preview' )
+			).toBeInViewport();
+
+			// Its last button can be reached, above the footer.
+			const use = pane.getByRole( 'button', { name: 'Use template' } );
+			await use.click();
+			await expect( picker ).toBeHidden();
+		} );
+	}
+
 	test( 'Start blank keeps the default modal', async ( {
 		admin,
 		editor,

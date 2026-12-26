@@ -48,6 +48,12 @@ const SPLIT_CONTENT = `${ MEDIA }
 <div class="wp-block-group">${ CONTENT }</div>
 <!-- /wp:group -->`;
 
+const SHORT_SPLIT = `${ MEDIA }
+
+<!-- wp:paragraph -->
+<p>New coffee on Monday.</p>
+<!-- /wp:paragraph -->`;
+
 /**
  * Creates a published modal.
  *
@@ -170,6 +176,9 @@ function resetDismissals( requestUtils ) {
 }
 
 module.exports = {
+	CONTENT,
+	SHORT_SPLIT,
+	SPLIT_CONTENT,
 	createModal,
 	deleteAllModals,
 	freshStorage,

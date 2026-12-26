@@ -6,7 +6,7 @@
  *   CI: STATIC_ENV=wp-env runs WP-CLI inside wp-env; artifacts/static-export
  *   is mapped into the container (.wp-env.json).
  */
-import { mkdirSync, rmSync } from 'node:fs';
+import { mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { ROOT, loadEnv, pluginDir } from './lib.mjs';
@@ -62,7 +62,12 @@ function wp( args ) {
 		);
 	}
 
-	return result.stdout.trim();
+	// wp-env adds its own status lines (ℹ Starting…, ✔ Ran…) to the output.
+	return result.stdout
+		.split( '\n' )
+		.filter( ( line ) => ! /^\s*[ℹ✔✖]/.test( line ) )
+		.join( '\n' )
+		.trim();
 }
 
 const sleep = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
@@ -87,6 +92,18 @@ function endTime() {
 	return wp( [
 		'eval',
 		"$o = get_option( 'simply-static', array() ); echo isset( $o['archive_end_time'] ) ? (string) $o['archive_end_time'] : '';",
+	] );
+}
+
+/**
+ * What Simply Static says it has done in its last export.
+ *
+ * @return {string} Messages, as JSON.
+ */
+function exportLog() {
+	return wp( [
+		'eval',
+		"$o = get_option( 'simply-static', array() ); echo wp_json_encode( $o['archive_status_messages'] ?? array() );",
 	] );
 }
 
@@ -144,8 +161,12 @@ async function exportSite( paths ) {
 		'echo Simply_Static\\Plugin::instance()->run_static_export() ? "started" : "blocked";',
 	] );
 
-	if ( started !== 'started' ) {
-		throw new Error( 'Simply Static did not start the export.' );
+	// PHP notices can come before the answer, and Simply Static's own
+	// progress straight after it.
+	if ( ! /(^|\n)started/.test( started ) ) {
+		throw new Error(
+			`Simply Static did not start the export:\n${ started }`
+		);
 	}
 
 	const deadline = Date.now() + 10 * 60 * 1000;
@@ -161,15 +182,19 @@ async function exportSite( paths ) {
 
 		if ( Date.now() > deadline ) {
 			throw new Error(
-				'Simply Static export timed out after 10 minutes.'
+				`Simply Static export timed out after 10 minutes. Its log:\n${ exportLog() }`
 			);
 		}
 	}
 }
 
 async function main() {
-	rmSync( EXPORT_DIR, { recursive: true, force: true } );
+	// Emptied, not replaced: wp-env's containers have this folder mounted, and
+	// would keep writing to the old one.
 	mkdirSync( EXPORT_DIR, { recursive: true } );
+	for ( const name of readdirSync( EXPORT_DIR ) ) {
+		rmSync( join( EXPORT_DIR, name ), { recursive: true, force: true } );
+	}
 
 	console.log( '› Activating plugins and seeding fixtures' );
 	wp( [ 'plugin', 'activate', 'modal-kit', 'simply-static', '--quiet' ] );

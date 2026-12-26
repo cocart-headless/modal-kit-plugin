@@ -9,6 +9,7 @@ const {
 	createModal,
 	deleteAllModals,
 	newBlankModal,
+	SHORT_SPLIT,
 } = require( './utils/modals' );
 
 const LAYOUTS = [
@@ -157,6 +158,92 @@ test.describe( 'Layouts', () => {
 			page.getByRole( 'radio', { name: 'Editorial' } )
 		).toBeVisible();
 	} );
+
+	// Short text once left a gap above the media (the split's minimum height).
+	for ( const [ name, viewportName, attributes ] of [
+		[ 'a phone sheet', 'mobile', { position: 'media-left' } ],
+		[ 'media on top', 'desktop', { position: 'media-top' } ],
+		[
+			'media on top, full screen on a phone',
+			'mobile',
+			{ position: 'media-top', mobileLayout: 'full' },
+		],
+	] ) {
+		test( `split media starts at the panel's top with short text: ${ name }`, async ( {
+			page,
+			requestUtils,
+		} ) => {
+			const post = await createModal( requestUtils, {
+				slug: 'short-split',
+				attributes: { modalLayout: 'split', ...attributes },
+				inner: SHORT_SPLIT,
+			} );
+
+			await page.setViewportSize( VIEWPORTS[ viewportName ] );
+			await page.goto( '/?modal=short-split' );
+			const panel = page.locator(
+				'#modal-short-split > .modal-kit__panel'
+			);
+			await expect( panel ).toBeVisible();
+
+			// Offsets ignore the opening animation's transform.
+			const { gap, media } = await panel.evaluate( ( node ) => ( {
+				gap: node.firstElementChild.offsetTop - node.scrollTop,
+				media: node.firstElementChild.offsetHeight,
+			} ) );
+			expect( gap ).toBe( 0 );
+			expect( media ).toBeGreaterThan( 100 );
+
+			await requestUtils.rest( {
+				path: `/wp/v2/mk_modal/${ post.id }`,
+				method: 'DELETE',
+				params: { force: true },
+			} );
+		} );
+	}
+
+	// A Cover saves its minimum height as an inline style.
+	for ( const position of [ 'media-left', 'media-right' ] ) {
+		test( `a tall Cover fills its half of a split modal: ${ position }`, async ( {
+			page,
+			requestUtils,
+		} ) => {
+			const post = await createModal( requestUtils, {
+				slug: 'tall-cover',
+				attributes: { modalLayout: 'split', position },
+				inner: `<!-- wp:cover {"customOverlayColor":"#6a584b","isUserOverlayColor":true,"minHeight":700} -->
+<div class="wp-block-cover" style="min-height:700px"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim" style="background-color:#6a584b"></span><div class="wp-block-cover__inner-container"></div></div>
+<!-- /wp:cover -->
+
+<!-- wp:paragraph -->
+<p>New coffee on Monday.</p>
+<!-- /wp:paragraph -->`,
+			} );
+
+			await page.setViewportSize( VIEWPORTS.desktop );
+			await page.goto( '/?modal=tall-cover' );
+			const panel = page.locator(
+				'#modal-tall-cover > .modal-kit__panel'
+			);
+			await expect( panel ).toBeVisible();
+
+			const { height, content, media } = await panel.evaluate(
+				( node ) => ( {
+					height: node.clientHeight,
+					content: node.scrollHeight,
+					media: node.querySelector( '.wp-block-cover' ).offsetHeight,
+				} )
+			);
+			expect( content ).toBe( height );
+			expect( media ).toBe( height );
+
+			await requestUtils.rest( {
+				path: `/wp/v2/mk_modal/${ post.id }`,
+				method: 'DELETE',
+				params: { force: true },
+			} );
+		} );
+	}
 
 	for ( const [ viewportName, viewport ] of Object.entries( VIEWPORTS ) ) {
 		for ( const [ layout ] of LAYOUTS ) {

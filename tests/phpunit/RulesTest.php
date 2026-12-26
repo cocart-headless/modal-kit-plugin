@@ -221,7 +221,10 @@ class RulesTest extends WP_UnitTestCase {
 		$property = new ReflectionProperty( Render::class, 'linked' );
 		// Needed before PHP 8.1; deprecated (a no-op) from 8.5.
 		if ( PHP_VERSION_ID < 80100 ) {
-			$property->setAccessible( true );
+			// Needed before PHP 8.1, deprecated in 8.5.
+			if ( PHP_VERSION_ID < 80100 ) {
+				$property->setAccessible( true );
+			}
 		}
 
 		$this->assertSame(
