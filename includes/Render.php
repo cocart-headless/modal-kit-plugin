@@ -229,9 +229,20 @@ final class Render {
 
 			$html = self::dialog( $post, $targeted );
 
-			if ( '' !== $html ) {
-				$this->rendered[ $post->ID ] = $html;
+			if ( '' === $html ) {
+				continue;
 			}
+
+			// Printed first, so they're ready when this one starts.
+			foreach ( self::companions( $post, $targeted ) as $companion ) {
+				$other = self::dialog( $companion, false );
+
+				if ( '' !== $other ) {
+					$this->rendered[ $companion->ID ] = $other;
+				}
+			}
+
+			$this->rendered[ $post->ID ] = $html;
 		}
 
 		// "Play in video lightbox" links share one lightbox.
@@ -247,6 +258,40 @@ final class Render {
 		}
 
 		$this->enqueue_assets();
+	}
+
+	/**
+	 * Modals an add-on prints along with another one, wherever it's printed.
+	 * They don't open by themselves here: the add-on opens them, or marks the
+	 * first modal with `data-modal-kit-instead="slug"` to have a companion
+	 * open in its place (runtime/modals.js).
+	 *
+	 * @param WP_Post $post     Modal being printed.
+	 * @param bool    $targeted Whether its page targeting matches.
+	 * @return WP_Post[] Published modals, never the modal itself.
+	 */
+	public static function companions( WP_Post $post, $targeted = true ) {
+		/**
+		 * Filters the modals printed along with a modal.
+		 *
+		 * @param WP_Post[] $companions Modals.
+		 * @param WP_Post   $post       Modal being printed.
+		 * @param bool      $targeted   Whether its page targeting matches.
+		 */
+		$companions = (array) apply_filters( 'modal_kit_companion_modals', array(), $post, (bool) $targeted );
+
+		return array_values(
+			array_filter(
+				$companions,
+				static function ( $companion ) use ( $post ) {
+					return $companion instanceof WP_Post
+						&& PostType::NAME === $companion->post_type
+						&& 'publish' === $companion->post_status
+						&& '' === $companion->post_password
+						&& $companion->ID !== $post->ID;
+				}
+			)
+		);
 	}
 
 	/**

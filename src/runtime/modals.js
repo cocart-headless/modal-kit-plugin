@@ -104,13 +104,42 @@ function emit( type, entry, detail = {} ) {
 	entry.dialog.dispatchEvent(
 		new CustomEvent( `modal-kit:${ type }`, {
 			bubbles: true,
-			detail: { slug: entry.config.slug, ...detail },
+			detail: {
+				slug: entry.config.slug,
+				// The dialog that was asked for, when this one stands in.
+				lead: entry.lead?.dialog ?? null,
+				...detail,
+			},
 		} )
 	);
 }
 
 /**
- * Opens a modal.
+ * The modal that opens in place of another one: an add-on names it on the
+ * first dialog with `data-modal-kit-instead="slug"` (Pro: an A/B test
+ * between two modals). One step only.
+ *
+ * @param {Object} entry Registry entry.
+ * @return {Object} That modal, or the entry itself.
+ */
+function standIn( entry ) {
+	return registry.get( entry.dialog.dataset.modalKitInstead ) ?? entry;
+}
+
+/**
+ * The modal whose rules, frequency and counts apply to an open modal: the
+ * one that was asked for.
+ *
+ * @param {Object} entry Registry entry.
+ * @return {Object} Entry.
+ */
+export function leadOf( entry ) {
+	return entry.lead ?? entry;
+}
+
+/**
+ * Opens a modal, or the one that stands in for it. The rules are those of
+ * the modal that was asked for.
  *
  * @param {string}  slug              Modal slug.
  * @param {Object}  options           Options.
@@ -119,12 +148,13 @@ function emit( type, entry, detail = {} ) {
  * @return {boolean} Whether it opened.
  */
 export function openModal( slug, { source, trigger = null } ) {
-	const entry = registry.get( slug );
+	const lead = registry.get( slug );
 
-	if ( ! entry ) {
+	if ( ! lead ) {
 		return false;
 	}
 
+	const entry = standIn( lead );
 	const { dialog, config } = entry;
 
 	if ( dialog.open && ! dialog.classList.contains( 'is-closing' ) ) {
@@ -134,7 +164,7 @@ export function openModal( slug, { source, trigger = null } ) {
 	// Links are explicit requests and are never limited; triggers are.
 	if ( source !== 'link' ) {
 		for ( const gate of gates ) {
-			const verdict = gate( entry, source );
+			const verdict = gate( lead, source );
 
 			if ( verdict !== true ) {
 				log( `"${ slug }" not opened by ${ source }: ${ verdict }` );
@@ -153,6 +183,15 @@ export function openModal( slug, { source, trigger = null } ) {
 	}
 
 	entry.source = source;
+	entry.lead = entry === lead ? null : lead;
+
+	// For add-ons whose script runs after the modal opened.
+	if ( entry.lead ) {
+		dialog.dataset.modalKitLead = lead.dialog.id;
+	} else {
+		delete dialog.dataset.modalKitLead;
+	}
+
 	entry.returnFocus =
 		trigger ??
 		( dialog.ownerDocument.activeElement !== dialog.ownerDocument.body
@@ -213,7 +252,11 @@ export function openModal( slug, { source, trigger = null } ) {
 		}
 	}
 	startAutoClose( entry );
-	log( `"${ slug }" opened by ${ source }` );
+	log(
+		entry.lead
+			? `"${ config.slug }" opened by ${ source } in place of "${ slug }"`
+			: `"${ slug }" opened by ${ source }`
+	);
 	emit( 'open', entry, { source } );
 
 	return true;
@@ -273,7 +316,11 @@ function onClosed( entry ) {
 	}
 
 	// Drop the #modal-… hash so the link works again and :target stops matching.
-	if ( window.location.hash === `#${ dialog.id }` ) {
+	if (
+		[ dialog.id, leadOf( entry ).dialog.id ].some(
+			( id ) => window.location.hash === `#${ id }`
+		)
+	) {
 		window.history.replaceState(
 			window.history.state,
 			'',

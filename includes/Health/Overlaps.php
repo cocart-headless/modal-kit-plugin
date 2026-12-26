@@ -54,6 +54,18 @@ final class Overlaps {
 			$start = max( (int) $start, (int) strtotime( $post->post_date_gmt . ' UTC' ) );
 		}
 
+		// An inline modal without triggers shows as the page loads.
+		$auto = $triggers || 'inline' === $resolved['layout'];
+
+		/**
+		 * Filters whether a modal opens by itself, for the overlap checks. An
+		 * add-on that decides when it opens returns false.
+		 *
+		 * @param bool    $auto Whether it does.
+		 * @param WP_Post $post Modal.
+		 */
+		$auto = (bool) apply_filters( 'modal_kit_opens_by_itself', $auto, $post );
+
 		return array(
 			'id'         => $post->ID,
 			'title'      => html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ),
@@ -61,8 +73,7 @@ final class Overlaps {
 			'rules'      => $rules,
 			'layout'     => $resolved['layout'],
 			'covers'     => $covers,
-			// An inline modal without triggers shows as the page loads.
-			'auto'       => $triggers || 'inline' === $resolved['layout'],
+			'auto'       => $auto,
 			'concurrent' => ! $covers && (bool) Meta::get( $post->ID, 'allow_concurrent' ),
 			'always'     => 'always' === ( $rules['frequency']['mode'] ?? '' ),
 			'devices'    => array_values( (array) $rules['devices'] ),

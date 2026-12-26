@@ -17,6 +17,8 @@ import {
 	addGate,
 	allModals,
 	closeModal,
+	getModal,
+	leadOf,
 	on,
 	openModal,
 	registerModal,
@@ -194,6 +196,10 @@ const { state } = store( 'modal-kit', {
 				bindLinks( state.prefix ?? 'modal-', formats );
 				registerModal( dialog, config );
 
+				// What a visitor does here is remembered and counted for the
+				// modal that was asked for, when this one stands in for it.
+				const lead = () => leadOf( getModal( config.slug ) ).config;
+
 				// Any link or button in the modal, other than closing it, is the
 				// call to action ("stop after the visitor clicks a button").
 				// On the document in the capture phase, beside the link
@@ -215,7 +221,7 @@ const { state } = store( 'modal-kit', {
 						}
 
 						if ( state.remember !== false ) {
-							markSeen( config.slug, { cta: true } );
+							markSeen( lead().slug, { cta: true } );
 						}
 
 						// Usage counts: one click per showing.
@@ -223,7 +229,7 @@ const { state } = store( 'modal-kit', {
 
 						if ( showing && ! showing.clicked ) {
 							showing.clicked = true;
-							countUsage( 'click', config );
+							countUsage( 'click', lead() );
 						}
 					},
 					true
@@ -244,7 +250,7 @@ const { state } = store( 'modal-kit', {
 				// Add-ons ask for "never again" (e.g. after a form is sent).
 				dialog.addEventListener( 'modal-kit:suppress', () => {
 					if ( state.remember !== false ) {
-						markSeen( config.slug, { never: true } );
+						markSeen( lead().slug, { never: true } );
 					}
 				} );
 
@@ -312,6 +318,19 @@ addGate( ( entry ) => {
 		: true;
 } );
 
+/**
+ * Whether a modal shows alongside others. One that covers the page never
+ * does, even when it stands in for one that can.
+ *
+ * @param {Object} entry Registry entry.
+ * @return {boolean} Concurrent.
+ */
+function isConcurrent( entry ) {
+	const instead = getModal( entry.dialog.dataset.modalKitInstead );
+
+	return !! entry.config.concurrent && ! instead?.config.modal;
+}
+
 // Rules (frequency, schedule, devices, page views, site limits). An admin
 // preview (?modal=preview) bypasses them.
 addGate( ( entry ) =>
@@ -335,13 +354,15 @@ addGate( ( entry ) =>
 				now: Date.now(),
 				viewportWidth: window.innerWidth,
 				browser,
-				concurrent: !! entry.config.concurrent,
+				concurrent: isConcurrent( entry ),
 			} )
 );
 
-on( 'open', ( entry, { source } ) => {
+on( 'open', ( shown, { source } ) => {
+	const entry = leadOf( shown );
+
 	// A modal that shows alongside others doesn't use up the page's limit.
-	if ( source !== 'link' && ! entry.config.concurrent ) {
+	if ( source !== 'link' && ! isConcurrent( entry ) ) {
 		pageAutoOpens++;
 		markAutoOpen();
 	}
@@ -363,7 +384,7 @@ on( 'open', ( entry, { source } ) => {
 // "Wait N days" counts from when the visitor closed it.
 on( 'close', ( entry ) => {
 	if ( state.remember !== false ) {
-		markSeen( entry.config.slug, { at: Date.now() } );
+		markSeen( leadOf( entry ).config.slug, { at: Date.now() } );
 	}
 } );
 
@@ -410,7 +431,7 @@ function countUsage( type, config ) {
 
 on( 'open', ( entry ) => {
 	showings.set( entry.config.slug, { at: Date.now(), clicked: false } );
-	countUsage( 'shown', entry.config );
+	countUsage( 'shown', leadOf( entry ).config );
 } );
 
 // Closed within 3 seconds without a click.
@@ -419,7 +440,7 @@ on( 'close', ( entry ) => {
 	showings.delete( entry.config.slug );
 
 	if ( showing && ! showing.clicked && Date.now() - showing.at < 3000 ) {
-		countUsage( 'quick_close', entry.config );
+		countUsage( 'quick_close', leadOf( entry ).config );
 	}
 } );
 
