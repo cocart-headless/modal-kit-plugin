@@ -4,6 +4,10 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 
 ## 1.2.0 - Unreleased
 
+### Fixed
+
+- Fixed styles: blocks in an A/B test's variant get the style's spacing and muted text color, as they do in any other modal.
+
 ### Developers
 
 - `modal_kit_companion_modals` filter: print other modals along with a modal, wherever it's printed.
