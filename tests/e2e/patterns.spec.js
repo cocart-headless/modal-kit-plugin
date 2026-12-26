@@ -41,6 +41,25 @@ function allBlocks( page ) {
 	} );
 }
 
+test( 'the picker draws a preview once it is scrolled to', async ( {
+	admin,
+	page,
+} ) => {
+	// Two cards to a row, so the last ones start well below the screen.
+	await page.setViewportSize( { width: 960, height: 500 } );
+	await admin.createNewPost( { postType: 'mk_modal' } );
+	const cards = page
+		.getByRole( 'dialog', { name: 'Choose a starting layout' } )
+		.getByRole( 'listitem' );
+	await expect( cards.first().locator( 'iframe' ) ).toBeVisible();
+
+	const last = cards.last();
+	await expect( last.locator( '.modal-kit-picker__title' ) ).not.toBeEmpty();
+	await expect( last.locator( 'iframe' ) ).toHaveCount( 0 );
+	await last.scrollIntoViewIfNeeded();
+	await expect( last.locator( 'iframe' ) ).toBeVisible();
+} );
+
 for ( const theme of [ 'twentytwentyfive', 'ollie' ] ) {
 	test.describe( `Starter patterns (${ theme })`, () => {
 		test.beforeAll( async ( { requestUtils } ) => {
