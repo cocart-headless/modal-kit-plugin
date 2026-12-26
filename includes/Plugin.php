@@ -86,6 +86,7 @@ final class Plugin {
 		( new Rest\Access() )->register_hooks();
 		( new Rest\Settings() )->register_hooks();
 		( new Rest\StyleLibrary() )->register_hooks();
+		( new Rest\StyleFonts() )->register_hooks();
 		( new Updates\Routes() )->register_hooks();
 
 		if ( is_admin() ) {

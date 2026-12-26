@@ -7,6 +7,12 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 ### Added
 
 - Maintenance notice, a starter for planned work or a move. Set its dates in Display rules and it shows only while you need it.
+- Importing a style can install its fonts. When a style uses a Google font your site doesn't have, a ticked box in the import dialog installs it to your site, with only the weights the style uses.
+
+### Fixed
+
+- Importing a style no longer says Georgia and system fonts are missing.
+- Importing a style now says when a font is in your Font Library but turned off.
 
 ### Developers
 
