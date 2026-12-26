@@ -256,6 +256,7 @@ $leave  = array(
 $conditions = array(
 	'modal-kit/discount-code'           => array( 'triggers' => $load( 3 ) ),
 	'modal-kit/event-announcement'      => array( 'triggers' => $scroll( 30 ) ),
+	'modal-kit/maintenance-notice'      => array( 'triggers' => $load( 0 ) ),
 	'modal-kit/monthly-letter'          => array( 'triggers' => $time( 15 ) ),
 	'modal-kit/parting-gift'            => array( 'triggers' => $leave ),
 	'modal-kit/product-drop'            => array( 'triggers' => $scroll( 50 ) ),
