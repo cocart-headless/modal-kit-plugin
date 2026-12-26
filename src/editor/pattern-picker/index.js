@@ -286,47 +286,53 @@ function PreviewPane( { starter, onUse } ) {
 			className="modal-kit-picker__pane"
 			aria-label={ __( 'Preview', 'modal-kit' ) }
 		>
-			<div
-				className="modal-kit-picker__devices"
-				role="group"
-				aria-label={ __( 'Preview size', 'modal-kit' ) }
-			>
-				{ [
-					[ 'desktop', __( 'Desktop', 'modal-kit' ) ],
-					[ 'mobile', __( 'Mobile', 'modal-kit' ) ],
-				].map( ( [ name, label ] ) => (
-					<Button
-						key={ name }
-						size="compact"
-						isPressed={ device === name }
-						onClick={ () => setDevice( name ) }
-					>
-						{ label }
-					</Button>
-				) ) }
+			<div className="modal-kit-picker__pane-content">
+				<div
+					className="modal-kit-picker__devices"
+					role="group"
+					aria-label={ __( 'Preview size', 'modal-kit' ) }
+				>
+					{ [
+						[ 'desktop', __( 'Desktop', 'modal-kit' ) ],
+						[ 'mobile', __( 'Mobile', 'modal-kit' ) ],
+					].map( ( [ name, label ] ) => (
+						<Button
+							key={ name }
+							size="compact"
+							isPressed={ device === name }
+							onClick={ () => setDevice( name ) }
+						>
+							{ label }
+						</Button>
+					) ) }
+				</div>
+				<div
+					className={ `modal-kit-picker__pane-preview is-${ device }` }
+					aria-hidden="true"
+				>
+					<BlockPreview
+						key={ device }
+						blocks={ starter.blocks }
+						viewportWidth={ device === 'mobile' ? 375 : 1200 }
+					/>
+				</div>
+				<p className="modal-kit-picker__pane-title">
+					<strong>{ starter.title }</strong>
+				</p>
+				<p className="modal-kit-picker__pane-details">
+					{ detailsOf( starter ).join( ' · ' ) }
+				</p>
+				<p className="modal-kit-picker__pane-details">
+					{ styleLine( starter ) }
+				</p>
+				<Button
+					variant="primary"
+					onClick={ onUse }
+					__next40pxDefaultSize
+				>
+					{ __( 'Use template', 'modal-kit' ) }
+				</Button>
 			</div>
-			<div
-				className={ `modal-kit-picker__pane-preview is-${ device }` }
-				aria-hidden="true"
-			>
-				<BlockPreview
-					key={ device }
-					blocks={ starter.blocks }
-					viewportWidth={ device === 'mobile' ? 375 : 1200 }
-				/>
-			</div>
-			<p className="modal-kit-picker__pane-title">
-				<strong>{ starter.title }</strong>
-			</p>
-			<p className="modal-kit-picker__pane-details">
-				{ detailsOf( starter ).join( ' · ' ) }
-			</p>
-			<p className="modal-kit-picker__pane-details">
-				{ styleLine( starter ) }
-			</p>
-			<Button variant="primary" onClick={ onUse } __next40pxDefaultSize>
-				{ __( 'Use template', 'modal-kit' ) }
-			</Button>
 		</aside>
 	);
 }

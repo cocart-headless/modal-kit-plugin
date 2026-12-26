@@ -556,6 +556,47 @@ test.describe( 'Runtime', () => {
 		expect( Math.round( bar.y ) ).toBe( Math.round( adminBar.height ) );
 	} );
 
+	for ( const [ name, triggers ] of [
+		[ 'without triggers', [] ],
+		[ 'after a delay', [ { type: 'load', delay: 1 } ] ],
+	] ) {
+		test( `an inline modal that opens by itself leaves the page where it is: ${ name }`, async ( {
+			page,
+			requestUtils,
+		} ) => {
+			await createModal( requestUtils, {
+				slug: 'runtime',
+				attributes: { modalLayout: 'inline' },
+				meta: { triggers },
+			} );
+			await visit( page );
+
+			const dialog = page.locator( 'main #modal-runtime' );
+			await expect( dialog ).toHaveAttribute( 'open', '' );
+			await expect( dialog ).not.toBeInViewport();
+			expect( await page.evaluate( () => window.scrollY ) ).toBe( 0 );
+
+			// It isn't left inert: its controls work once it's reached.
+			await dialog.getByRole( 'button', { name: 'Close' } ).click();
+			await expect( dialog ).not.toHaveAttribute( 'open' );
+		} );
+	}
+
+	test( 'a link to an inline modal goes to it', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		await createModal( requestUtils, {
+			slug: 'runtime',
+			attributes: { modalLayout: 'inline' },
+			meta: { triggers: [ { type: 'load', delay: 60 } ] },
+		} );
+		await visit( page );
+		await page.getByRole( 'link', { name: 'Open the modal' } ).click();
+
+		await expect( page.locator( 'main #modal-runtime' ) ).toBeInViewport();
+	} );
+
 	test( 'inline modals render in the content flow', async ( {
 		page,
 		requestUtils,
