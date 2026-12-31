@@ -78,8 +78,11 @@ const script = ( before, file, after = [] ) =>
  */
 const assets = ( pro ) => {
 	const folder = join( ROOT, 'bin/demo-assets' );
+	const others = pro
+		? [ 'logo.svg', 'download.js', 'download.webp' ]
+		: [ 'logo-pro.svg' ];
 	const files = readdirSync( folder ).filter(
-		( file ) => file !== ( pro ? 'logo.svg' : 'logo-pro.svg' )
+		( file ) => ! others.includes( file )
 	);
 
 	return {

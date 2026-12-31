@@ -1131,9 +1131,17 @@ $about = $box(
 						$h( $every_time ? 'Why does every modal open here?' : 'How often modals open' ),
 						$p(
 							$every_time
-								? 'So you can see them all. On your own site Modal Kit is quieter: it opens one modal per page by itself, waits 20 seconds before another, and remembers who has seen what. This demo turns all three off.'
+								? 'So you can see them all: this demo turns Modal Kit’s limits off. On your own site they’re on from the start:'
 								: 'On this site, ' . esc_html( $site_limits ) . ', and modals remember what each visitor has seen. Each demo page has a Reload the demo button that forgets it.'
 						),
+						$every_time ? $items(
+							array(
+								'<strong>One modal per page view.</strong> However many could open by themselves, only one does.',
+								'<strong>20 seconds apart.</strong> If a visitor moves to another page, the next modal waits at least that long.',
+								'<strong>7 days before it’s back.</strong> A modal someone has closed doesn’t open by itself for them again until then. If they clicked a button in it, it stops opening for them.',
+							)
+						) : '',
+						$every_time ? $p( 'You can change the first two in the settings, and the days for each modal. Links and buttons that open a modal always work.' ) : '',
 						$links( array( array( 'Open the settings', $settings_url, true ) ) ),
 					)
 				),
@@ -1205,12 +1213,67 @@ $closing = $box(
 					array( 'Compare Free and Pro', 'https://modalkitwp.com/free-vs-pro/', true ),
 				)
 				: array(
-					array( 'Download Modal Kit', 'https://modalkitwp.com/' ),
+					array( 'Download Modal Kit', 'https://packages.cocartheadless.com/download/latest/modal-kit.zip' ),
 					array( 'See Pro', 'https://modalkitwp.com/pro/', true ),
 				)
 		),
 	)
 );
+
+// The free demo's download: demo-assets/download.js opens this modal and
+// starts the download. It has no triggers, so nothing else opens it.
+if ( ! $pro ) {
+	list( $download, $download_edited ) = $upsert(
+		array(
+			'post_type'    => PostType::NAME,
+			'post_status'  => 'publish',
+			'post_title'   => 'Download Modal Kit',
+			'post_name'    => 'get-modal-kit',
+			'post_content' => Patterns::modal(
+				array(
+					'modalLayout' => 'split',
+					'position'    => 'media-top',
+					'size'        => 'm',
+				),
+				array(
+					'<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="' . esc_url( $art . 'download.webp' ) . '" alt=""/></figure><!-- /wp:image -->',
+					'<!-- wp:group {"style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"constrained"}} --><div class="wp-block-group">' . implode(
+						"\n\n",
+						array(
+							Patterns::heading( 'Your download is starting' ),
+							Patterns::paragraph( 'Modal Kit is downloading as a zip. To install it:' ),
+							$items(
+								array(
+									'In your WordPress, go to Plugins → Add New Plugin.',
+									'Choose Upload Plugin, then the modal-kit.zip file.',
+									'Click Install Now, then Activate.',
+								)
+							),
+							Patterns::buttons(
+								array(
+									array(
+										'text'    => 'Download again',
+										'url'     => 'https://packages.cocartheadless.com/download/latest/modal-kit.zip',
+										'outline' => true,
+									),
+								)
+							),
+						)
+					) . '</div><!-- /wp:group -->',
+				)
+			),
+		)
+	);
+
+	if ( ! $download_edited ) {
+		$rules                      = $defaults;
+		$rules['showOn']['mode']    = 'include';
+		$rules['showOn']['include'] = array( 'post:' . $index );
+		$rules['frequency']['mode'] = 'always';
+		update_post_meta( $download, '_modal_kit_triggers', array() );
+		update_post_meta( $download, '_modal_kit_rules', $rules );
+	}
+}
 
 wp_update_post(
 	array(

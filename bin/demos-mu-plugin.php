@@ -35,6 +35,19 @@ add_action(
 	}
 );
 
+// The free demo's download, on the page with its modal.
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		$uploads = wp_upload_dir( null, false );
+		$file    = $uploads['basedir'] . '/modal-kit-demo/download.js';
+
+		if ( is_page( 'modal-kit-demos' ) && file_exists( $file ) ) {
+			wp_enqueue_script_module( 'modal-kit-demo-download', $uploads['baseurl'] . '/modal-kit-demo/download.js', array(), (string) filemtime( $file ) );
+		}
+	}
+);
+
 /**
  * A demo's modal and page, by the demo's slug.
  *
@@ -138,7 +151,7 @@ function modal_kit_demo_dashboard() {
 		'Good to know',
 		static function () use ( $pro ) {
 			echo '<ul class="mkd-notes"><li>This site runs in your browser. Nobody else sees your changes, and reloading the page starts it again.</li>'
-				. '<li>Every modal opens every time here. On your own site, Modal Kit limits how often visitors see them.</li>'
+				. '<li>Every modal opens every time here. On your own site, the defaults are one modal per page view, 20 seconds apart, and 7 days before a closed one opens by itself again.</li>'
 				. ( $pro ? '<li>Demo forms work, but they don’t send your answers to any email service.</li><li>The shop takes test orders only, so no payment is made.</li>' : '' )
 				. '</ul>';
 		},
@@ -151,17 +164,23 @@ function modal_kit_demo_dashboard() {
 		'modal_kit_demo_help',
 		'Help and next steps',
 		static function () use ( $pro ) {
+			$index = get_page_by_path( 'modal-kit-demos' );
 			$links = array(
 				'Read the docs'  => 'https://modalkitwp.com/docs/',
 				'Ask a question' => 'https://modalkitwp.com/support/',
 			) + ( $pro
 				? array( 'See Pro pricing' => 'https://modalkitwp.com/pricing/' )
 				: array(
-					'Download Modal Kit'  => 'https://modalkitwp.com/',
+					'Download Modal Kit' => $index ? get_permalink( $index ) . '#modal-get-modal-kit' : 'https://modalkitwp.com/',
 					'See what Pro adds' => 'https://modalkitwp.com/pro/',
 				) );
 			echo '<ul class="mkd-help">';
 			foreach ( $links as $label => $url ) {
+				// Links within the demo stay in its tab.
+				if ( 0 === strpos( $url, home_url() ) ) {
+					printf( '<li><a href="%1$s">%2$s</a></li>', esc_url( $url ), esc_html( $label ) );
+					continue;
+				}
 				printf( '<li><a href="%1$s" target="_blank" rel="noreferrer noopener">%2$s<span class="screen-reader-text"> (opens in a new tab)</span></a></li>', esc_url( $url ), esc_html( $label ) );
 			}
 			echo '</ul>';

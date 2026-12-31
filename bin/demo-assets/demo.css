@@ -524,3 +524,24 @@
 		animation: none;
 	}
 }
+
+/* The download modal: the look it has on ModalKitWP.com, for this one modal,
+   so the style picker lists only the styles that come with Modal Kit. */
+#modal-get-modal-kit {
+	--mk-surface: #f8f7fd;
+	--mk-ink: #1c1a24;
+	--mk-muted: #4f4d63;
+	--mk-line: #e3def6;
+	--mk-accent: #5e45cd;
+	--mk-accent-strong: #4a33a8;
+	--mk-on-accent: #fff;
+	--mk-tint: #efebfb;
+	--mk-overlay: rgb(43 30 110);
+	--mk-radius-panel: 24px;
+	--mk-shadow: 0 32px 80px -16px rgb(43 30 110 / 40%);
+}
+
+#modal-get-modal-kit .wp-block-button__link {
+	border-color: #8a7bd3;
+	border-radius: 999px;
+}
