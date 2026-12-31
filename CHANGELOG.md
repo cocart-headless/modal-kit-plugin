@@ -42,6 +42,7 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - A modal with the Inline panel layout that opens by itself no longer scrolls the page down to it. Only a link or a button to the modal does.
 - With Modal Kit Pro, the template picker's preview stays in view as you scroll. Choosing a template far down the list showed an empty panel.
 - Fixed styles: blocks in an A/B test's variant get the style's spacing and muted text color, as they do in any other modal.
+- The Editorial style and the Full screen layout are solid on themes whose text color is see-through, such as Ipsum, the default theme in WordPress 7.2.
 
 ### Privacy
 
