@@ -45,6 +45,8 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - Fixed styles: blocks in an A/B test's variant get the style's spacing and muted text color, as they do in any other modal.
 - The Editorial style and the Full screen layout are solid on themes whose text color is see-through, such as Ipsum, the default theme in WordPress 7.2.
 - The template picker opens faster. Previews are drawn as you scroll to them, not all at once.
+- Importing a style no longer says Georgia and system fonts are missing.
+- Importing a style now says when a font is in your Font Library but turned off.
 
 ### Privacy
 

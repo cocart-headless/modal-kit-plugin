@@ -57,12 +57,20 @@ export function tileOf( style ) {
  */
 export function missingFonts( style, have ) {
 	const known = have.map( ( name ) => name.toLowerCase() );
+	// Fonts devices have themselves (Styles::DEVICE_FONTS).
 	const generic = [
 		'serif',
 		'sans-serif',
 		'monospace',
 		'system-ui',
 		'cursive',
+		'ui-monospace',
+		'ui-sans-serif',
+		'ui-serif',
+		'ui-rounded',
+		'-apple-system',
+		'blinkmacsystemfont',
+		'georgia',
 	];
 	const missing = [];
 
