@@ -20,6 +20,7 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - Scroll with the page, a setting for top bars: the bar scrolls away with the page instead of staying on the screen.
 - Five new styles with their own look: Alpine, Bee-eater, Koi, Moonlake and Premiere.
 - Settings → Styles has a search field, to find a style by name.
+- Importing modals copies their images into your Media Library, so they no longer load from the site the file came from. Untick “Copy images to the Media Library” in Settings → Tools to leave them where they are.
 
 ### Changed
 
@@ -48,6 +49,10 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 ### Privacy
 
 - Usage counts store no personal data and set no cookies. They can be turned off in Settings → Dashboard.
+
+### Developers
+
+- `POST /modal-kit/v1/import` takes `images` (default `true`) and returns `images.copied` and `images.failed`.
 
 ## 1.0.4 - 2026-12-25
 

@@ -284,6 +284,17 @@ test.describe( 'Settings', () => {
 		expect( data.modals ).toHaveLength( 1 );
 		expect( data.settings.general.autoOpenLimit ).toBe( 1 );
 
+		// Images are copied unless the box is unticked.
+		const copyImages = page.getByRole( 'checkbox', {
+			name: 'Copy images to the Media Library',
+		} );
+		await expect( copyImages ).toBeChecked();
+		await copyImages.uncheck();
+		const sent = page.waitForRequest(
+			( request ) =>
+				request.method() === 'POST' && /import/.test( request.url() )
+		);
+
 		await deleteAllModals( requestUtils );
 		await page.locator( 'input[type="file"]' ).setInputFiles( {
 			name: 'modalkit-export.json',
@@ -295,6 +306,7 @@ test.describe( 'Settings', () => {
 				.locator( '.modal-kit-settings__notice' )
 				.getByText( /Imported: 1 new, 0 updated, 0 skipped/ )
 		).toBeVisible();
+		expect( ( await sent ).postDataJSON().images ).toBe( false );
 
 		const imported = await requestUtils.rest( {
 			path: '/wp/v2/mk_modal',
