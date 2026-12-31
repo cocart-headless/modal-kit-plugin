@@ -21,7 +21,7 @@
 :root {
 	--mk-surface: var(--modal-kit-surface, #fff);
 	--mk-ink: var(--modal-kit-ink, #1c1a24);
-	--mk-full-bg: var(--modal-kit-ink, #1c1a24);
+	--mk-full-bg: var(--modal-kit-ink-solid, var(--modal-kit-ink, #1c1a24));
 	--mk-full-ink: var(--modal-kit-surface, #fff);
 	--mk-radius-panel: var(--modal-kit-radius);
 	--mk-radius-button: var(--modal-kit-radius);
@@ -835,7 +835,7 @@ $variant: ":where(.modal-kit__variant:is([data-modal-kit-variant-active], .is-va
 
 .modal-kit__panel.is-style-editorial {
 	--mk-radius-panel: 0;
-	--mk-surface: var(--modal-kit-ink, #1c1a24);
+	--mk-surface: var(--modal-kit-ink-solid, var(--modal-kit-ink, #1c1a24));
 	--mk-ink: var(--modal-kit-surface, #fff);
 
 	:where(h1, h2, h3, h4) {
