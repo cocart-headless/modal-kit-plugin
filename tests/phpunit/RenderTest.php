@@ -154,6 +154,39 @@ class RenderTest extends WP_UnitTestCase {
 		$this->assertSame( '', ThemeTokens::sanitize_css_value( 'red;}body{display:none' ) );
 	}
 
+	public function test_see_through_text_color_becomes_a_solid_background() {
+		$this->assertSame( '#3f3f3f', ThemeTokens::solid( '#000000bf', '#fcfcfc' ) );
+		$this->assertSame( '#808080', ThemeTokens::solid( 'rgba(0, 0, 0, 0.5)', '#fff' ) );
+		$this->assertSame( '#808080', ThemeTokens::solid( 'rgb(0 0 0 / 50%)', 'unknown' ) );
+		$this->assertSame( '#333333', ThemeTokens::solid( '#000c', '#fff' ) );
+		$this->assertSame( '', ThemeTokens::solid( '#111111', '#fff' ), 'A solid color is left alone.' );
+		$this->assertSame( '', ThemeTokens::solid( 'rgb(17, 17, 17)', '#fff' ) );
+		$this->assertSame( '', ThemeTokens::solid( 'color-mix(in srgb, red, blue)', '#fff' ) );
+
+		$text = static function ( $theme_json ) {
+			return $theme_json->update_with(
+				array(
+					'version' => 3,
+					'styles'  => array(
+						'color' => array(
+							'background' => '#fcfcfc',
+							'text'       => '#000000bf',
+						),
+					),
+				)
+			);
+		};
+		add_filter( 'wp_theme_json_data_theme', $text );
+		wp_clean_theme_json_cache();
+		$css = ThemeTokens::css();
+		remove_filter( 'wp_theme_json_data_theme', $text );
+		wp_clean_theme_json_cache();
+
+		$this->assertStringContainsString( '--modal-kit-ink:#000000bf', $css );
+		$this->assertStringContainsString( '--modal-kit-ink-solid:#3f3f3f', $css );
+		$this->assertStringNotContainsString( 'ink-solid', ThemeTokens::css() );
+	}
+
 	public function test_companions_are_printed_first_and_never_open_by_themselves() {
 		$lead      = $this->modal();
 		$companion = $this->modal();
