@@ -497,8 +497,14 @@ final class Styles {
 	}
 
 	/**
+	 * Fonts devices have themselves, so a style can always use them.
+	 */
+	const DEVICE_FONTS = array( 'serif', 'sans-serif', 'monospace', 'system-ui', 'cursive', 'ui-monospace', 'ui-sans-serif', 'ui-serif', 'ui-rounded', '-apple-system', 'blinkmacsystemfont', 'georgia' );
+
+	/**
 	 * Font families this site can show: the bundled ones, the theme's
-	 * (theme.json) and the Font Library's.
+	 * (theme.json) and the Font Library's that are turned on. A font that's
+	 * in the Font Library but turned off isn't on any page.
 	 *
 	 * @return string[]
 	 */
@@ -511,20 +517,6 @@ final class Styles {
 					$names[] = (string) ( $family['name'] ?? '' );
 					$names[] = self::first_family( (string) ( $family['fontFamily'] ?? '' ) );
 				}
-			}
-		}
-
-		if ( post_type_exists( 'wp_font_family' ) ) {
-			$library = get_posts(
-				array(
-					'post_type'      => 'wp_font_family',
-					'posts_per_page' => 100, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- Bounded list.
-					'fields'         => 'ids',
-				)
-			);
-
-			foreach ( $library as $id ) {
-				$names[] = get_the_title( $id );
 			}
 		}
 
@@ -552,7 +544,7 @@ final class Styles {
 	 */
 	public static function missing_fonts( $style ) {
 		$have    = array_map( 'strtolower', self::available_fonts() );
-		$generic = array( 'serif', 'sans-serif', 'monospace', 'system-ui', 'cursive' );
+		$generic = self::DEVICE_FONTS;
 		$missing = array();
 
 		foreach ( array( 'head', 'body' ) as $key ) {
