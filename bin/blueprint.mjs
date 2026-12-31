@@ -9,8 +9,10 @@
  * the dev site: every starter on a page of its own that explains when it
  * opens, an "All at once" page and a welcome page, which becomes the front
  * page. bin/demo-site.php then tidies the site: no sample plugins or
- * content, and a footer with links for the demo. The Pro demo adds
- * WooCommerce, for the store starters.
+ * content, and the logo, menu and footer for the demo. The pictures and
+ * stylesheet in bin/demo-assets/ are written into the blueprint. Both demos
+ * name their theme, so a new WordPress default doesn't restyle them. The Pro
+ * demo adds WooCommerce, for the store starters.
  *
  *   npm run blueprint                write blueprints/modal-kit.json and
  *                                    blueprints/modal-kit-pro.json in the
@@ -34,6 +36,7 @@ import {
 	existsSync,
 	mkdirSync,
 	readFileSync,
+	readdirSync,
 	rmSync,
 	writeFileSync,
 } from 'fs';
@@ -68,12 +71,92 @@ const script = ( before, file, after = [] ) =>
 	].join( '\n' );
 
 /**
+ * Writes bin/demo-assets/ to the demo's uploads folder.
+ *
+ * @param {boolean} pro Whether it's the Pro demo.
+ * @return {Object} Blueprint step.
+ */
+const assets = ( pro ) => {
+	const folder = join( ROOT, 'bin/demo-assets' );
+	const files = readdirSync( folder ).filter(
+		( file ) => file !== ( pro ? 'logo.svg' : 'logo-pro.svg' )
+	);
+
+	return {
+		step: 'runPHP',
+		code: [
+			'<?php',
+			"require '/wordpress/wp-load.php';",
+			"$folder = wp_upload_dir()['basedir'] . '/modal-kit-demo/';",
+			'wp_mkdir_p( $folder );',
+			...files.map(
+				( file ) =>
+					`file_put_contents( $folder . '${ file }', base64_decode( '${ readFileSync(
+						join( folder, file )
+					).toString( 'base64' ) }' ) );`
+			),
+			'',
+		].join( '\n' ),
+	};
+};
+
+/**
+ * The free demo's look: Twenty Twenty-Five in Modal Kit's colors, saved as
+ * the Site Editor saves them, so modals that follow the theme pick them up.
+ */
+const BRAND = {
+	version: 3,
+	isGlobalStylesUserThemeJSON: true,
+	settings: {
+		color: {
+			palette: {
+				theme: [
+					[ 'base', 'Base', '#ffffff' ],
+					[ 'contrast', 'Contrast', '#1c1a24' ],
+					[ 'accent-1', 'Violet', '#5b3fd0' ],
+					[ 'accent-2', 'Pale violet', '#e4ddfb' ],
+					[ 'accent-3', 'Deep violet', '#46309f' ],
+					[ 'accent-4', 'Gray', '#55536a' ],
+					[ 'accent-5', 'Violet tint', '#f3f0fd' ],
+					[
+						'accent-6',
+						'Line',
+						'color-mix(in srgb, currentColor 20%, transparent)',
+					],
+				].map( ( [ slug, name, color ] ) => ( { slug, name, color } ) ),
+			},
+		},
+	},
+	styles: {
+		typography: { fontWeight: '400' },
+		elements: {
+			button: {
+				border: { radius: '10px' },
+				color: {
+					background: 'var:preset|color|accent-1',
+					text: 'var:preset|color|base',
+				},
+				':hover': {
+					color: {
+						background: 'var:preset|color|accent-3',
+						text: 'var:preset|color|base',
+					},
+				},
+				typography: { fontWeight: '600' },
+			},
+			heading: { typography: { fontWeight: '600' } },
+		},
+	},
+};
+
+/**
  * The steps that build the demo content.
  *
  * @param {boolean} pro Whether it's the Pro demo.
  * @return {Object[]} Blueprint steps.
  */
 const content = ( pro ) => [
+	assets( pro ),
 	...( pro
 		? [
 				{
@@ -175,11 +258,50 @@ export function blueprint( pro, plugins = [] ) {
 						} ),
 					]
 				: [] ),
+			// Letters in place of the gray default avatars.
+			install( {
+				resource: 'wordpress.org/plugins',
+				slug: 'leira-letter-avatar',
+			} ),
 			...plugins.map( install ),
-			...( pro ? store() : [] ),
+			...( pro ? store() : brand() ),
 			...content( pro ),
 		],
 	};
+}
+
+/**
+ * The free demo's theme, in Modal Kit's colors. Before the demo content, so
+ * its modals use them.
+ *
+ * @return {Object[]} Blueprint steps.
+ */
+function brand() {
+	return [
+		{
+			step: 'installTheme',
+			themeData: {
+				resource: 'wordpress.org/themes',
+				slug: 'twentytwentyfive',
+			},
+			options: { activate: true },
+		},
+		{
+			step: 'runPHP',
+			code: [
+				'<?php',
+				"require '/wordpress/wp-load.php';",
+				'// As the admin: WordPress ties the styles to the theme only for',
+				'// someone who may edit it.',
+				'wp_set_current_user( 1 );',
+				'wp_update_post( wp_slash( array(',
+				"\t'ID'           => WP_Theme_JSON_Resolver::get_user_global_styles_post_id(),",
+				`\t'post_content' => '${ JSON.stringify( BRAND ) }',`,
+				') ) );',
+				'',
+			].join( '\n' ),
+		},
+	];
 }
 
 /**

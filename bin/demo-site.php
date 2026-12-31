@@ -2,7 +2,7 @@
 /**
  * Tidies the Playground demo after bin/demos.php has run: removes the
  * plugins and sample content WordPress ships with, and gives a block theme
- * a footer with links for the demo instead of its placeholder ones.
+ * Modal Kit's logo, a menu and a footer for the demo.
  *
  * `npm run blueprint` embeds it in the demo's blueprint. Never run on a real
  * site: it deletes the sample page and post.
@@ -20,6 +20,14 @@ if ( ! defined( 'MODAL_KIT_DEMO_SITE' ) ) {
 
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 require_once ABSPATH . 'wp-admin/includes/file.php';
+
+// The demos plugin gives this site its own WordPress dashboard.
+update_option( 'modal_kit_demo_site', 1 );
+
+// Leira Letter Avatar only draws its letters once it's the default avatar.
+if ( is_plugin_active( 'leira-letter-avatar/leira-letter-avatar.php' ) ) {
+	update_option( 'avatar_default', 'leira_letter_avatar' );
+}
 
 // WordPress's own sample plugins.
 $samples = array_values( array_intersect( array( 'hello.php', 'hello-dolly/hello.php', 'akismet/akismet.php' ), array_keys( get_plugins() ) ) );
@@ -48,6 +56,10 @@ $styles   = get_page_by_path( 'modal-kit-demos/styles' );
 $shop     = function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'shop' ) > 0 ? get_permalink( wc_get_page_id( 'shop' ) ) : '';
 $cart     = function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'cart' ) > 0 ? get_permalink( wc_get_page_id( 'cart' ) ) : '';
 $pro      = class_exists( '\ModalKit\Pro\Plugin' );
+$modals   = admin_url( 'edit.php?post_type=mk_modal' );
+$settings = admin_url( 'edit.php?post_type=mk_modal&page=' . \ModalKit\Admin\SettingsPage::SLUG );
+$uploads  = wp_upload_dir();
+$art      = $uploads['baseurl'] . '/modal-kit-demo/';
 
 /**
  * A Navigation link block.
@@ -70,51 +82,69 @@ $item = static function ( $label, $url, $external = false ) {
 };
 
 /**
- * A vertical list of links under a small heading.
+ * A list of links under a small heading.
  *
- * @param string   $title Heading.
- * @param string[] $links Navigation link blocks.
+ * @param string                          $title Heading.
+ * @param array<int, array<int, string>> $links Each: label, address.
  */
 $column = static function ( $title, $links ) {
-	return '<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"flex","orientation":"vertical"}} --><div class="wp-block-group">'
-		. '<!-- wp:paragraph {"fontSize":"small"} --><p class="has-small-font-size"><strong>' . esc_html( $title ) . '</strong></p><!-- /wp:paragraph -->'
-		. '<!-- wp:navigation {"overlayMenu":"never","layout":{"type":"flex","orientation":"vertical"},"fontSize":"small"} -->' . implode( '', $links ) . '<!-- /wp:navigation -->'
+	$list = '';
+
+	foreach ( $links as $link ) {
+		$external = 0 === strpos( $link[1], 'https://modalkitwp.com' );
+		$list    .= '<!-- wp:list-item --><li><a href="' . esc_url( $link[1] ) . '"' . ( $external ? ' target="_blank" rel="noreferrer noopener"' : '' ) . '>' . esc_html( $link[0] ) . '</a></li><!-- /wp:list-item -->';
+	}
+
+	return '<!-- wp:group --><div class="wp-block-group">'
+		. '<!-- wp:heading --><h2 class="wp-block-heading">' . esc_html( $title ) . '</h2><!-- /wp:heading -->'
+		. '<!-- wp:list --><ul class="wp-block-list">' . $list . '</ul><!-- /wp:list -->'
 		. '</div><!-- /wp:group -->';
 };
 
-$demos = array();
+// The logo, linked to the welcome page.
+$logo = '<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"mkd-logo"} --><figure class="wp-block-image size-full mkd-logo"><a href="' . esc_url( $index ? get_permalink( $index ) : home_url( '/' ) ) . '"><img src="' . esc_url( $art . ( $pro ? 'logo-pro.svg' : 'logo.svg' ) ) . '" alt="' . esc_attr( $pro ? 'Modal Kit Pro demo' : 'Modal Kit demo' ) . '"/></a></figure><!-- /wp:image -->';
+
+$look = array();
 if ( $index ) {
-	$demos[] = $item( 'Welcome', get_permalink( $index ) );
-	$demos[] = $item( 'Every demo', get_permalink( $index ) . '#demos' );
+	$look[] = array( 'Welcome', get_permalink( $index ) );
+	$look[] = array( 'Every demo', get_permalink( $index ) . '#demos' );
 }
 if ( $styles ) {
-	$demos[] = $item( 'Styles', get_permalink( $styles ) );
+	$look[] = array( 'Styles', get_permalink( $styles ) );
 }
 if ( $together ) {
-	$demos[] = $item( 'All at once', get_permalink( $together ) );
+	$look[] = array( 'All at once', get_permalink( $together ) );
 }
-$demos[] = $item( 'Your modals', admin_url( 'edit.php?post_type=mk_modal' ) );
+if ( $shop ) {
+	$look[] = array( 'Shop', $shop );
+}
 
-$site = array(
-	$item( 'modalkitwp.com', 'https://modalkitwp.com/', true ),
-	$item( 'Docs', 'https://modalkitwp.com/docs/', true ),
-	$item( $pro ? 'Pricing' : 'Modal Kit Pro', $pro ? 'https://modalkitwp.com/pricing/' : 'https://modalkitwp.com/pro/', true ),
-	$item( 'Support', 'https://modalkitwp.com/support/', true ),
-);
-
-$footer = '<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|50","left":"var:preset|spacing|50","right":"var:preset|spacing|50"}}},"layout":{"type":"constrained","contentSize":"1200px"}} -->'
-	. '<div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--50)">'
-	. '<!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"top"}} --><div class="wp-block-group">'
-	. '<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"flex","orientation":"vertical"}} --><div class="wp-block-group">'
-	. '<!-- wp:site-title {"level":0} /-->'
-	. '<!-- wp:site-tagline {"fontSize":"small"} /-->'
+$footer = '<!-- wp:group {"align":"full","className":"mkd mkd-footer"} --><div class="wp-block-group alignfull mkd mkd-footer">'
+	. '<!-- wp:group {"className":"mkd-footer-top"} --><div class="wp-block-group mkd-footer-top">'
+	. '<!-- wp:group {"className":"mkd-footer-about"} --><div class="wp-block-group mkd-footer-about">'
+	. $logo
+	. '<!-- wp:paragraph --><p>A demo site running in your browser, made with WordPress Playground. It’s yours to play with, and it’s gone when you close the page.</p><!-- /wp:paragraph -->'
 	. '</div><!-- /wp:group -->'
-	. '<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|60"}},"layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"top"}} --><div class="wp-block-group">'
-	. $column( 'This demo', $demos )
-	. $column( 'Modal Kit', $site )
+	. $column( 'Look around', $look )
+	. $column(
+		'Make it yours',
+		array(
+			array( 'Edit the modals', $modals ),
+			array( 'Add a modal', admin_url( 'post-new.php?post_type=mk_modal' ) ),
+			array( 'Settings', $settings ),
+		)
+	)
+	. $column(
+		'Modal Kit',
+		array(
+			array( 'ModalKitWP.com', 'https://modalkitwp.com/' ),
+			array( 'Docs', 'https://modalkitwp.com/docs/' ),
+			$pro ? array( 'Pricing', 'https://modalkitwp.com/pricing/' ) : array( 'Modal Kit Pro', 'https://modalkitwp.com/pro/' ),
+			array( 'Support', 'https://modalkitwp.com/support/' ),
+		)
+	)
 	. '</div><!-- /wp:group -->'
-	. '</div><!-- /wp:group -->'
-	. '<!-- wp:paragraph {"fontSize":"small","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} --><p class="has-small-font-size" style="margin-top:var(--wp--preset--spacing--50)">A demo site in your browser, made by WordPress Playground. Nothing you do here is saved or sent anywhere.</p><!-- /wp:paragraph -->'
+	. '<!-- wp:image {"sizeSlug":"full","className":"mkd-boat"} --><figure class="wp-block-image size-full mkd-boat"><img src="' . esc_url( $art . 'boat.svg' ) . '" alt=""/></figure><!-- /wp:image -->'
 	. '</div><!-- /wp:group -->';
 
 // The header's menu: the theme's Navigation block shows the newest menu when
@@ -140,6 +170,7 @@ if ( $shop ) {
 if ( $cart ) {
 	$menu[] = $item( 'Cart', $cart );
 }
+$menu[] = $item( 'Settings', $settings );
 
 wp_insert_post(
 	array(
@@ -150,36 +181,45 @@ wp_insert_post(
 	)
 );
 
-// A saved copy of the theme's footer part, as the Site Editor makes one.
-$existing = get_posts(
-	array(
-		'post_type'      => 'wp_template_part',
-		'name'           => 'footer',
-		'post_status'    => 'any',
-		'posts_per_page' => 1,
-		// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- One lookup in a demo.
-		'tax_query'      => array(
-			array(
-				'taxonomy' => 'wp_theme',
-				'field'    => 'name',
-				'terms'    => get_stylesheet(),
+// The theme's own header, with the logo in place of the site's name.
+$header = get_block_template( get_stylesheet() . '//header', 'wp_template_part' );
+$header = $header ? serialize_blocks( resolve_pattern_blocks( parse_blocks( $header->content ) ) ) : '';
+$header = (string) preg_replace( '#<!-- wp:site-title .*?/-->#', $logo, $header, 1 );
+
+// Saved copies of the theme's header and footer, as the Site Editor makes them.
+foreach ( array_filter( compact( 'header', 'footer' ) ) as $area => $content ) {
+	$existing = get_posts(
+		array(
+			'post_type'      => 'wp_template_part',
+			'name'           => $area,
+			'post_status'    => 'any',
+			'posts_per_page' => 1,
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- One lookup in a demo.
+			'tax_query'      => array(
+				array(
+					'taxonomy' => 'wp_theme',
+					'field'    => 'name',
+					'terms'    => get_stylesheet(),
+				),
 			),
-		),
-	)
-);
+		)
+	);
 
-$part = wp_insert_post(
-	array(
-		'ID'           => $existing ? $existing[0]->ID : 0,
-		'post_type'    => 'wp_template_part',
-		'post_status'  => 'publish',
-		'post_name'    => 'footer',
-		'post_title'   => 'Footer',
-		'post_content' => $footer,
-	)
-);
+	$part = wp_insert_post(
+		wp_slash(
+			array(
+				'ID'           => $existing ? $existing[0]->ID : 0,
+				'post_type'    => 'wp_template_part',
+				'post_status'  => 'publish',
+				'post_name'    => $area,
+				'post_title'   => ucfirst( $area ),
+				'post_content' => $content,
+			)
+		)
+	);
 
-if ( $part && ! is_wp_error( $part ) ) {
-	wp_set_object_terms( $part, get_stylesheet(), 'wp_theme' );
-	wp_set_object_terms( $part, 'footer', 'wp_template_part_area' );
+	if ( $part && ! is_wp_error( $part ) ) {
+		wp_set_object_terms( $part, get_stylesheet(), 'wp_theme' );
+		wp_set_object_terms( $part, $area, 'wp_template_part_area' );
+	}
 }

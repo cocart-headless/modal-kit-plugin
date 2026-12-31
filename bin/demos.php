@@ -131,16 +131,58 @@ $spacer = static function ( $height ) {
 	return '<!-- wp:spacer {"height":"' . $height . 'px"} --><div style="height:' . $height . 'px" aria-hidden="true" class="wp-block-spacer"></div><!-- /wp:spacer -->';
 };
 
-// Clears what this browser remembers about modals, then loads the page again.
-$actions = static function ( $dom_id ) {
+// The demos' pictures and stylesheet, in the uploads folder. The Playground
+// demo's blueprint writes them there itself.
+$uploads = wp_upload_dir();
+$art     = $uploads['baseurl'] . '/modal-kit-demo/';
+
+if ( is_dir( __DIR__ . '/demo-assets' ) ) {
+	wp_mkdir_p( $uploads['basedir'] . '/modal-kit-demo' );
+	foreach ( (array) glob( __DIR__ . '/demo-assets/*' ) as $file ) {
+		copy( $file, $uploads['basedir'] . '/modal-kit-demo/' . basename( $file ) );
+	}
+}
+
+/**
+ * A Group block styled by the demos' stylesheet (matches core/group save).
+ *
+ * @param string   $class  Class names.
+ * @param string[] $inner  Inner block markup.
+ * @param string   $anchor HTML anchor.
+ */
+$box = static function ( $class, $inner, $anchor = '' ) {
+	$attrs = array_filter(
+		array(
+			'anchor'    => $anchor,
+			'align'     => false !== strpos( $class, 'mkd-band' ) ? 'full' : '',
+			'className' => $class,
+		)
+	);
+	$align = isset( $attrs['align'] ) ? ' alignfull' : '';
+
+	return '<!-- wp:group ' . wp_json_encode( $attrs ) . ' --><div' . ( $anchor ? ' id="' . esc_attr( $anchor ) . '"' : '' ) . ' class="wp-block-group' . $align . ' ' . esc_attr( $class ) . '">'
+		. implode( "\n\n", array_filter( $inner ) ) . '</div><!-- /wp:group -->';
+};
+
+// The mascot. A decoration, so it has no text of its own.
+$mascot = static function ( $pose, $class = '' ) use ( $art ) {
+	return '<!-- wp:image {"sizeSlug":"full"' . ( $class ? ',"className":"' . $class . '"' : '' ) . '} --><figure class="wp-block-image size-full' . ( $class ? ' ' . $class : '' ) . '"><img src="' . esc_url( $art . 'mascot-' . $pose . '.svg' ) . '" alt=""/></figure><!-- /wp:image -->';
+};
+
+// Opens the modal now, clears what this browser remembers about modals and
+// loads the page again, or opens the modal in the editor.
+$actions = static function ( $dom_id, $edit = '' ) {
 	$reset = "try{Object.keys(localStorage).filter(function(k){return k.indexOf('modal-kit:')===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}location.reload()";
-	$html  = '<div class="wp-block-buttons is-layout-flex" style="display:flex;flex-wrap:wrap;gap:12px">'
-		. '<div class="wp-block-button"><button type="button" class="wp-block-button__link wp-element-button" onclick="' . esc_attr( $reset ) . '">Reload the demo</button></div>';
+	$html  = '<div class="wp-block-buttons">';
 
 	if ( $dom_id ) {
-		// Outline styles load only with a core Button block on the page, so
-		// this one carries its own: the text colour, on no background.
-		$html .= '<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" style="background:transparent;color:inherit;border:2px solid currentColor" href="#' . esc_attr( $dom_id ) . '">Open it now</a></div>';
+		$html .= '<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#' . esc_attr( $dom_id ) . '">Open it now</a></div>';
+	}
+
+	$html .= '<div class="wp-block-button' . ( $dom_id ? ' is-style-outline' : '' ) . '"><button type="button" class="wp-block-button__link wp-element-button" onclick="' . esc_attr( $reset ) . '">Reload the demo</button></div>';
+
+	if ( $edit ) {
+		$html .= '<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $edit ) . '">Edit this modal</a></div>';
 	}
 
 	return '<!-- wp:html -->' . $html . '</div><!-- /wp:html -->';
@@ -434,7 +476,7 @@ if ( $pro ) {
 	$demos[] = array(
 		'slug'        => 'feature-country',
 		'title'       => 'Country rule',
-		'description' => 'Shown only to visitors in the United Kingdom or Ireland, read from the CDN’s country header. This local server sends no country header, so the “If unknown” choice (Show) decides.',
+		'description' => 'Shown only to visitors in the United Kingdom or Ireland, read from the CDN’s country header. This demo site sends no country header, so the “If unknown” choice (Show) decides.',
 		'group'       => 'Pro · More features',
 		'content'     => Patterns::modal(
 			array( 'size' => 's' ),
@@ -505,8 +547,9 @@ $site_limits = implode(
 );
 // The Playground demo turns all three off, so every modal opens every time.
 $every_time = ! $limit && ! $cooldown && 'none' === $general['remember'];
-$listing    = array();
-$order      = 0;
+$settings_url = admin_url( 'edit.php?post_type=' . PostType::NAME . '&page=' . \ModalKit\Admin\SettingsPage::SLUG );
+$listing      = array();
+$order        = 0;
 
 foreach ( $demos as $demo ) {
 	list( $page ) = $upsert(
@@ -553,6 +596,7 @@ foreach ( $demos as $demo ) {
 	}
 
 	$dom_id = '';
+	$edit   = '';
 	$facts  = array();
 	$hints  = array();
 
@@ -595,6 +639,7 @@ foreach ( $demos as $demo ) {
 
 		$post   = get_post( $modal );
 		$dom_id = 'modal-' . $post->post_name;
+		$edit   = admin_url( 'post.php?post=' . $modal . '&action=edit' );
 
 		$facts[] = '<strong>Layout:</strong> ' . esc_html( ModalList::layout_label( $post ) );
 		$facts[] = '<strong>Opens:</strong> ' . esc_html( $triggers ? ModalList::triggers_summary( $post ) : 'From a link or button only (like Open it now below).' );
@@ -654,20 +699,34 @@ foreach ( $demos as $demo ) {
 
 	$blocks   = array();
 	$blocks[] = $p( esc_html( $demo['description'] ) );
-	$blocks[] = $h( 'How it’s set up', 3 );
-	$blocks[] = $items( $facts );
-	$blocks[] = $h( 'Try it', 3 );
 
-	if ( $hints ) {
-		$blocks[] = $items( array_map( 'esc_html', array_unique( $hints ) ) );
+	if ( $dom_id ) {
+		$blocks[] = $box(
+			'mkd mkd-aside',
+			array(
+				$mascot( 'ready' ),
+				$box(
+					'mkd-aside-text',
+					array(
+						$h( 'Try it' ),
+						$hints ? $items( array_map( 'esc_html', array_unique( $hints ) ) ) : $p( 'It opens from a link or a button, like Open it now.' ),
+						$actions( $dom_id, $edit ),
+					)
+				),
+			)
+		);
 	}
 
-	$blocks[] = $p(
-		$every_time
-			? 'This demo site opens every modal every time: no limit on automatic opens, no cool-down, and nothing remembered (Settings → General). Reload the demo loads this page again. Open it now opens the modal straight away: links always work, whatever the rules say.'
-			: 'Reload the demo clears what your browser remembers about modals and loads this page again, as a first-time visitor sees it. That matters here: ' . esc_html( $site_limits ) . ' (Settings → General), so coming straight from another demo can hold this one back. Open it now opens the modal straight away: links always work, whatever the rules say.'
-	);
-	$blocks[] = $actions( $dom_id );
+	$blocks[] = $h( 'How it’s set up', 3 );
+	$blocks[] = $items( $facts );
+
+	if ( $dom_id ) {
+		$blocks[] = $p(
+			$every_time
+				? 'This demo site opens every modal every time: no limit on automatic opens, no cool-down, and nothing remembered. Change that in <a href="' . esc_url( $settings_url ) . '">Settings → General</a>. Open it now always works, whatever the rules say.'
+				: 'Reload the demo clears what your browser remembers about modals and loads this page again, as a first-time visitor sees it. That matters here: ' . esc_html( $site_limits ) . ' (<a href="' . esc_url( $settings_url ) . '">Settings → General</a>), so coming straight from another demo can hold this one back. Open it now always works, whatever the rules say.'
+		);
+	}
 
 	if ( ! empty( $demo['carousel'] ) && $pro ) {
 		$slide    = static function ( $title, $text ) {
@@ -727,9 +786,9 @@ $lineup  = array(
 		? array( 'countdown-bar', 'Countdown bar', 'top', $load( 0 ), 'A bar along the top, as soon as the page loads.' )
 		: array( 'shipping-notice', 'Shipping notice', 'top', $load( 0 ), 'A bar along the top, as soon as the page loads.' ),
 	array( 'order-feedback', 'Order feedback', 'bottom-right', $load( 2 ), 'A corner note, bottom right, after 2 seconds.' ),
-	array( 'discount-code', 'Discount code', '', $load( 6 ), 'A split modal after 6 seconds. The bar and the corner stay.' ),
+	array( 'discount-code', 'Discount code', '', $load( 6 ), $pro ? 'A split modal after 6 seconds. The bar and the corner stay.' : 'A split modal after 6 seconds. The bar stays.' ),
 	array( 'event-announcement', 'Event announcement', 'right', $scroll( 30 ), 'A drawer from the right when you scroll to 30%.' ),
-	array( 'product-drop', 'Product drop', 'bottom-left', $scroll( 70 ), 'A second corner, bottom left, at 70%.' ),
+	array( 'product-drop', 'Product drop', 'bottom-left', $scroll( 70 ), $pro ? 'A second corner, bottom left, at 70%.' : 'A corner note, bottom left, at 70%.' ),
 	array( 'parting-gift', 'Parting gift', '', $leave, 'Full screen when you move the pointer out of the window.' ),
 );
 
@@ -784,25 +843,38 @@ foreach ( $lineup as $entry ) {
 	}
 
 	$steps[]   = '<strong>' . esc_html( $title ) . ':</strong> ' . esc_html( $step );
-	$openers[] = '<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" style="background:transparent;color:inherit;border:2px solid currentColor" href="#modal-demo-all-' . esc_attr( $slug ) . '">' . esc_html( $title ) . '</a></div>';
+	$openers[] = '<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#modal-demo-all-' . esc_attr( $slug ) . '">' . esc_html( $title ) . '</a></div>';
 }
 
 $blocks = array(
-	$p( 'Several modals on one page, each opening on its own trigger. Everywhere else, ' . esc_html( $site_limits ) . ' (Settings → General → Auto-open limit and Cool-down). This page lifts both, as if the limit were set to No limit and the cool-down to 0.' ),
+	$p( $every_time ? 'Several modals on one page, each opening on its own trigger.' : 'Several modals on one page, each opening on its own trigger. Everywhere else, ' . esc_html( $site_limits ) . ' (<a href="' . esc_url( $settings_url ) . '">Settings → General</a> → Auto-open limit and Cool-down). This page lifts both, as if the limit were set to No limit and the cool-down to 0.' ),
 	$h( 'What opens, and when', 3 ),
 	$items( $steps ),
-	$h( 'Try it', 3 ),
+	$box(
+		'mkd mkd-aside',
+		array(
+			$mascot( 'ready' ),
+			$box(
+				'mkd-aside-text',
+				array(
+					$h( 'Try it' ),
+					$p( 'Stay on the page and scroll slowly, or open each one now.' ),
+					'<!-- wp:html --><div class="wp-block-buttons">' . implode( '', $openers ) . '</div><!-- /wp:html -->',
+					$actions( '' ),
+				)
+			),
+		)
+	),
+	$h( 'What to expect', 3 ),
 	$items(
 		array(
 			$pro ? 'Wait on the page: the bar, the corner note, then the split modal open on their own.' : 'Wait on the page: the bar, then the split modal open on their own.',
-			'Close the split modal, then scroll down slowly for the drawer and the second corner.',
+			'Close the split modal, then scroll down slowly for the drawer and the ' . ( $pro ? 'second corner.' : 'corner note.' ),
 			'Move the pointer up out of the window for the full-screen one.',
 			'Bars and corners don’t block the page, so they stay open alongside the others. Automatic triggers don’t queue: while a modal that blocks the page is open, any trigger that fires is skipped, so close each one before moving on.',
 		)
 	),
-	$p( 'Reload the demo clears what your browser remembers about modals and loads this page again. Each modal also has a button below that opens it straight away.' ),
-	$actions( '' ),
-	'<!-- wp:html --><div class="wp-block-buttons is-layout-flex" style="display:flex;flex-wrap:wrap;gap:12px">' . implode( '', $openers ) . '</div><!-- /wp:html -->',
+	$p( 'Reload the demo clears what your browser remembers about modals and loads this page again.' ),
 	$p( 'Keep scrolling…' ),
 	$spacer( 1200 ),
 	$p( 'Halfway…' ),
@@ -833,9 +905,9 @@ foreach ( \ModalKit\Styles::all() as $style_slug => $style ) {
 	}
 }
 $style_notes = array(
-	''          => 'Your theme’s own colours, fonts and buttons. The default, so a modal looks like the rest of the site.',
-	'soft'      => 'The theme’s colours with rounder corners, a softer shadow and more room.',
-	'editorial' => 'Larger type and a quieter frame, for announcements that read like a page.',
+	''          => 'Your theme’s own colors, fonts and buttons. The default, so a modal looks like the rest of the site.',
+	'soft'      => 'The theme’s colors with rounder corners, a softer shadow and more room.',
+	'editorial' => 'Your theme’s colors the other way around, with larger type and square corners, for big announcements.',
 );
 
 list( $styles_page ) = $upsert(
@@ -894,11 +966,14 @@ foreach ( $style_list as $style_slug => $style_label ) {
 		update_post_meta( $modal, '_modal_kit_overrides', array() );
 	}
 
-	$style_cards[] = '<!-- wp:group {"style":{"border":{"width":"1px","radius":"12px"},"spacing":{"padding":{"top":"var:preset|spacing|40","right":"var:preset|spacing|40","bottom":"var:preset|spacing|40","left":"var:preset|spacing|40"}}},"layout":{"type":"constrained"}} --><div class="wp-block-group" style="border-width:1px;border-radius:12px;padding-top:var(--wp--preset--spacing--40);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)">'
-		. $h( $style_label, 3 )
-		. $p( esc_html( isset( $style_notes[ $style_slug ] ) ? $style_notes[ $style_slug ] : ( isset( \ModalKit\Styles::all()[ $style_slug ]['description'] ) ? \ModalKit\Styles::all()[ $style_slug ]['description'] : 'A fixed look that stays the same on any theme.' ) ) )
-		. '<!-- wp:html --><div class="wp-block-buttons is-layout-flex" style="display:flex;flex-wrap:wrap;gap:12px"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#modal-demo-style-' . esc_attr( $key ) . '">Open ' . esc_html( $style_label ) . '</a></div></div><!-- /wp:html -->'
-		. '</div><!-- /wp:group -->';
+	$style_cards[] = $box(
+		'mkd-card',
+		array(
+			$h( $style_label ),
+			$p( esc_html( isset( $style_notes[ $style_slug ] ) ? $style_notes[ $style_slug ] : ( isset( \ModalKit\Styles::all()[ $style_slug ]['description'] ) ? \ModalKit\Styles::all()[ $style_slug ]['description'] : 'A fixed look that stays the same on any theme.' ) ) ),
+			'<!-- wp:html --><div class="wp-block-buttons"><div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#modal-demo-style-' . esc_attr( $key ) . '">Open ' . esc_html( $style_label ) . '</a></div></div><!-- /wp:html -->',
+		)
+	);
 }
 
 wp_update_post(
@@ -908,7 +983,7 @@ wp_update_post(
 			"\n\n",
 			array(
 				$p( 'The same offer in every style Modal Kit ships with. Native follows your theme, Soft and Editorial adjust it, and the fixed styles look the same on any theme. Pick one in the editor’s Style panel, for any modal.' ),
-				'<!-- wp:group {"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} --><div class="wp-block-group">' . implode( '', $style_cards ) . '</div><!-- /wp:group -->',
+				$box( 'mkd mkd-cards', $style_cards ),
 				$p( '<a href="' . esc_url( get_permalink( $index ) ) . '">← All demos</a>' ),
 			)
 		),
@@ -927,54 +1002,6 @@ if ( file_exists( __DIR__ . '/demos-mu-plugin.php' ) ) {
 // A welcome page in the theme's own colours and type: a hero with a real
 // modal behind its first button, where to start, how this site differs from
 // a fresh install, and a card for every demo.
-
-/**
- * A Group block (matches core/group save).
- *
- * @param string[]             $inner Inner block markup.
- * @param array<string, mixed> $args  align, text, background, link (color preset), padding (side => spacing preset), radius, layout, anchor.
- */
-$section = static function ( $inner, $args = array() ) {
-	$attrs   = array();
-	$classes = array( 'wp-block-group' );
-	$css     = array();
-	$text    = isset( $args['text'] ) ? $args['text'] : '';
-	$fill    = isset( $args['background'] ) ? $args['background'] : '';
-
-	if ( ! empty( $args['anchor'] ) ) {
-		$attrs['anchor'] = $args['anchor'];
-	}
-	if ( ! empty( $args['align'] ) ) {
-		$attrs['align'] = $args['align'];
-		$classes[]      = 'align' . $args['align'];
-	}
-	if ( $text ) {
-		$attrs['textColor'] = $text;
-	}
-	if ( $fill ) {
-		$attrs['backgroundColor'] = $fill;
-	}
-	$classes = array_merge( $classes, Patterns::color_classes( $text, $fill ) );
-
-	if ( ! empty( $args['link'] ) ) {
-		$attrs['style']['elements']['link']['color']['text'] = 'var:preset|color|' . $args['link'];
-		$classes[] = 'has-link-color';
-	}
-	if ( ! empty( $args['radius'] ) ) {
-		$attrs['style']['border']['radius'] = $args['radius'];
-		$css[]                              = 'border-radius:' . $args['radius'];
-	}
-	foreach ( isset( $args['padding'] ) ? $args['padding'] : array() as $side => $size ) {
-		$attrs['style']['spacing']['padding'][ $side ] = 'var:preset|spacing|' . $size;
-		$css[] = 'padding-' . $side . ':var(--wp--preset--spacing--' . $size . ')';
-	}
-	$attrs['layout'] = isset( $args['layout'] ) ? $args['layout'] : array( 'type' => 'constrained' );
-
-	return '<!-- wp:group ' . wp_json_encode( $attrs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . ' -->'
-		. '<div' . ( ! empty( $args['anchor'] ) ? ' id="' . esc_attr( $args['anchor'] ) . '"' : '' ) . ' class="' . esc_attr( implode( ' ', $classes ) ) . '"' . ( $css ? ' style="' . esc_attr( implode( ';', $css ) ) . '"' : '' ) . '>'
-		. implode( "\n\n", $inner )
-		. '</div><!-- /wp:group -->';
-};
 
 /**
  * Buttons (matches core/buttons and core/button save). Links to another
@@ -1001,54 +1028,20 @@ $links = static function ( $buttons ) {
 	return '<!-- wp:buttons --><div class="wp-block-buttons">' . implode( '', $inner ) . '</div><!-- /wp:buttons -->';
 };
 
-// The palette by lightness, as slugs differ from theme to theme: the
-// lightest color for the page, a pale tint for cards and the darkest for the
-// dark band. Colors that aren't plain hex (var(), rgba()) are left out.
-$shades = array();
-foreach ( (array) wp_get_global_settings( array( 'color', 'palette', 'theme' ) ) as $swatch ) {
-	$hex = isset( $swatch['color'] ) ? ltrim( (string) $swatch['color'], '#' ) : '';
+// A card whose heading is its link.
+$card   = static function ( $title, $text, $url, $eyebrow = '' ) use ( $box, $p ) {
+	$external = 0 === strpos( $url, 'https://modalkitwp.com' );
 
-	if ( preg_match( '/^[0-9a-f]{6}$/i', $hex ) ) {
-		list( $red, $green, $blue ) = array_map( 'hexdec', str_split( $hex, 2 ) );
-		$shades[ $swatch['slug'] ]  = ( 0.2126 * $red + 0.7152 * $green + 0.0722 * $blue ) / 255;
-	}
-}
-asort( $shades );
-$pale  = array_filter(
-	$shades,
-	static function ( $lightness ) {
-		return $lightness > 0.85;
-	}
-);
-$light = $shades ? (string) array_key_last( $shades ) : Patterns::color( 'base' );
-$dark  = $shades ? (string) array_key_first( $shades ) : Patterns::color( 'contrast' );
-// The palest color after the page's own, else no fill.
-$soft = count( $pale ) > 1 ? (string) array_keys( $pale )[ count( $pale ) - 2 ] : ( $shades ? '' : Patterns::color( 'accent-soft' ) );
-$lead     = Patterns::font_size( 'large' );
-$small    = Patterns::font_size( 'small' );
-// Three across, fewer on narrow screens.
-$grid     = array(
-	'type'               => 'grid',
-	'columnCount'        => 3,
-	'minimumColumnWidth' => '16rem',
-);
-$card     = static function ( $title, $text, $buttons ) use ( $section, $h, $p, $links, $soft ) {
-	return $section(
-		array( $h( $title, 3 ), $p( $text ), $links( $buttons ) ),
+	return $box(
+		'mkd-card',
 		array(
-			'background' => $soft,
-			'radius'     => '12px',
-			'padding'    => array(
-				'top'    => '40',
-				'right'  => '40',
-				'bottom' => '40',
-				'left'   => '40',
-			),
+			$eyebrow ? '<!-- wp:paragraph {"className":"mkd-eyebrow"} --><p class="mkd-eyebrow">' . esc_html( $eyebrow ) . '</p><!-- /wp:paragraph -->' : '',
+			'<!-- wp:heading {"level":3} --><h3 class="wp-block-heading"><a href="' . esc_url( $url ) . '"' . ( $external ? ' target="_blank" rel="noreferrer noopener"' : '' ) . '>' . esc_html( $title ) . '</a></h3><!-- /wp:heading -->',
+			$text ? $p( esc_html( $text ) ) : '',
 		)
 	);
 };
-$modals   = admin_url( 'edit.php?post_type=' . PostType::NAME );
-$settings = admin_url( 'edit.php?post_type=' . PostType::NAME . '&page=' . \ModalKit\Admin\SettingsPage::SLUG );
+$modals = admin_url( 'edit.php?post_type=' . PostType::NAME );
 
 // The hero's modal: opened only by its button.
 list( $welcome, $welcome_edited ) = $upsert(
@@ -1060,8 +1053,9 @@ list( $welcome, $welcome_edited ) = $upsert(
 		'post_content' => Patterns::modal(
 			array( 'size' => 's' ),
 			array(
+				'<!-- wp:image {"width":"160px","sizeSlug":"full","align":"center"} --><figure class="wp-block-image aligncenter size-full is-resized"><img src="' . esc_url( $art . 'mascot-hello.svg' ) . '" alt="" style="width:160px"/></figure><!-- /wp:image -->',
 				Patterns::heading( 'Hello from Modal Kit' ),
-				Patterns::paragraph( 'This modal is a heading, a paragraph and a button: core blocks inside one Modal block. Close it with the button, the × or Esc, or click outside it.' ),
+				Patterns::paragraph( 'This modal is a picture, a heading, a paragraph and a button: core blocks inside one Modal block. Close it with the button, the × or Esc, or click outside it.' ),
 				Patterns::buttons(
 					array(
 						array(
@@ -1084,202 +1078,136 @@ if ( ! $welcome_edited ) {
 	update_post_meta( $welcome, '_modal_kit_overrides', array() );
 }
 
-$hero = $section(
+$hero = $box(
+	'mkd mkd-band mkd-hero',
 	array(
-		'<!-- wp:columns {"verticalAlignment":"center"} --><div class="wp-block-columns are-vertically-aligned-center">'
-		. '<!-- wp:column {"verticalAlignment":"center","width":"58%"} --><div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%">'
-		. Patterns::paragraph( $pro ? 'Modal Kit and Modal Kit Pro demo' : 'Modal Kit demo', array( 'eyebrow' => true ) )
-		. '<!-- wp:heading {"level":1} --><h1 class="wp-block-heading">Modals made of blocks.</h1><!-- /wp:heading -->'
-		. Patterns::paragraph( 'Popups, slide-ins, bars, drawers and full-screen takeovers, built in the block editor from the blocks you already use. This is a real WordPress site with Modal Kit installed: every modal on it opens on its real trigger.', array( 'fontSize' => $lead ) )
-		. $p( 'You’re signed in as admin, so you can change anything. Open <a href="' . esc_url( $modals ) . '">Modal Kit → Modals</a> to edit a demo, or reload the page to start over.' )
-		. $links(
+		$box(
+			'mkd-hero-cols',
 			array(
-				array( 'Open a modal', '#modal-demo-welcome' ),
-				array( 'Browse the demos', '#demos', true ),
-			)
-		)
-		. '</div><!-- /wp:column -->'
-		. '<!-- wp:column {"verticalAlignment":"center","width":"42%"} --><div class="wp-block-column is-vertically-aligned-center" style="flex-basis:42%">'
-		. $section(
-			array(
-				Patterns::paragraph( 'Members only', array( 'eyebrow' => true ) ),
-				Patterns::heading( 'Get 10% off your first order', array( 'level' => 3 ) ),
-				Patterns::paragraph( 'This card is the kind of thing that goes inside a modal: a heading, a paragraph and buttons, styled by your theme.' ),
-				Patterns::buttons(
+				$box(
+					'mkd-hero-text',
 					array(
-						array( 'text' => 'Claim the code' ),
-						array(
-							'text'    => 'No thanks',
-							'outline' => true,
+						'<!-- wp:paragraph {"className":"mkd-eyebrow"} --><p class="mkd-eyebrow">' . ( $pro ? 'Modal Kit Pro demo' : 'Modal Kit demo' ) . '</p><!-- /wp:paragraph -->',
+						'<!-- wp:heading {"level":1} --><h1 class="wp-block-heading">Welcome! Come in and look around.</h1><!-- /wp:heading -->',
+						$p( 'This is a real WordPress site with ' . ( $pro ? 'Modal Kit Pro' : 'Modal Kit' ) . ' installed. Open the modals, change them, or make your own.' ),
+						$p( defined( 'MODAL_KIT_DEMO_SITE' ) ? 'You’re already signed in as admin. This copy is yours alone, so you can’t break anything that matters: reload the page to start again.' : 'Every modal on it opens on its real trigger, and each one can be edited.' ),
+						$links(
+							array(
+								array( 'Open a modal', '#modal-demo-welcome' ),
+								array( 'Browse the demos', '#demos', true ),
+							)
 						),
 					)
 				),
-			),
+				$mascot( 'hello', 'mkd-hero-mascot' ),
+			)
+		),
+	)
+);
+
+$start_cards = array(
+	$card( 'Compare the styles', 'One offer in each of the ' . count( $style_list ) . ' styles, from your theme’s own look to designs that stay the same anywhere.', get_permalink( $styles_page ) ),
+	$card( 'See them all at once', count( $steps ) . ' modals in different layouts on one page, each on its own trigger.', get_permalink( $together ) ),
+	$card( 'Edit a demo', 'Every demo is an ordinary modal. Change its blocks, its trigger or where it shows, then view its page again.', $modals ),
+	$card( 'Make your own', 'Start blank or from a template, add your blocks, choose when it opens and publish.', admin_url( 'post-new.php?post_type=' . PostType::NAME ) ),
+	$card( 'Change the settings', 'How often modals open, their styles, and the rest of Modal Kit’s settings.', $settings_url ),
+	$woo && wc_get_page_id( 'shop' ) > 0
+		? $card( 'Visit the shop', 'Try the cart and product modals in a working store. No real payments are taken.', get_permalink( wc_get_page_id( 'shop' ) ) )
+		: $card( 'Read the docs', 'Step-by-step guides on modalkitwp.com. Opens in a new tab.', 'https://modalkitwp.com/docs/' ),
+);
+
+$start = $box( 'mkd mkd-band', array( $h( 'Where would you like to start?' ), $box( 'mkd-cards', $start_cards ) ) );
+
+$about = $box(
+	'mkd mkd-band mkd-note',
+	array(
+		$box(
+			'mkd-aside',
 			array(
-				'background' => $light,
-				'text'       => $dark,
-				'radius'     => '16px',
-				'padding'    => array(
-					'top'    => '50',
-					'right'  => '50',
-					'bottom' => '50',
-					'left'   => '50',
+				$mascot( 'think' ),
+				$box(
+					'mkd-aside-text',
+					array(
+						$h( $every_time ? 'Why does every modal open here?' : 'How often modals open' ),
+						$p(
+							$every_time
+								? 'So you can see them all. On your own site Modal Kit is quieter: it opens one modal per page by itself, waits 20 seconds before another, and remembers who has seen what. This demo turns all three off.'
+								: 'On this site, ' . esc_html( $site_limits ) . ', and modals remember what each visitor has seen. Each demo page has a Reload the demo button that forgets it.'
+						),
+						$links( array( array( 'Open the settings', $settings_url, true ) ) ),
+					)
 				),
 			)
-		)
-		. '</div><!-- /wp:column --></div><!-- /wp:columns -->',
-	),
-	array(
-		'align'      => 'full',
-		'background' => $soft,
-		'padding'    => array(
-			'top'    => '80',
-			'right'  => '50',
-			'bottom' => '80',
-			'left'   => '50',
-		),
-		'layout'     => array(
-			'type'        => 'constrained',
-			'contentSize' => '1200px',
 		),
 	)
 );
 
-$start = $section(
-	array(
-		$h( 'Start here' ),
-		$p( 'Four ways into the demo.' ),
-		$section(
-			array(
-				$card( 'Styles', 'One offer in each of the ' . count( $style_list ) . ' styles a modal can take, from your theme’s own look to fixed designs that look the same anywhere.', array( array( 'Compare the styles', get_permalink( $styles_page ) ) ) ),
-				$card( 'All at once', count( $steps ) . ' modals in different layouts on one page: a bar, corner notes, a split modal, a drawer and a full-screen one, each on its own trigger.', array( array( 'See them all', get_permalink( $together ) ) ) ),
-				$card( 'Edit a demo', 'Every demo is an ordinary modal under Modal Kit → Modals. Change its blocks, its trigger or where it shows, then view its page again.', array( array( 'Open Modal Kit', $modals ) ) ),
-				$card( 'Make your own', 'Start from a blank modal or a starter, add the blocks you want, and pick when it opens. Publish, and it’s live on this site.', array( array( 'Add a modal', admin_url( 'post-new.php?post_type=' . PostType::NAME ) ) ) ),
-			),
-			array( 'layout' => array_merge( $grid, array( 'columnCount' => 2 ) ) )
-		),
-	),
-	array(
-		'align'   => 'full',
-		'padding' => array(
-			'top'    => '70',
-			'right'  => '50',
-			'bottom' => '70',
-			'left'   => '50',
-		),
-		'layout'  => array(
-			'type'        => 'constrained',
-			'contentSize' => '1200px',
-		),
-	)
-);
+// Pro's groups first in its own demo, the free ones after.
+uksort(
+	$listing,
+	static function ( $a, $b ) {
+		$free = array( 0 === strpos( $a, 'Free' ) ? 1 : 0, 0 === strpos( $b, 'Free' ) ? 1 : 0 );
 
-$about = $section(
-	array(
-		// Some themes color headings themselves: this one takes the band's.
-		'<!-- wp:heading {"textColor":"' . esc_attr( $light ) . '"} --><h2 class="wp-block-heading has-' . esc_attr( $light ) . '-color has-text-color">' . esc_html( $every_time ? 'Every modal opens, every time' : 'How often modals open' ) . '</h2><!-- /wp:heading -->',
-		$p(
-			$every_time
-				? 'A fresh install opens at most one modal automatically per page, waits 20 seconds before the next, and remembers which modals a visitor has seen, so nobody is shown the same one over and over. This demo turns all three off, so you can go from demo to demo and see each modal open. Change them back under <a href="' . esc_url( $settings ) . '">Modal Kit → Settings → General</a>.'
-				: 'On this site, ' . esc_html( $site_limits ) . ', and modals remember what each visitor has seen. Each demo page has a Reload the demo button that forgets it. Change these under <a href="' . esc_url( $settings ) . '">Modal Kit → Settings → General</a>.'
-		),
-		$p( 'Opening, showing and closing a modal never asks WordPress for anything, so modals work on cached and static sites too. What a visitor has seen stays in their browser, never in a cookie.' ),
-	),
-	array(
-		'align'      => 'full',
-		'background' => $dark,
-		'text'       => $light,
-		'link'       => $light,
-		'padding'    => array(
-			'top'    => '70',
-			'right'  => '50',
-			'bottom' => '70',
-			'left'   => '50',
-		),
-	)
+		return $free[0] !== $free[1] ? $free[0] - $free[1] : strcmp( $a, $b );
+	}
 );
-
-ksort( $listing );
 $catalogue = array(
 	$h( 'Every demo' ),
 	$p( ( $pro ? 'Every Modal Kit starter and Pro feature' : 'Every Modal Kit starter' ) . ', each on a page of its own that explains when it opens.' ),
 );
 
-$cards = array();
-foreach ( $listing as $group => $entries ) {
-	foreach ( $entries as $entry ) {
-		$cards[] = $section(
-			array(
-				'' !== $group ? Patterns::paragraph( $group, array( 'eyebrow' => true, 'fontSize' => $small ) ) : '',
-				'<!-- wp:heading {"level":3} --><h3 class="wp-block-heading"><a href="' . esc_url( $entry['url'] ) . '">' . esc_html( $entry['title'] ) . '</a></h3><!-- /wp:heading -->',
-				$entry['description'] ? Patterns::paragraph( $entry['description'] ) : '',
-			),
-			array(
-				'background' => $soft,
-				'radius'     => '12px',
-				'padding'    => array(
-					'top'    => '40',
-					'right'  => '40',
-					'bottom' => '40',
-					'left'   => '40',
-				),
-			)
-		);
+if ( count( $demos ) > 20 ) {
+	// A long list: a section for each group, with links to jump to them.
+	$jump     = array();
+	$sections = array();
+
+	foreach ( $listing as $group => $entries ) {
+		$anchor     = 'demos-' . sanitize_title( str_replace( '·', '', $group ) );
+		$jump[]     = '<a href="#' . esc_attr( $anchor ) . '">' . esc_html( $group ) . '</a>';
+		$sections[] = '<!-- wp:heading {"level":3,"anchor":"' . esc_attr( $anchor ) . '","className":"mkd-group"} --><h3 class="wp-block-heading mkd-group" id="' . esc_attr( $anchor ) . '">' . esc_html( $group ) . '</h3><!-- /wp:heading -->';
+		$cards      = array();
+
+		foreach ( $entries as $entry ) {
+			$cards[] = $card( $entry['title'], $entry['description'], $entry['url'] );
+		}
+		$sections[] = $box( 'mkd-cards', $cards );
 	}
+
+	$catalogue[] = str_replace( array( '<!-- wp:list -->', 'class="wp-block-list"' ), array( '<!-- wp:list {"className":"mkd-jump"} -->', 'class="wp-block-list mkd-jump"' ), $items( $jump ) );
+	$catalogue   = array_merge( $catalogue, $sections );
+} else {
+	$cards = array();
+
+	foreach ( $listing as $group => $entries ) {
+		foreach ( $entries as $entry ) {
+			$cards[] = $card( $entry['title'], $entry['description'], $entry['url'], $group );
+		}
+	}
+	$catalogue[] = $box( 'mkd-cards', $cards );
 }
-$catalogue[] = $section( $cards, array( 'layout' => $grid ) );
 
-$catalogue = $section(
-	$catalogue,
-	array(
-		'anchor'  => 'demos',
-		'align'   => 'full',
-		'padding' => array(
-			'top'    => '70',
-			'right'  => '50',
-			'bottom' => '70',
-			'left'   => '50',
-		),
-		'layout'  => array(
-			'type'        => 'constrained',
-			'contentSize' => '1200px',
-		),
-	)
-);
+$catalogue = $box( 'mkd mkd-band mkd-tint', $catalogue, 'demos' );
 
-$closing = $section(
+$closing = $box(
+	'mkd mkd-band mkd-closing',
 	array(
-		Patterns::heading( 'Like what you see?', array( 'textAlign' => 'center' ) ),
-		Patterns::paragraph(
+		str_replace( array( '"sizeSlug":"full"', '<img ' ), array( '"sizeSlug":"full","width":"150px"', '<img style="width:150px" ' ), str_replace( 'size-full', 'size-full is-resized', $mascot( 'love' ) ) ),
+		$h( 'Thanks for stopping by' ),
+		$p(
 			$pro
-				? 'Everything on this site is Modal Kit Pro, on top of the free Modal Kit. A Pro licence brings updates and support.'
-				: 'Modal Kit is free. Pro adds multi-step modals, forms that send to your email service, games, and more starters.',
-			array( 'align' => 'center' )
+				? 'Everything here comes with Modal Kit Pro, on top of the free Modal Kit.'
+				: 'Modal Kit is free. Pro adds multi-step modals, forms that send to your email service, games and more templates.'
 		),
-		str_replace(
-			'<!-- wp:buttons -->',
-			'<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->',
-			$links(
-				$pro
-					? array(
-						array( 'See pricing', 'https://modalkitwp.com/pricing/' ),
-						array( 'Compare Free and Pro', 'https://modalkitwp.com/free-vs-pro/', true ),
-					)
-					: array(
-						array( 'Get Modal Kit', 'https://modalkitwp.com/' ),
-						array( 'See Pro', 'https://modalkitwp.com/pro/', true ),
-					)
-			)
-		),
-	),
-	array(
-		'align'      => 'full',
-		'background' => $soft,
-		'padding'    => array(
-			'top'    => '70',
-			'right'  => '50',
-			'bottom' => '70',
-			'left'   => '50',
+		$links(
+			$pro
+				? array(
+					array( 'See pricing', 'https://modalkitwp.com/pricing/' ),
+					array( 'Compare Free and Pro', 'https://modalkitwp.com/free-vs-pro/', true ),
+				)
+				: array(
+					array( 'Download Modal Kit', 'https://modalkitwp.com/' ),
+					array( 'See Pro', 'https://modalkitwp.com/pro/', true ),
+				)
 		),
 	)
 );
@@ -1287,14 +1215,16 @@ $closing = $section(
 wp_update_post(
 	array(
 		'ID'           => $index,
-		'post_content' => implode( "\n\n", array( $hero, $start, $about, $catalogue, $closing ) ),
+		'post_content' => implode( "\n\n", array( $hero, $start, $catalogue, $about, $closing ) ),
 	)
 );
 
 // The welcome page carries its own heading, so it has no title above it
 // where the theme offers that template.
-if ( isset( wp_get_theme()->get_page_templates()['page-no-title'] ) ) {
-	update_post_meta( $index, '_wp_page_template', 'page-no-title' );
+foreach ( array( 'page-no-title', 'template-page-no-title' ) as $template ) {
+	if ( isset( wp_get_theme()->get_page_templates()[ $template ] ) ) {
+		update_post_meta( $index, '_wp_page_template', $template );
+	}
 }
 
 $removed = 0;

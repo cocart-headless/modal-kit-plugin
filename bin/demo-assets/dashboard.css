@@ -1,0 +1,172 @@
+/* The Playground demo's WordPress dashboard: the welcome and its boxes. */
+
+#welcome-panel.welcome-panel {
+	padding: 0;
+	border: 0;
+	border-radius: 12px;
+	background: #f6e6de url(welcome.webp) 50% 78% / cover no-repeat;
+	overflow: hidden;
+}
+
+#welcome-panel::before {
+	content: none;
+}
+
+/* The welcome stays: WordPress adds a Dismiss link to it. */
+#welcome-panel .welcome-panel-close {
+	display: none;
+}
+
+.mkd-welcome {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 28px 28px 0;
+}
+
+.mkd-welcome-text {
+	box-sizing: border-box;
+	max-width: 620px;
+	margin-bottom: 28px;
+	padding: 28px;
+	border-radius: 16px;
+	background: rgb(255 255 255 / 93%);
+	color: #3a3848;
+}
+
+#welcome-panel .mkd-welcome h2 {
+	margin: 0;
+	color: #1c1a24;
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+#welcome-panel .mkd-welcome p {
+	margin: 12px 0 0;
+	color: #3a3848;
+	font-size: 15px;
+	line-height: 1.5;
+}
+
+#welcome-panel .mkd-welcome-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 20px;
+}
+
+#welcome-panel .mkd-welcome-buttons .button.button-hero {
+	padding-inline: 22px;
+	margin: 0;
+}
+
+.mkd-welcome-buttons .button-primary {
+	border-color: #5b3fd0;
+	background: #5b3fd0;
+}
+
+.mkd-welcome-buttons .button-primary:is(:hover, :focus) {
+	border-color: #46309f;
+	background: #46309f;
+}
+
+.mkd-welcome-buttons .button:not(.button-primary) {
+	border-color: #1c1a24;
+	background: #fff;
+	color: #1c1a24;
+}
+
+.mkd-welcome > img {
+	flex: none;
+	width: 250px;
+	height: auto;
+	margin: 0 5% -18px 0;
+}
+
+/* The boxes. */
+:is(.mkd-try, .mkd-modals, .mkd-help, .mkd-notes) {
+	margin: 0;
+}
+
+:is(.mkd-try, .mkd-modals, .mkd-help) li {
+	margin: 0;
+	padding: 10px 0;
+	border-bottom: 1px solid #ecebf0;
+}
+
+:is(.mkd-try, .mkd-help) li:last-child {
+	border-bottom: 0;
+}
+
+:is(.mkd-try, .mkd-modals, .mkd-help, .mkd-all) a {
+	color: #46309f;
+}
+
+.mkd-try a {
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.mkd-try span {
+	color: #55536a;
+}
+
+.mkd-modals li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.mkd-modals span {
+	display: flex;
+	flex: none;
+	gap: 16px;
+}
+
+.mkd-notes {
+	padding-left: 18px;
+	list-style: disc;
+}
+
+.mkd-notes li {
+	margin: 0 0 8px;
+	line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+
+	.mkd-welcome > img {
+		width: 180px;
+	}
+}
+
+@media (max-width: 782px) {
+
+	.mkd-welcome {
+		flex-direction: column;
+		align-items: center;
+		gap: 0;
+		padding: 16px 16px 0;
+	}
+
+	.mkd-welcome-text {
+		width: 100%;
+		margin-bottom: 0;
+		padding: 20px;
+	}
+
+	:is(.mkd-try, .mkd-modals, .mkd-help) a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+
+	.mkd-try span {
+		display: block;
+		margin-bottom: 6px;
+	}
+}
