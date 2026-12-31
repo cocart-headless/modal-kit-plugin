@@ -7,6 +7,7 @@
 
 namespace ModalKit\Rest;
 
+use ModalKit\ImportImages;
 use ModalKit\Meta;
 use ModalKit\PostType;
 use ModalKit\Settings;
@@ -85,6 +86,11 @@ final class Tools {
 					'replace' => array(
 						'type'    => 'boolean',
 						'default' => false,
+					),
+					// Copy the modals' images into the Media Library.
+					'images'  => array(
+						'type'    => 'boolean',
+						'default' => true,
 					),
 				),
 			)
@@ -178,6 +184,7 @@ final class Tools {
 			'skipped'  => 0,
 			'settings' => false,
 		);
+		$images = new ImportImages();
 
 		foreach ( $data['modals'] as $modal ) {
 			if ( ! is_array( $modal ) || empty( $modal['slug'] ) || ! isset( $modal['content'] ) ) {
@@ -193,14 +200,20 @@ final class Tools {
 				continue;
 			}
 
+			// A file can come from anyone, so even an administrator's import is
+			// cleaned, on top of the usual kses filters for the current user.
+			$content = \ModalKit\Hardening::strip_directives( wp_kses_post( (string) $modal['content'] ) );
+
+			if ( $request['images'] ) {
+				$content = $images->localize( $content );
+			}
+
 			$postarr = array(
 				'post_type'    => PostType::NAME,
 				'post_name'    => $slug,
 				'post_title'   => isset( $modal['title'] ) ? sanitize_text_field( $modal['title'] ) : $slug,
 				'post_status'  => isset( $modal['status'] ) && in_array( $modal['status'], array( 'publish', 'draft', 'private' ), true ) ? $modal['status'] : 'draft',
-				// A file can come from anyone, so even an administrator's import
-				// is cleaned, on top of the usual kses filters for the current user.
-				'post_content' => wp_slash( \ModalKit\Hardening::strip_directives( wp_kses_post( (string) $modal['content'] ) ) ),
+				'post_content' => wp_slash( $content ),
 			);
 
 			if ( $existing ) {
@@ -239,6 +252,8 @@ final class Tools {
 				}
 			}
 		}
+
+		$result['images'] = $images->result();
 
 		return new WP_REST_Response( $result );
 	}

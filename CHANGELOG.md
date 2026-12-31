@@ -8,6 +8,7 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 
 - Maintenance notice, a starter for planned work or a move. Set its dates in Display rules and it shows only while you need it.
 - Importing a style can install its fonts. When a style uses a Google font your site doesn't have, a ticked box in the import dialog installs it to your site, with only the weights the style uses.
+- Importing modals copies their images into your Media Library, so they no longer load from the site the file came from. Untick “Copy images to the Media Library” in Settings → Tools to leave them where they are.
 
 ### Fixed
 
@@ -21,6 +22,7 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - `modal_kit_companion_modals` filter: print other modals along with a modal, wherever it's printed.
 - `data-modal-kit-instead="slug"` on a modal's dialog opens another modal in its place. The first modal's rules, frequency and counts apply, and `modal-kit:open` and `modal-kit:close` carry its dialog as `lead` (also in `data-modal-kit-lead`, its id).
 - `modal_kit_opens_by_itself` filter: leave a modal out of the overlap checks.
+- `POST /modal-kit/v1/import` takes `images` (default `true`) and returns `images.copied` and `images.failed`.
 
 ## 1.1.0 - Unreleased
 

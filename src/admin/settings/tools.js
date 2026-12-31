@@ -20,6 +20,7 @@ import ExportModals, {
 	canExport,
 	exportPath,
 } from '../components/export-modals';
+import { CopyImages, importMessage } from '../components/import-modals';
 import { PauseDialog, resumeAll, usePauseState } from '../pause';
 import { historyLine } from '../pause/words';
 import { Help, Row, Section, isAdmin, useSettingsTab } from './components';
@@ -140,6 +141,7 @@ export default function Tools( { notify } ) {
 	const [ withSettings, setWithSettings ] = useState( true );
 	const [ choice, setChoice ] = useState( { mode: 'all', ids: [] } );
 	const [ replace, setReplace ] = useState( false );
+	const [ images, setImages ] = useState( true );
 	const [ busy, setBusy ] = useState( false );
 	const [ confirming, setConfirming ] = useState( false );
 	const modals = window.modalKitSettings?.site?.modals ?? 0;
@@ -176,28 +178,9 @@ export default function Tools( { notify } ) {
 			const result = await apiFetch( {
 				path: '/modal-kit/v1/import',
 				method: 'POST',
-				data: { data, replace },
+				data: { data, replace, images },
 			} );
-			notify(
-				'success',
-				sprintf(
-					/* translators: 1: created, 2: updated, 3: skipped. */
-					__(
-						'Imported: %1$d new, %2$d updated, %3$d skipped.',
-						'modal-kit'
-					),
-					result.created,
-					result.updated,
-					result.skipped
-				) +
-					( result.settings
-						? ' ' +
-							__(
-								'Settings imported. Reload to see them.',
-								'modal-kit'
-							)
-						: '' )
-			);
+			notify( 'success', importMessage( result ) );
 		} catch ( error ) {
 			notify(
 				'error',
@@ -309,6 +292,7 @@ export default function Tools( { notify } ) {
 							checked={ replace }
 							onChange={ setReplace }
 						/>
+						<CopyImages checked={ images } onChange={ setImages } />
 					</Row>
 				</Section>
 			) }
