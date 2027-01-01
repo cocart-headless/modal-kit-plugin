@@ -50,6 +50,7 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - In Firefox, a modal that covers the page and opens while the page is scrolling to a link no longer stops the scroll part way.
 - A bar that opens by itself while the page is scrolling to a link no longer sends the page back to the top.
 - The one-time note about Pro on the modal list says how many modals are live. It said three, however many there were.
+- Screen readers announce the choices for accent color, fonts, layout options and video shape once, as choices. They were also marked as toggle buttons.
 
 ### Privacy
 

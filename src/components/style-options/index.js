@@ -171,7 +171,11 @@ function Segmented( { label, hideLabel, value, options, onChange } ) {
 						key={ option.value }
 						role="radio"
 						aria-checked={ value === option.value }
-						isPressed={ value === option.value }
+						// The pressed look without aria-pressed,
+						// which a radio doesn't take.
+						className={
+							value === option.value ? 'is-pressed' : undefined
+						}
 						onClick={ () => onChange( option.value ) }
 						__next40pxDefaultSize
 					>
