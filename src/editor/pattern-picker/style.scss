@@ -1,8 +1,11 @@
 /**
  * Pattern picker. wp-admin chrome, built on @wordpress/components.
  */
+@use "../../admin/components/targets";
 
 .modal-kit-picker {
+
+	@include targets.phone-targets;
 
 	.components-modal__content {
 		display: flex;
@@ -291,4 +294,122 @@
 	gap: 8px;
 	justify-content: flex-end;
 	margin-top: 24px;
+}
+
+// On a phone: one column. The categories and filters become rows that scroll
+// sideways, the cards take the full width, and the preview sits at the bottom,
+// above the footer.
+@media screen and (max-width: 782px) {
+
+	.modal-kit-picker__body,
+	.modal-kit-picker__body:has(.modal-kit-picker__pane) {
+		display: flex;
+		flex: 1 0 auto;
+		flex-direction: column;
+	}
+
+	.modal-kit-picker__categories,
+	.modal-kit-picker__filters {
+		flex-flow: row nowrap;
+		gap: 8px;
+		align-items: center;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+
+		> * {
+			flex: none;
+		}
+
+		.components-button {
+			white-space: nowrap;
+		}
+	}
+
+	.modal-kit-picker__categories {
+		padding: 8px 16px;
+		border-right: 0;
+		border-bottom: 1px solid #e0e0e0;
+
+		.modal-kit-picker__category.components-button {
+			gap: 8px;
+			width: auto;
+		}
+	}
+
+	.modal-kit-picker__nav-heading {
+		margin: 0;
+		padding: 0 4px 0 8px;
+	}
+
+	.modal-kit-picker__pro-dismiss {
+		margin: 0 8px;
+	}
+
+	.modal-kit-picker__features {
+		display: flex;
+		align-items: center;
+
+		// Floated, a legend lines up with the choices it names.
+		legend {
+			float: left;
+			margin: 0;
+		}
+
+		.components-checkbox-control {
+			padding: 0 8px;
+		}
+
+		.components-checkbox-control__input-container {
+			align-self: center;
+			margin-block: 0;
+		}
+	}
+
+	.modal-kit-picker__main {
+		flex: 1 0 auto;
+		box-sizing: border-box;
+		width: 100%;
+		padding: 16px;
+		overflow: visible;
+	}
+
+	// The row reaches the edges of the screen, with room for a focus ring.
+	.modal-kit-picker__filters {
+		margin: 0 -16px 12px;
+		padding: 4px 16px;
+	}
+
+	.modal-kit-picker__grid {
+		grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+	}
+
+	.modal-kit-picker__pane {
+		position: sticky;
+		// The footer's height.
+		bottom: 69px;
+		z-index: 1;
+		border-top: 1px solid #e0e0e0;
+		border-left: 0;
+		box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+	}
+
+	.modal-kit-picker__pane-content {
+		position: static;
+		max-height: min(45vh, 400px);
+
+		// The footer has the same button, always in view.
+		> .components-button {
+			display: none;
+		}
+	}
+
+	// Small enough to leave room for the template's name and details.
+	.modal-kit-picker__pane-preview.is-desktop {
+		align-self: center;
+		width: min(100%, 300px);
+	}
+
+	.modal-kit-picker__footer {
+		padding: 12px 16px;
+	}
 }
