@@ -103,6 +103,8 @@
 }
 
 .modal-kit-picker__preview {
+	// Keeps the block preview's own layers under the badge.
+	isolation: isolate;
 	display: block;
 	grid-row: 1;
 	grid-column: 1;
@@ -119,6 +121,8 @@
 }
 
 .modal-kit-picker__layout {
+	// Over the preview.
+	position: relative;
 	display: inline-flex;
 	grid-row: 1;
 	grid-column: 1;

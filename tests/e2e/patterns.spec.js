@@ -60,6 +60,36 @@ test( 'the picker draws a preview once it is scrolled to', async ( {
 	await expect( last.locator( 'iframe' ) ).toBeVisible();
 } );
 
+test( 'the layout badge shows over the preview', async ( { admin, page } ) => {
+	await admin.createNewPost( { postType: 'mk_modal' } );
+	const card = page
+		.getByRole( 'dialog', { name: 'Choose a starting layout' } )
+		.getByRole( 'listitem' )
+		.filter( { hasText: 'Discount code' } );
+	await expect( card.locator( 'iframe' ) ).toBeVisible();
+
+	// The preview ignores the pointer, so it has to take it here to be found
+	// on top of the badge.
+	await page.addStyleTag( {
+		content:
+			'.modal-kit-picker__preview, .modal-kit-picker__preview * { pointer-events: auto !important; }',
+	} );
+	const badge = card.locator( '.modal-kit-picker__layout' );
+	await expect( badge ).toHaveText( 'Split' );
+	expect(
+		await badge.evaluate( ( node ) => {
+			const box = node.getBoundingClientRect();
+
+			return node.contains(
+				node.ownerDocument.elementFromPoint(
+					box.x + box.width / 2,
+					box.y + box.height / 2
+				)
+			);
+		} )
+	).toBe( true );
+} );
+
 for ( const theme of [ 'twentytwentyfive', 'ollie' ] ) {
 	test.describe( `Starter patterns (${ theme })`, () => {
 		test.beforeAll( async ( { requestUtils } ) => {
