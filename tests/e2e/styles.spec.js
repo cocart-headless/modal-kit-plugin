@@ -378,6 +378,9 @@ test.describe( 'Fixed styles', () => {
 		} );
 		const card = picker.getByRole( 'button', { name: 'Monthly letter' } );
 
+		// A card draws its preview once it's on the screen: a phone starts above it.
+		await card.scrollIntoViewIfNeeded();
+
 		// The cards already show the default style, before one is chosen.
 		await expect(
 			card
