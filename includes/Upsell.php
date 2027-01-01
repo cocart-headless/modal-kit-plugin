@@ -412,7 +412,7 @@ final class Upsell {
 	}
 
 	/**
-	 * The only notice: on the modal list, once three modals are live.
+	 * The only notice: on the modal list, once three or more modals are live.
 	 *
 	 * @return void
 	 */
@@ -423,13 +423,21 @@ final class Upsell {
 			return;
 		}
 
-		if ( ! self::listings( 'notice' ) || (int) wp_count_posts( PostType::NAME )->publish < 3 ) {
+		$live = (int) wp_count_posts( PostType::NAME )->publish;
+
+		if ( $live < 3 || ! self::listings( 'notice' ) ) {
 			return;
 		}
 
 		printf(
 			'<div class="notice notice-info is-dismissible modal-kit-milestone" data-key="milestone"><p>%1$s <a href="%2$s" target="_blank" rel="noopener">%3$s</a></p></div>',
-			esc_html__( 'Three modals live. Nice. Pro adds forms, multi-step flows and WooCommerce templates. This is the only time we’ll mention it here.', 'modal-kit' ),
+			esc_html(
+				sprintf(
+					/* translators: %s: number of published modals, 3 or more. */
+					_n( '%s modal live. Nice. Pro adds forms, multi-step flows and WooCommerce templates. This is the only time we’ll mention it here.', '%s modals live. Nice. Pro adds forms, multi-step flows and WooCommerce templates. This is the only time we’ll mention it here.', $live, 'modal-kit' ),
+					number_format_i18n( $live )
+				)
+			),
 			esc_url( self::PRO_URL ),
 			esc_html__( 'See Pro', 'modal-kit' )
 		);
