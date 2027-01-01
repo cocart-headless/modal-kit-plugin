@@ -611,7 +611,10 @@ test.describe( 'Runtime', () => {
 		admin,
 		page,
 		requestUtils,
+		isMobile,
 	} ) => {
+		test.skip( isMobile, 'On phones, a bar moves to the bottom.' );
+
 		await createModal( requestUtils, {
 			slug: 'runtime',
 			attributes: {
