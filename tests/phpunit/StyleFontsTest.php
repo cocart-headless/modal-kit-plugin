@@ -187,6 +187,12 @@ class StyleFontsTest extends WP_UnitTestCase {
 	}
 
 	public function test_turning_a_font_on_keeps_the_others_and_the_styles() {
+		// On a network, WordPress drops some settings when anyone else saves them.
+		if ( is_multisite() ) {
+			grant_super_admin( get_current_user_id() );
+			kses_init();
+		}
+
 		$styles = WP_Theme_JSON_Resolver::get_user_global_styles_post_id();
 		$mine   = array(
 			'name'       => 'Mine',
