@@ -376,6 +376,134 @@ test.describe( 'Runtime', () => {
 		await expect( link ).toBeFocused();
 	} );
 
+	test( 'a bar opening part way does not stop a smooth scroll to a link', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		await createModal( requestUtils, {
+			slug: 'runtime',
+			attributes: {
+				modalLayout: 'bar',
+				position: 'top',
+				animation: 'none',
+			},
+			meta: { triggers: [ { type: 'scroll', percent: 5 } ] },
+		} );
+		await visit( page );
+		const dialog = page.locator( '#modal-runtime' );
+
+		await page.evaluate( () => {
+			document.documentElement.style.scrollBehavior = 'smooth';
+			window.location.hash = 'workshops';
+		} );
+		await expect( dialog ).toHaveAttribute( 'open', '' );
+
+		// The section ends at the top of the screen (below the admin bar),
+		// or just below a bar that stays there. On a phone the bar is at the
+		// bottom.
+		const bar = await dialog
+			.locator( '> .modal-kit__panel' )
+			.evaluate( ( el ) => {
+				const { top, height } = el.getBoundingClientRect();
+				return top < window.innerHeight / 2 ? height : 0;
+			} );
+		const adminBar = await page.evaluate(
+			() =>
+				parseFloat(
+					window.getComputedStyle( document.documentElement )
+						.scrollPaddingTop
+				) || 0
+		);
+		const target = adminBar + bar;
+		await expect
+			.poll( () =>
+				page
+					.locator( '#workshops' )
+					.evaluate(
+						( el, y ) =>
+							Math.abs( el.getBoundingClientRect().top - y ),
+						target
+					)
+			)
+			.toBeLessThan( 3 );
+	} );
+
+	for ( const modalLayout of [
+		'corner',
+		'centered',
+		'full',
+		'drawer',
+		'split',
+		'sheet',
+	] ) {
+		test( `a ${ modalLayout } modal opening part way does not send a smooth scroll back`, async ( {
+			page,
+			requestUtils,
+		} ) => {
+			await createModal( requestUtils, {
+				slug: 'runtime',
+				attributes: { modalLayout, animation: 'none' },
+				meta: { triggers: [ { type: 'scroll', percent: 5 } ] },
+			} );
+			await visit( page );
+			const dialog = page.locator( '#modal-runtime' );
+			const top = () =>
+				page
+					.locator( '#workshops' )
+					.evaluate( ( el ) => el.getBoundingClientRect().top );
+			const padding = await page.evaluate(
+				() =>
+					parseFloat(
+						window.getComputedStyle( document.documentElement )
+							.scrollPaddingTop
+					) || 0
+			);
+
+			await page.evaluate( () => {
+				document.documentElement.style.scrollBehavior = 'smooth';
+				window.location.hash = 'workshops';
+			} );
+			await expect( dialog ).toHaveAttribute( 'open', '' );
+			await expect
+				.poll( async () => Math.abs( ( await top() ) - padding ) )
+				.toBeLessThan( 3 );
+		} );
+	}
+
+	test( 'the page is locked at once when a modal opens while it’s scrolled by hand', async ( {
+		page,
+		requestUtils,
+		isMobile,
+	} ) => {
+		test.skip( isMobile, 'Phones have no mouse wheel to test with.' );
+
+		await createModal( requestUtils, {
+			slug: 'runtime',
+			attributes: { modalLayout: 'centered', animation: 'none' },
+			meta: { triggers: [ { type: 'scroll', percent: 5 } ] },
+		} );
+		await visit( page );
+		await page.evaluate( () => {
+			const dialog = document.querySelector( '#modal-runtime' );
+			new window.MutationObserver( () => {
+				window.lockedOnOpen ??=
+					document.documentElement.classList.contains(
+						'modal-kit-locked'
+					);
+			} ).observe( dialog, { attributeFilter: [ 'open' ] } );
+		} );
+
+		await page.mouse.move( 200, 300 );
+		for ( let i = 0; i < 10; i++ ) {
+			await page.mouse.wheel( 0, 60 );
+		}
+		await expect( page.locator( '#modal-runtime' ) ).toHaveAttribute(
+			'open',
+			''
+		);
+		expect( await page.evaluate( () => window.lockedOnOpen ) ).toBe( true );
+	} );
+
 	for ( const [ name, triggers ] of [
 		[ 'without triggers', [] ],
 		[ 'after a delay', [ { type: 'load', delay: 1 } ] ],
