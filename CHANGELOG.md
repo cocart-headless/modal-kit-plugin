@@ -64,6 +64,7 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - A bar that opens by itself while the page is scrolling to a link no longer sends the page back to the top.
 - The one-time note about Pro on the modal list says how many modals are live. It said three, however many there were.
 - Screen readers announce the choices for accent color, fonts, layout options and video shape once, as choices. They were also marked as toggle buttons.
+- On a phone, the template picker is one column: the categories and filters are rows that scroll sideways, the templates take the full width, and with Modal Kit Pro the preview sits above the buttons. The desktop columns left only a strip of each template on the screen.
 
 ### Privacy
 
