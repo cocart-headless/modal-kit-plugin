@@ -239,9 +239,12 @@ function ChoiceGroup( {
 						key={ option.value }
 						role="radio"
 						aria-checked={ value === option.value }
-						isPressed={ value === option.value }
 						onClick={ () => onChange( option.value ) }
-						className="modal-kit-choice-group__option"
+						// The pressed look without aria-pressed,
+						// which a radio doesn't take.
+						className={ `modal-kit-choice-group__option${
+							value === option.value ? ' is-pressed' : ''
+						}` }
 						__next40pxDefaultSize
 					>
 						{ option.icon }
