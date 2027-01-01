@@ -6,23 +6,11 @@
  * in step with the bar's height as it wraps or the window changes size.
  */
 
+import { SETTLED, isScrolling } from './scrolling';
+
 const bars = new Map();
 
-// A scroll counts as finished after this long without moving (ms).
-const SETTLED = 100;
-
-let lastScroll = -Infinity;
 let waiting = 0;
-
-if ( typeof window !== 'undefined' ) {
-	window.addEventListener(
-		'scroll',
-		() => {
-			lastScroll = window.performance.now();
-		},
-		{ passive: true }
-	);
-}
 
 /**
  * Which edge a bar sits on: the one nearer its panel's middle. On phones a
@@ -99,7 +87,7 @@ function updateInPlace() {
 	window.clearTimeout( waiting );
 	waiting = 0;
 
-	if ( window.performance.now() - lastScroll < SETTLED ) {
+	if ( isScrolling() ) {
 		waiting = window.setTimeout( updateInPlace, SETTLED );
 		return;
 	}
