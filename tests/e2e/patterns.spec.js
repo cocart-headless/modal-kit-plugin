@@ -230,6 +230,76 @@ test.describe( 'Pattern picker', () => {
 		} );
 	}
 
+	for ( const width of [ 390, 600 ] ) {
+		test( `the picker and its preview fit a phone (${ width }px wide)`, async ( {
+			admin,
+			page,
+		} ) => {
+			await page.setViewportSize( { width, height: 844 } );
+			await admin.createNewPost( { postType: 'mk_modal' } );
+			await page.evaluate( () =>
+				window.wp.hooks.addFilter(
+					'modalKit.pickerPreview',
+					'modal-kit-e2e/preview',
+					() => true
+				)
+			);
+
+			const picker = page.getByRole( 'dialog', {
+				name: 'Choose a starting layout',
+			} );
+			const cards = picker
+				.getByRole( 'list', { name: 'Starters' } )
+				.getByRole( 'listitem' );
+			const fits = async ( locator, least ) => {
+				const box = await locator.boundingBox();
+				expect( box.x ).toBeGreaterThanOrEqual( 0 );
+				expect( box.x + box.width ).toBeLessThanOrEqual( width );
+				expect( box.width ).toBeGreaterThanOrEqual( least );
+			};
+
+			// The first template shows without scrolling, at a readable size.
+			await expect( cards.first() ).toBeInViewport( { ratio: 0.8 } );
+			await fits( cards.first(), 260 );
+
+			// Categories further along their row can be reached.
+			const category = picker
+				.getByRole( 'navigation', { name: 'Pattern categories' } )
+				.getByRole( 'button', { name: /^Video/ } );
+			await category.click();
+			await expect( cards ).toHaveCount( 1 );
+			await picker.getByRole( 'button', { name: /^All\s*\d+$/ } ).click();
+
+			const last = cards.last();
+			await last.scrollIntoViewIfNeeded();
+			await last.getByRole( 'button' ).click();
+
+			// The chosen template stays in view above its preview.
+			const pane = picker.getByRole( 'complementary', {
+				name: 'Preview',
+			} );
+			const use = picker.getByRole( 'button', { name: /^Use “/ } );
+			await expect( pane ).toBeInViewport( { ratio: 1 } );
+			await expect( last ).toBeInViewport();
+			// From 600px WordPress leaves a margin around the picker.
+			await fits( pane, width - 40 );
+			const bottom = await pane.boundingBox();
+			expect( bottom.y + bottom.height ).toBeLessThanOrEqual(
+				( await use.boundingBox() ).y
+			);
+
+			// Nothing scrolls the picker sideways.
+			expect(
+				await picker
+					.locator( '.components-modal__content' )
+					.evaluate( ( node ) => node.scrollWidth - node.clientWidth )
+			).toBe( 0 );
+
+			await use.click();
+			await expect( picker ).toBeHidden();
+		} );
+	}
+
 	test( 'Start blank keeps the default modal', async ( {
 		admin,
 		editor,
