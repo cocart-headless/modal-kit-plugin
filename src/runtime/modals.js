@@ -7,6 +7,7 @@
  */
 import { log } from './log';
 import { releaseBarSpace, reserveBarSpace } from './bar-space';
+import { lockScroll, unlockScroll } from './scroll-lock';
 
 const registry = new Map();
 const gates = [];
@@ -238,7 +239,7 @@ export function openModal( slug, { source, trigger = null } ) {
 	}
 
 	if ( config.lockScroll ) {
-		document.documentElement.classList.add( 'modal-kit-locked' );
+		lockScroll();
 	}
 
 	if ( ! entry.quiet ) {
@@ -312,7 +313,7 @@ function onClosed( entry ) {
 		( other ) => other.dialog.open && other.config.lockScroll
 	);
 	if ( ! stillLocked ) {
-		document.documentElement.classList.remove( 'modal-kit-locked' );
+		unlockScroll();
 	}
 
 	// Drop the #modal-… hash so the link works again and :target stops matching.

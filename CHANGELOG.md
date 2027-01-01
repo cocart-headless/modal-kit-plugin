@@ -8,21 +8,12 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 
 - Maintenance notice, a starter for planned work or a move. Set its dates in Display rules and it shows only while you need it.
 - Importing a style can install its fonts. When a style uses a Google font your site doesn't have, a ticked box in the import dialog installs it to your site, with only the weights the style uses.
-- Importing modals copies their images into your Media Library, so they no longer load from the site the file came from. Untick “Copy images to the Media Library” in Settings → Tools to leave them where they are.
-
-### Fixed
-
-- The Editorial style and the Full screen layout are solid on themes whose text color is see-through, such as Ipsum, the default theme in WordPress 7.2.
-- The template picker opens faster. Previews are drawn as you scroll to them, not all at once.
-- Importing a style no longer says Georgia and system fonts are missing.
-- Importing a style now says when a font is in your Font Library but turned off.
 
 ### Developers
 
 - `modal_kit_companion_modals` filter: print other modals along with a modal, wherever it's printed.
 - `data-modal-kit-instead="slug"` on a modal's dialog opens another modal in its place. The first modal's rules, frequency and counts apply, and `modal-kit:open` and `modal-kit:close` carry its dialog as `lead` (also in `data-modal-kit-lead`, its id).
 - `modal_kit_opens_by_itself` filter: leave a modal out of the overlap checks.
-- `POST /modal-kit/v1/import` takes `images` (default `true`) and returns `images.copied` and `images.failed`.
 
 ## 1.1.0 - Unreleased
 
@@ -42,6 +33,7 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - Scroll with the page, a setting for top bars: the bar scrolls away with the page instead of staying on the screen.
 - Five new styles with their own look: Alpine, Bee-eater, Koi, Moonlake and Premiere.
 - Settings → Styles has a search field, to find a style by name.
+- Importing modals copies their images into your Media Library, so they no longer load from the site the file came from. Untick “Copy images to the Media Library” in Settings → Tools to leave them where they are.
 
 ### Changed
 
@@ -64,10 +56,20 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - A modal with the Inline panel layout that opens by itself no longer scrolls the page down to it. Only a link or a button to the modal does.
 - With Modal Kit Pro, the template picker's preview stays in view as you scroll. Choosing a template far down the list showed an empty panel.
 - Fixed styles: blocks in an A/B test's variant get the style's spacing and muted text color, as they do in any other modal.
+- The Editorial style and the Full screen layout are solid on themes whose text color is see-through, such as Ipsum, the default theme in WordPress 7.2.
+- The template picker opens faster. Previews are drawn as you scroll to them, not all at once.
+- Importing a style no longer says Georgia and system fonts are missing.
+- Importing a style now says when a font is in your Font Library but turned off.
+- In Firefox, a modal that covers the page and opens while the page is scrolling to a link no longer stops the scroll part way.
+- A bar that opens by itself while the page is scrolling to a link no longer sends the page back to the top.
 
 ### Privacy
 
 - Usage counts store no personal data and set no cookies. They can be turned off in Settings → Dashboard.
+
+### Developers
+
+- `POST /modal-kit/v1/import` takes `images` (default `true`) and returns `images.copied` and `images.failed`.
 
 ## 1.0.4 - 2026-12-25
 
