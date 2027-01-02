@@ -35,6 +35,10 @@
 	font-size: 12px;
 }
 
+.modal-kit-panel .components-button + .modal-kit-panel__help {
+	margin-top: 12px;
+}
+
 .modal-kit-trigger {
 	padding: 12px;
 	border: 1px solid #e0e0e0;
@@ -87,7 +91,7 @@
 	margin: -8px 0 16px;
 }
 
-// Pro listing at the end of Display rules (Upsell.php, area "rules").
+// Pro listing at the end of Visitors (Upsell.php, area "rules").
 .modal-kit-rules-listing {
 	margin-top: 16px;
 	padding-top: 12px;
@@ -115,7 +119,7 @@
 	font-size: 12px;
 }
 
-// Display rules → Pages: suggestions show as you type, so the field's own
+// Where it shows → Pages: suggestions show as you type, so the field's own
 // "Separate with commas…" hint is hidden on screen. Screen readers still
 // get it: the input stays linked to it.
 .modal-kit-page-tokens {
