@@ -1,5 +1,5 @@
 /**
- * The Modal sidebar panels: Triggers and Display rules, Accessibility
+ * The Modal sidebar panels: Triggers, the display rules, Accessibility
  * overrides.
  */
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
@@ -119,7 +119,7 @@ test.describe( 'Modal sidebar panels', () => {
 		} );
 		const pricingPath = new URL( pricing.link ).pathname;
 		await newBlankModal( admin, page, { title: 'Rules' } );
-		const panel = await openPanel( page, editor, 'Display rules' );
+		let panel = await openPanel( page, editor, 'Where it shows' );
 
 		// One list per choice.
 		await panel.getByRole( 'radio', { name: 'Everywhere except' } ).check();
@@ -168,26 +168,39 @@ test.describe( 'Modal sidebar panels', () => {
 		await expect(
 			panel.getByText( 'Separate with commas' ).first()
 		).toBeHidden();
+
+		// Each kind of rule has a section of its own.
+		await expect(
+			panel.getByRole( 'combobox', { name: 'Frequency' } )
+		).toHaveCount( 0 );
+		panel = await openPanel( page, editor, 'How often it shows' );
 		await panel
 			.getByRole( 'combobox', { name: 'Frequency' } )
 			.selectOption( 'always' );
-		await panel
-			.getByRole( 'button', { name: 'Mobile', exact: true } )
-			.click();
-		await panel
-			.getByRole( 'checkbox', { name: 'Hide for logged-in users' } )
-			.check();
 		await panel
 			.getByRole( 'spinbutton', {
 				name: 'At most this many times in total',
 			} )
 			.fill( '3' );
+
+		panel = await openPanel( page, editor, 'Devices and browsers' );
+		await panel
+			.getByRole( 'button', { name: 'Mobile', exact: true } )
+			.click();
 		await panel
 			.getByRole( 'combobox', { name: 'Browsers' } )
 			.selectOption( 'except' );
 		await panel
 			.getByRole( 'button', { name: 'In-app browsers', exact: true } )
 			.click();
+
+		panel = await openPanel( page, editor, 'Start and end dates' );
+		await panel.getByLabel( 'Start' ).fill( '2030-01-02T09:00' );
+
+		panel = await openPanel( page, editor, 'Visitors' );
+		await panel
+			.getByRole( 'checkbox', { name: 'Hide for logged-in users' } )
+			.check();
 
 		// Without Pro, the visit count is offered as a Pro listing.
 		if ( ! ( await page.evaluate( () => !! window.modalKitProEditor ) ) ) {
@@ -207,6 +220,7 @@ test.describe( 'Modal sidebar panels', () => {
 		expect( rules.devices ).toEqual( [ 'desktop', 'tablet' ] );
 		expect( rules.visitors.hideLoggedIn ).toBe( true );
 		expect( rules.frequency.maxShows ).toBe( 3 );
+		expect( rules.schedule.start ).not.toBe( '' );
 		expect( rules.browsers ).toEqual( {
 			mode: 'except',
 			list: [ 'in-app' ],
@@ -214,7 +228,7 @@ test.describe( 'Modal sidebar panels', () => {
 
 		// Reopened later, the saved page still shows its title.
 		await page.reload();
-		const again = await openPanel( page, editor, 'Display rules' );
+		const again = await openPanel( page, editor, 'Where it shows' );
 		await expect( again ).toContainText( 'Pricing guide — Page' );
 		await expect( again ).toContainText( 'Homepage' );
 		await expect( again ).not.toContainText( `post:${ pricing.id }` );

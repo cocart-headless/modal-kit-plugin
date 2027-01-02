@@ -341,18 +341,18 @@ test.describe( 'Can show alongside other modals', () => {
 	} );
 
 	/**
-	 * Opens the Modal tab's Display rules panel.
+	 * Opens the Modal tab's How often it shows panel.
 	 *
 	 * @param {Object} page   Playwright page.
 	 * @param {Object} editor e2e editor utils.
 	 * @return {Promise<Object>} The panel.
 	 */
-	async function displayRules( page, editor ) {
+	async function howOften( page, editor ) {
 		await editor.openDocumentSettingsSidebar();
 		const sidebar = page.getByRole( 'region', { name: 'Editor settings' } );
 		await sidebar.getByRole( 'tab', { name: 'Modal' } ).click();
 		const toggle = sidebar.getByRole( 'button', {
-			name: /^Display rules/,
+			name: /^How often it shows/,
 		} );
 
 		if ( ( await toggle.getAttribute( 'aria-expanded' ) ) === 'false' ) {
@@ -385,7 +385,7 @@ test.describe( 'Can show alongside other modals', () => {
 			'post.php',
 			`post=${ bar.id }&action=edit`
 		);
-		let panel = await displayRules( page, editor );
+		let panel = await howOften( page, editor );
 		await panel.getByRole( 'checkbox', { name: label } ).check();
 		// Published already: saving keeps it published.
 		await page.evaluate( () =>
@@ -407,8 +407,10 @@ test.describe( 'Can show alongside other modals', () => {
 			'post.php',
 			`post=${ centered.id }&action=edit`
 		);
-		panel = await displayRules( page, editor );
-		await expect( panel.getByRole( 'radio' ).first() ).toBeVisible();
+		panel = await howOften( page, editor );
+		await expect(
+			panel.getByRole( 'combobox', { name: 'Frequency' } )
+		).toBeVisible();
 		await expect(
 			panel.getByRole( 'checkbox', { name: label } )
 		).toHaveCount( 0 );

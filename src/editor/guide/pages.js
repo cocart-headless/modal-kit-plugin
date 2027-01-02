@@ -45,7 +45,7 @@ export function guideTexts( source, template, limit ) {
 	}
 
 	const rules = __(
-		'In Display rules, limit the pages, devices and dates, and how often one visitor sees it.',
+		'Limit the pages, devices and dates, and how often one visitor sees it. Each has its own section under Triggers.',
 		'modal-kit'
 	);
 

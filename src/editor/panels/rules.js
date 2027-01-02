@@ -1,5 +1,5 @@
 /**
- * Display rules panel: where, how often, on which devices and
+ * Display rules, a panel for each: where, how often, on which devices and
  * browsers, when and for whom. Page targeting runs on the server; the rest in
  * the browser.
  */
@@ -180,218 +180,249 @@ export default function RulesPanel() {
 		} );
 
 	return (
-		<PluginDocumentSettingPanel
-			name="modal-kit-rules"
-			title={ __( 'Display rules', 'modal-kit' ) }
-			className="modal-kit-panel"
-		>
-			<RadioControl
-				label={ __( 'Show on', 'modal-kit' ) }
-				selected={ rules.showOn.mode }
-				options={ [
-					{ value: 'all', label: __( 'Entire site', 'modal-kit' ) },
-					{
-						value: 'include',
-						label: __( 'Only these pages', 'modal-kit' ),
-					},
-					{
-						value: 'exclude',
-						label: __( 'Everywhere except', 'modal-kit' ),
-					},
-				] }
-				onChange={ ( mode ) => set( 'showOn', { mode } ) }
-			/>
-			{ rules.showOn.mode === 'include' && (
-				<PageTokens
-					label={ __( 'Pages', 'modal-kit' ) }
-					value={ rules.showOn.include }
-					onChange={ ( include ) => set( 'showOn', { include } ) }
+		<>
+			<PluginDocumentSettingPanel
+				name="modal-kit-where"
+				title={ __( 'Where it shows', 'modal-kit' ) }
+				className="modal-kit-panel"
+			>
+				<RadioControl
+					label={ __( 'Show on', 'modal-kit' ) }
+					selected={ rules.showOn.mode }
+					options={ [
+						{
+							value: 'all',
+							label: __( 'Entire site', 'modal-kit' ),
+						},
+						{
+							value: 'include',
+							label: __( 'Only these pages', 'modal-kit' ),
+						},
+						{
+							value: 'exclude',
+							label: __( 'Everywhere except', 'modal-kit' ),
+						},
+					] }
+					onChange={ ( mode ) => set( 'showOn', { mode } ) }
 				/>
-			) }
-			{ rules.showOn.mode === 'include' && listsSection && (
-				<PageTokens
-					label={ __( 'Except', 'modal-kit' ) }
-					help={ __(
-						'Pages inside those sections to leave out.',
+				{ rules.showOn.mode === 'include' && (
+					<PageTokens
+						label={ __( 'Pages', 'modal-kit' ) }
+						value={ rules.showOn.include }
+						onChange={ ( include ) => set( 'showOn', { include } ) }
+					/>
+				) }
+				{ rules.showOn.mode === 'include' && listsSection && (
+					<PageTokens
+						label={ __( 'Except', 'modal-kit' ) }
+						help={ __(
+							'Pages inside those sections to leave out.',
+							'modal-kit'
+						) }
+						value={ rules.showOn.exclude }
+						onChange={ ( exclude ) => set( 'showOn', { exclude } ) }
+					/>
+				) }
+				{ rules.showOn.mode === 'exclude' && (
+					<PageTokens
+						label={ __( 'Except these pages', 'modal-kit' ) }
+						value={ rules.showOn.exclude }
+						onChange={ ( exclude ) => set( 'showOn', { exclude } ) }
+					/>
+				) }
+			</PluginDocumentSettingPanel>
+			<PluginDocumentSettingPanel
+				name="modal-kit-frequency"
+				title={ __( 'How often it shows', 'modal-kit' ) }
+				className="modal-kit-panel"
+			>
+				<SelectControl
+					__next40pxDefaultSize
+					__nextHasNoMarginBottom
+					label={ __( 'Frequency', 'modal-kit' ) }
+					value={ rules.frequency.mode }
+					options={ [
+						{
+							value: 'session',
+							label: __( 'Once per visit', 'modal-kit' ),
+						},
+						{
+							value: 'days',
+							label: __( 'Once every few days', 'modal-kit' ),
+						},
+						{
+							value: 'always',
+							label: __( 'Every time', 'modal-kit' ),
+						},
+					] }
+					onChange={ ( mode ) => set( 'frequency', { mode } ) }
+				/>
+				{ rules.frequency.mode === 'days' && (
+					<TextControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						type="number"
+						min={ 1 }
+						max={ 365 }
+						label={ __( 'Days', 'modal-kit' ) }
+						value={ rules.frequency.days }
+						onChange={ ( days ) =>
+							set( 'frequency', {
+								days: Math.min(
+									365,
+									Math.max( 1, parseInt( days, 10 ) || 1 )
+								),
+							} )
+						}
+					/>
+				) }
+				<CheckboxControl
+					__nextHasNoMarginBottom
+					label={ __(
+						'Stop after the visitor clicks a button',
 						'modal-kit'
 					) }
-					value={ rules.showOn.exclude }
-					onChange={ ( exclude ) => set( 'showOn', { exclude } ) }
+					checked={ !! rules.frequency.stopAfterCta }
+					onChange={ ( stopAfterCta ) =>
+						set( 'frequency', { stopAfterCta } )
+					}
 				/>
-			) }
-			{ rules.showOn.mode === 'exclude' && (
-				<PageTokens
-					label={ __( 'Except these pages', 'modal-kit' ) }
-					value={ rules.showOn.exclude }
-					onChange={ ( exclude ) => set( 'showOn', { exclude } ) }
-				/>
-			) }
-
-			<SelectControl
-				__next40pxDefaultSize
-				__nextHasNoMarginBottom
-				label={ __( 'Frequency', 'modal-kit' ) }
-				value={ rules.frequency.mode }
-				options={ [
-					{
-						value: 'session',
-						label: __( 'Once per visit', 'modal-kit' ),
-					},
-					{
-						value: 'days',
-						label: __( 'Once every few days', 'modal-kit' ),
-					},
-					{ value: 'always', label: __( 'Every time', 'modal-kit' ) },
-				] }
-				onChange={ ( mode ) => set( 'frequency', { mode } ) }
-			/>
-			{ rules.frequency.mode === 'days' && (
 				<TextControl
 					__next40pxDefaultSize
 					__nextHasNoMarginBottom
 					type="number"
-					min={ 1 }
-					max={ 365 }
-					label={ __( 'Days', 'modal-kit' ) }
-					value={ rules.frequency.days }
-					onChange={ ( days ) =>
+					min={ 0 }
+					max={ 100 }
+					label={ __(
+						'At most this many times in total',
+						'modal-kit'
+					) }
+					help={ __(
+						'0 means no limit. Counts the times it opened by itself; links and buttons always open it.',
+						'modal-kit'
+					) }
+					value={ rules.frequency.maxShows }
+					onChange={ ( shows ) =>
 						set( 'frequency', {
-							days: Math.min(
-								365,
-								Math.max( 1, parseInt( days, 10 ) || 1 )
+							maxShows: Math.min(
+								100,
+								Math.max( 0, parseInt( shows, 10 ) || 0 )
 							),
 						} )
 					}
 				/>
-			) }
-			<CheckboxControl
-				__nextHasNoMarginBottom
-				label={ __(
-					'Stop after the visitor clicks a button',
-					'modal-kit'
+				{ leavesPageUsable && (
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __(
+							'Can show alongside other modals',
+							'modal-kit'
+						) }
+						help={ __(
+							'Opens by itself even after another modal has opened on this page, and doesn’t count toward the site’s limit. It doesn’t cover the page, so both can be seen.',
+							'modal-kit'
+						) }
+						checked={ !! concurrent }
+						onChange={ ( next ) => setConcurrent( next ) }
+					/>
 				) }
-				checked={ !! rules.frequency.stopAfterCta }
-				onChange={ ( stopAfterCta ) =>
-					set( 'frequency', { stopAfterCta } )
-				}
-			/>
-			<TextControl
-				__next40pxDefaultSize
-				__nextHasNoMarginBottom
-				type="number"
-				min={ 0 }
-				max={ 100 }
-				label={ __( 'At most this many times in total', 'modal-kit' ) }
-				help={ __(
-					'0 means no limit. Counts the times it opened by itself; links and buttons always open it.',
-					'modal-kit'
-				) }
-				value={ rules.frequency.maxShows }
-				onChange={ ( shows ) =>
-					set( 'frequency', {
-						maxShows: Math.min(
-							100,
-							Math.max( 0, parseInt( shows, 10 ) || 0 )
-						),
-					} )
-				}
-			/>
-			{ leavesPageUsable && (
-				<ToggleControl
-					__nextHasNoMarginBottom
-					label={ __(
-						'Can show alongside other modals',
-						'modal-kit'
-					) }
-					help={ __(
-						'Opens by itself even after another modal has opened on this page, and doesn’t count toward the site’s limit. It doesn’t cover the page, so both can be seen.',
-						'modal-kit'
-					) }
-					checked={ !! concurrent }
-					onChange={ ( next ) => setConcurrent( next ) }
-				/>
-			) }
-
-			<BaseControl
-				__nextHasNoMarginBottom
-				id="modal-kit-devices"
-				label={ __( 'Devices', 'modal-kit' ) }
+			</PluginDocumentSettingPanel>
+			<PluginDocumentSettingPanel
+				name="modal-kit-devices"
+				title={ __( 'Devices and browsers', 'modal-kit' ) }
+				className="modal-kit-panel"
 			>
-				<div
+				<BaseControl
+					__nextHasNoMarginBottom
 					id="modal-kit-devices"
-					className="modal-kit-devices"
-					role="group"
-					aria-label={ __( 'Devices', 'modal-kit' ) }
+					label={ __( 'Devices', 'modal-kit' ) }
 				>
-					{ DEVICES.map( ( [ device, label ] ) => (
-						<Button
-							key={ device }
-							isPressed={ rules.devices.includes( device ) }
-							onClick={ () =>
-								toggleDevice(
-									device,
-									! rules.devices.includes( device )
-								)
-							}
-							__next40pxDefaultSize
-						>
-							{ label }
-						</Button>
-					) ) }
-				</div>
-			</BaseControl>
+					<div
+						id="modal-kit-devices"
+						className="modal-kit-devices"
+						role="group"
+						aria-label={ __( 'Devices', 'modal-kit' ) }
+					>
+						{ DEVICES.map( ( [ device, label ] ) => (
+							<Button
+								key={ device }
+								isPressed={ rules.devices.includes( device ) }
+								onClick={ () =>
+									toggleDevice(
+										device,
+										! rules.devices.includes( device )
+									)
+								}
+								__next40pxDefaultSize
+							>
+								{ label }
+							</Button>
+						) ) }
+					</div>
+				</BaseControl>
 
-			<SelectControl
-				__next40pxDefaultSize
-				__nextHasNoMarginBottom
-				label={ __( 'Browsers', 'modal-kit' ) }
-				value={ rules.browsers.mode }
-				options={ [
-					{ value: 'all', label: __( 'All browsers', 'modal-kit' ) },
-					{ value: 'only', label: __( 'Only these', 'modal-kit' ) },
-					{
-						value: 'except',
-						label: __( 'All except these', 'modal-kit' ),
-					},
-				] }
-				help={
-					rules.browsers.mode === 'all'
-						? undefined
-						: __(
-								'Checked in the visitor’s browser. Brave counts as Chrome; in-app browsers are the ones inside Facebook, Instagram, TikTok and similar apps.',
-								'modal-kit'
-							)
-				}
-				onChange={ ( mode ) => set( 'browsers', { mode } ) }
-			/>
-			{ rules.browsers.mode !== 'all' && (
-				<div
-					className="modal-kit-devices modal-kit-browsers"
-					role="group"
-					aria-label={ __( 'Browsers', 'modal-kit' ) }
-				>
-					{ BROWSERS.map( ( [ browser, label ] ) => (
-						<Button
-							key={ browser }
-							isPressed={ rules.browsers.list.includes(
-								browser
-							) }
-							onClick={ () =>
-								toggleBrowser(
-									browser,
-									! rules.browsers.list.includes( browser )
+				<SelectControl
+					__next40pxDefaultSize
+					__nextHasNoMarginBottom
+					label={ __( 'Browsers', 'modal-kit' ) }
+					value={ rules.browsers.mode }
+					options={ [
+						{
+							value: 'all',
+							label: __( 'All browsers', 'modal-kit' ),
+						},
+						{
+							value: 'only',
+							label: __( 'Only these', 'modal-kit' ),
+						},
+						{
+							value: 'except',
+							label: __( 'All except these', 'modal-kit' ),
+						},
+					] }
+					help={
+						rules.browsers.mode === 'all'
+							? undefined
+							: __(
+									'Checked in the visitor’s browser. Brave counts as Chrome; in-app browsers are the ones inside Facebook, Instagram, TikTok and similar apps.',
+									'modal-kit'
 								)
-							}
-							__next40pxDefaultSize
-						>
-							{ label }
-						</Button>
-					) ) }
-				</div>
-			) }
-
-			<fieldset className="modal-kit-schedule">
-				<legend>{ __( 'Schedule', 'modal-kit' ) }</legend>
+					}
+					onChange={ ( mode ) => set( 'browsers', { mode } ) }
+				/>
+				{ rules.browsers.mode !== 'all' && (
+					<div
+						className="modal-kit-devices modal-kit-browsers"
+						role="group"
+						aria-label={ __( 'Browsers', 'modal-kit' ) }
+					>
+						{ BROWSERS.map( ( [ browser, label ] ) => (
+							<Button
+								key={ browser }
+								isPressed={ rules.browsers.list.includes(
+									browser
+								) }
+								onClick={ () =>
+									toggleBrowser(
+										browser,
+										! rules.browsers.list.includes(
+											browser
+										)
+									)
+								}
+								__next40pxDefaultSize
+							>
+								{ label }
+							</Button>
+						) ) }
+					</div>
+				) }
+			</PluginDocumentSettingPanel>
+			<PluginDocumentSettingPanel
+				name="modal-kit-schedule"
+				title={ __( 'Start and end dates', 'modal-kit' ) }
+				className="modal-kit-panel"
+			>
 				<TextControl
 					__next40pxDefaultSize
 					__nextHasNoMarginBottom
@@ -418,10 +449,12 @@ export default function RulesPanel() {
 						'modal-kit'
 					) }
 				</p>
-			</fieldset>
-
-			<fieldset className="modal-kit-visitors">
-				<legend>{ __( 'Visitors', 'modal-kit' ) }</legend>
+			</PluginDocumentSettingPanel>
+			<PluginDocumentSettingPanel
+				name="modal-kit-visitors"
+				title={ __( 'Visitors', 'modal-kit' ) }
+				className="modal-kit-panel"
+			>
 				<ToggleControl
 					__nextHasNoMarginBottom
 					label={ __( 'Hide for logged-in users', 'modal-kit' ) }
@@ -463,7 +496,7 @@ export default function RulesPanel() {
 					}
 				/>
 				<RulesListing />
-			</fieldset>
-		</PluginDocumentSettingPanel>
+			</PluginDocumentSettingPanel>
+		</>
 	);
 }
