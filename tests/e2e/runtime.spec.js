@@ -470,6 +470,16 @@ test.describe( 'Runtime', () => {
 		await expect( dialog ).toHaveAttribute( 'open', '' );
 		expect( Math.abs( ( await markTop() ) - before ) ).toBeLessThan( 2 );
 
+		// Its height changing, as when its text wraps, doesn't move it either.
+		await dialog
+			.locator( '> .modal-kit__panel' )
+			.evaluate( ( el ) => ( el.style.minHeight = '240px' ) );
+		await page.waitForTimeout( 300 );
+		expect( Math.abs( ( await markTop() ) - before ) ).toBeLessThan( 2 );
+
+		// Once the bar has been open for a moment, Firefox reports the closed
+		// bar's size before its close event.
+		await page.waitForTimeout( 1000 );
 		await dialog.evaluate( ( el ) => el.close() );
 		await expect( page.locator( 'html' ) ).not.toHaveClass(
 			/modal-kit-bar-top/

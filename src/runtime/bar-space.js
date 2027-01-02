@@ -8,6 +8,7 @@
 
 import { SETTLED, isScrolling } from './scrolling';
 
+// Open bars: each dialog's panel, and whether it scrolls with the page.
 const bars = new Map();
 
 let waiting = 0;
@@ -45,7 +46,7 @@ function update() {
 	const root = document.documentElement;
 	const sizes = [];
 
-	for ( const panel of bars.values() ) {
+	for ( const { panel } of bars.values() ) {
 		const rect = panel.getBoundingClientRect();
 		sizes.push( { edge: edgeOf( rect ), height: rect.height } );
 	}
@@ -108,12 +109,27 @@ function updateInPlace() {
 }
 
 /**
- * Updates the room when a bar or the window changes size.
+ * Updates the room when a bar or the window changes size. Closing a bar is
+ * one: browsers can report it before the dialog's close event, so this keeps
+ * the page in place as well.
  */
 function refresh() {
-	if ( ! waiting ) {
-		update();
+	if ( waiting ) {
+		return;
 	}
+
+	let inPlace = false;
+
+	for ( const [ dialog, bar ] of bars ) {
+		// A closed dialog has no position of its own to read.
+		if ( dialog.open ) {
+			bar.inPlace = scrolls( dialog );
+		}
+
+		inPlace = inPlace || bar.inPlace;
+	}
+
+	( inPlace ? updateInPlace : update )();
 }
 
 let observer = null;
@@ -130,9 +146,9 @@ export function reserveBarSpace( dialog ) {
 		return;
 	}
 
-	bars.set( dialog, panel );
-
 	const inPlace = scrolls( dialog );
+
+	bars.set( dialog, { panel, inPlace } );
 
 	// Where a theme positions the page's body, the bar's top is the body's,
 	// which is already below the admin bar.
@@ -158,19 +174,14 @@ export function reserveBarSpace( dialog ) {
  * @param {HTMLDialogElement} dialog Bar.
  */
 export function releaseBarSpace( dialog ) {
-	const panel = bars.get( dialog );
+	const bar = bars.get( dialog );
 
-	if ( ! panel ) {
+	if ( ! bar ) {
 		return;
 	}
 
-	observer?.unobserve( panel );
+	observer?.unobserve( bar.panel );
 	bars.delete( dialog );
 
-	// A closed dialog has no position of its own to read.
-	( dialog.classList.contains( 'modal-kit--scrolls' ) &&
-		( ! dialog.classList.contains( 'is-mobile' ) ||
-			dialog.classList.contains( 'modal-kit--m-bar-top' ) )
-		? updateInPlace
-		: update )();
+	( bar.inPlace ? updateInPlace : update )();
 }
