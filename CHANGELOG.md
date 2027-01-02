@@ -24,6 +24,8 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 
 ### Changed
 
+- Display rules are in five sections, so each is short: Where it shows, How often it shows, Devices and browsers, Start and end dates, and Visitors. Saved rules are unchanged.
+- Modal Kit's blocks no longer offer “Transform to” Columns, Details or Group, which only wrapped them. Grouping them from the block's options menu still works.
 - Settings page rebuilt, with search, a save bar, a live preview and clearer layout icons. Every setting is kept.
 - Loading states that keep the page steady while numbers load.
 - Settings → Display: the layout sizes are easier to read, and the preview stays in view while you scroll.
@@ -38,6 +40,7 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 
 ### Fixed
 
+- Accessibility panel: the note under Reset to defaults no longer touches the button.
 - The template picker opens faster. Previews are drawn as you scroll to them, not all at once.
 - Importing a style no longer says Georgia and system fonts are missing.
 - Importing a style now says when a font is in your Font Library but turned off.

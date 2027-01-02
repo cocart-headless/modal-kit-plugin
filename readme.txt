@@ -153,6 +153,8 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 * New: Scroll with the page, a setting for top bars: the bar scrolls away with the page instead of staying on the screen.
 * New: Five new styles with their own look: Alpine, Bee-eater, Koi, Moonlake and Premiere.
 * New: Settings → Styles has a search field, to find a style by name.
+* Improved: Display rules are in five sections, so each is short. Saved rules are unchanged.
+* Improved: Modal Kit's blocks no longer offer “Transform to” Columns, Details or Group, which only wrapped them. Grouping them from the options menu still works.
 * Improved: Settings page rebuilt, with search, a save bar, a live preview and clearer layout icons. Every setting is kept.
 * Improved: Loading states that keep the page steady while numbers load.
 * Improved: Settings → Display: the layout sizes are easier to read, and the preview stays in view while you scroll.
