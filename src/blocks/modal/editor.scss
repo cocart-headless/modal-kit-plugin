@@ -261,3 +261,18 @@
 		clip-path: polygon(0 0, 100% 50%, 0 100%);
 	}
 }
+
+// Split: an image fills its half on the site. In the editor the Image block
+// writes `height: auto` on the image, and on its resize box while selected, as
+// inline styles. A height set on the image stays, as it does on the site.
+.modal-kit--split > .modal-kit__panel {
+
+	> .wp-block-image:first-child,
+	> .modal-kit__variant.is-variant-active > .wp-block-image:first-child {
+
+		img[style*="height: auto"],
+		.components-resizable-box__container[style*="height: auto"] {
+			height: 100% !important;
+		}
+	}
+}
