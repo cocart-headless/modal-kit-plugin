@@ -21,6 +21,10 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - Screen readers announce the choices for accent color, fonts, layout options and video shape once, as choices. They were also marked as toggle buttons.
 - The one-time note about Pro on the modal list says how many modals are live. It said three, however many there were.
 
+### Changed
+
+- The block inserter has a Modal Kit category for Modal Kit's blocks, and Pro's. It comes first when you edit a modal.
+
 ## 1.0.4 - 2026-12-25
 
 ### Fixed
