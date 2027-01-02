@@ -245,6 +245,58 @@ test.describe( 'Layouts', () => {
 		} );
 	}
 
+	test( 'an image fills its half of a split modal in the editor, selected or not', async ( {
+		admin,
+		editor,
+		page,
+		requestUtils,
+	} ) => {
+		const post = await createModal( requestUtils, {
+			slug: 'split-image',
+			attributes: { modalLayout: 'split', position: 'media-left' },
+			inner: `<!-- wp:image -->
+<figure class="wp-block-image"><img src="/split-image.svg" alt=""/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>New coffee on Monday.</p>
+<!-- /wp:paragraph -->`,
+		} );
+		await page.route( '**/split-image.svg', ( route ) =>
+			route.fulfill( {
+				contentType: 'image/svg+xml',
+				body: '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480"><rect width="960" height="480"/></svg>',
+			} )
+		);
+		await page.setViewportSize( VIEWPORTS.desktop );
+		await admin.editPost( post.id );
+
+		const panel = editor.canvas.locator(
+			'.modal-kit.is-editor-preview .modal-kit__panel'
+		);
+		const image = panel.locator( '.wp-block-image img' );
+		const empty = () =>
+			panel.evaluate(
+				( node ) =>
+					node.clientHeight -
+					node.querySelector( '.wp-block-image img' ).offsetHeight
+			);
+		await expect( image ).toBeVisible();
+		await expect.poll( empty ).toBe( 0 );
+
+		await editor.selectBlocks( panel.locator( '.wp-block-image' ) );
+		await expect( panel.locator( '.wp-block-image' ) ).toHaveClass(
+			/is-selected/
+		);
+		await expect.poll( empty ).toBe( 0 );
+
+		await requestUtils.rest( {
+			path: `/wp/v2/mk_modal/${ post.id }`,
+			method: 'DELETE',
+			params: { force: true },
+		} );
+	} );
+
 	for ( const [ viewportName, viewport ] of Object.entries( VIEWPORTS ) ) {
 		for ( const [ layout ] of LAYOUTS ) {
 			test( `${ layout } matches in the editor and on the front end (${ viewportName })`, async ( {

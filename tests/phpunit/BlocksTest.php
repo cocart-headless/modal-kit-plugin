@@ -6,6 +6,7 @@
  */
 
 use ModalKit\Blocks;
+use ModalKit\PostType;
 
 /**
  * @covers \ModalKit\Blocks
@@ -113,5 +114,27 @@ class BlocksTest extends WP_UnitTestCase {
 
 		$this->assertStringContainsString( 'style-index.css', $this->printed_href() );
 		$this->assertFalse( wp_styles()->get_data( self::HANDLE, 'rtl' ) );
+	}
+
+	public function test_the_block_has_the_modal_kit_category() {
+		$modal = WP_Block_Type_Registry::get_instance()->get_registered( 'modal-kit/modal' );
+
+		$this->assertSame( Blocks::CATEGORY, $modal->category );
+	}
+
+	public function test_the_category_comes_first_in_a_modal_and_last_elsewhere() {
+		$slugs = static function ( $post_type ) {
+			$context = new WP_Block_Editor_Context( array( 'post' => self::factory()->post->create_and_get( array( 'post_type' => $post_type ) ) ) );
+
+			return wp_list_pluck( get_block_categories( $context ), 'slug' );
+		};
+		$modal = $slugs( PostType::NAME );
+		$page  = $slugs( 'page' );
+
+		$this->assertSame( Blocks::CATEGORY, reset( $modal ) );
+		$this->assertSame( Blocks::CATEGORY, end( $page ) );
+		$this->assertSame( array_unique( $modal ), $modal );
+		// The Site Editor has no post.
+		$this->assertContains( Blocks::CATEGORY, wp_list_pluck( get_block_categories( new WP_Block_Editor_Context( array( 'name' => 'core/edit-site' ) ) ), 'slug' ) );
 	}
 }

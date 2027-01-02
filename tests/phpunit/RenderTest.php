@@ -154,6 +154,70 @@ class RenderTest extends WP_UnitTestCase {
 		$this->assertSame( '', ThemeTokens::sanitize_css_value( 'red;}body{display:none' ) );
 	}
 
+	/**
+	 * The stylesheet's tokens with a theme's colors.
+	 *
+	 * @param array<string, mixed> $styles theme.json styles.
+	 * @return string
+	 */
+	private function css_with( $styles ) {
+		$theme = static function ( $theme_json ) use ( $styles ) {
+			return $theme_json->update_with(
+				array(
+					'version' => 3,
+					'styles'  => $styles,
+				)
+			);
+		};
+		add_filter( 'wp_theme_json_data_theme', $theme );
+		wp_clean_theme_json_cache();
+		$css = ThemeTokens::css();
+		remove_filter( 'wp_theme_json_data_theme', $theme );
+		wp_clean_theme_json_cache();
+
+		return $css;
+	}
+
+	public function test_core_block_styles_print_before_variations_and_the_modal_after() {
+		$styles        = wp_styles();
+		$before        = $styles->queue;
+		$styles->queue = array( 'theme', 'block-style-variation-styles', 'wp-block-button', 'modal-kit-modal-style', 'wp-block-image', 'other' );
+		( new Render() )->enqueue();
+		$after         = $styles->queue;
+		$styles->queue = $before;
+
+		$this->assertSame(
+			array( 'theme', 'wp-block-button', 'wp-block-image', 'block-style-variation-styles', 'modal-kit-modal-style', 'other' ),
+			$after
+		);
+	}
+
+	public function test_editorial_swaps_filled_buttons_that_match_the_panel() {
+		$page   = array(
+			'background' => '#ffffff',
+			'text'       => '#111111',
+		);
+		$styles = static function ( $background ) use ( $page ) {
+			return array(
+				'color'    => $page,
+				'elements' => array( 'button' => array( 'color' => array( 'background' => $background ) ) ),
+			);
+		};
+		$rule   = 'is-style-editorial';
+
+		$this->assertStringContainsString( $rule, $this->css_with( $styles( '#111111' ) ), 'The same color.' );
+		$this->assertStringContainsString( $rule, $this->css_with( $styles( '#1d2327' ) ), 'Nearly the same.' );
+		$this->assertStringNotContainsString( $rule, $this->css_with( $styles( '#ffcc00' ) ), 'One that stands out.' );
+		$this->assertStringNotContainsString( $rule, $this->css_with( $styles( 'color-mix(in srgb, red, blue)' ) ), 'One that can’t be read.' );
+		$this->assertStringNotContainsString(
+			$rule,
+			$this->css_with(
+				$styles( '#111111' ) + array( 'blocks' => array( 'core/button' => array( 'color' => array( 'background' => '#ffcc00' ) ) ) )
+			),
+			'The Button block’s own color comes first.'
+		);
+	}
+
 	public function test_see_through_text_color_becomes_a_solid_background() {
 		$this->assertSame( '#3f3f3f', ThemeTokens::solid( '#000000bf', '#fcfcfc' ) );
 		$this->assertSame( '#808080', ThemeTokens::solid( 'rgba(0, 0, 0, 0.5)', '#fff' ) );

@@ -15,6 +15,11 @@ defined( 'ABSPATH' ) || exit;
 final class Blocks {
 
 	/**
+	 * Category of the blocks in the inserter.
+	 */
+	const CATEGORY = 'modal-kit';
+
+	/**
 	 * Registers hooks.
 	 *
 	 * @return void
@@ -22,6 +27,35 @@ final class Blocks {
 	public function register_hooks() {
 		add_action( 'init', array( $this, 'register' ) );
 		add_action( 'init', array( $this, 'serve_rtl_styles' ), 100 );
+		add_filter( 'block_categories_all', array( $this, 'category' ), 10, 2 );
+	}
+
+	/**
+	 * Adds the inserter's category for Modal Kit's blocks and its add-ons':
+	 * first when editing a modal, and after the others elsewhere.
+	 *
+	 * @param array<int, array<string, mixed>> $categories Block categories.
+	 * @param \WP_Block_Editor_Context         $context    Editor.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public function category( $categories, $context ) {
+		if ( in_array( self::CATEGORY, array_column( $categories, 'slug' ), true ) ) {
+			return $categories;
+		}
+
+		$category = array(
+			'slug'  => self::CATEGORY,
+			'title' => __( 'Modal Kit', 'modal-kit' ),
+			'icon'  => null,
+		);
+
+		if ( ! empty( $context->post ) && PostType::NAME === $context->post->post_type ) {
+			array_unshift( $categories, $category );
+		} else {
+			$categories[] = $category;
+		}
+
+		return $categories;
 	}
 
 	/**

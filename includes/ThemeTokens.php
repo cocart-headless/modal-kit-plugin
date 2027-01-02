@@ -55,7 +55,57 @@ final class ThemeTokens {
 			$declarations[] = '--modal-kit-' . $name . ':' . $value;
 		}
 
-		return ':root{' . implode( ';', $declarations ) . '}';
+		return ':root{' . implode( ';', $declarations ) . '}' . self::editorial_button();
+	}
+
+	/**
+	 * Swaps the colors of filled buttons in the Editorial style, when the
+	 * theme's own can't be told from the panel. The panel is the theme's text
+	 * color, and many themes use that color for their buttons too. Colors set
+	 * on a button, its own style, and buttons on a background of their own stay.
+	 *
+	 * @return string CSS, or '' when the theme's buttons stand out.
+	 */
+	private static function editorial_button() {
+		$ink    = self::resolved_color( 'text' );
+		$button = self::button_color();
+
+		if ( ! Styles::rgb( $ink ) || ! Styles::rgb( $button ) ) {
+			return '';
+		}
+
+		$paper = self::resolved_color( 'background' );
+		$solid = self::solid( $ink, $paper );
+		$panel = $solid ? $solid : $ink;
+		$solid = self::solid( $button, $panel );
+
+		// What WCAG asks of a control against what's around it.
+		if ( Styles::contrast( $solid ? $solid : $button, $panel ) >= 3 ) {
+			return '';
+		}
+
+		$link = '.modal-kit__panel.is-style-editorial:not(#mk-id) .wp-element-button:not(.has-background,.has-text-color,.has-background *,.wp-block-cover *,[class*="is-style-"]:not(.is-style-fill)>*)';
+
+		return $link . '{background-color:var(--mk-ink);color:var(--mk-surface)}'
+			. $link . ':is(:hover,:focus-visible){background-color:color-mix(in srgb,var(--mk-ink) 85%,var(--mk-surface))}';
+	}
+
+	/**
+	 * The background of the theme's filled buttons.
+	 *
+	 * @return string CSS color, or ''.
+	 */
+	private static function button_color() {
+		$resolve = array( 'transforms' => array( 'resolve-variables' ) );
+		$block   = wp_get_global_styles( array( 'color', 'background' ), $resolve + array( 'block_name' => 'core/button' ) );
+
+		if ( is_string( $block ) && '' !== $block ) {
+			return $block;
+		}
+
+		$element = wp_get_global_styles( array( 'elements', 'button', 'color', 'background' ), $resolve );
+
+		return is_string( $element ) ? $element : '';
 	}
 
 	/**

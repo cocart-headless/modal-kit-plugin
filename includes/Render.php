@@ -149,7 +149,41 @@ final class Render {
 	 */
 	public function enqueue() {
 		$this->render_needed();
+		self::order_variation_styles();
 	}
+
+	/**
+	 * Prints core blocks' own styles before the theme's block style variations.
+	 * Both weigh the same, so the last one wins. WordPress queues the
+	 * variations first when the first block rendered has one, as an outline
+	 * button does, and the block's default style then replaces the theme's.
+	 *
+	 * The blocks' styles move, not the variations: those bring the global
+	 * styles with them, which have to stay ahead of the modal's own.
+	 *
+	 * @return void
+	 */
+	private static function order_variation_styles() {
+		$styles = wp_styles();
+		$at     = array_search( 'block-style-variation-styles', $styles->queue, true );
+
+		if ( false === $at ) {
+			return;
+		}
+
+		$after = array_slice( $styles->queue, $at );
+		$core  = array_filter(
+			$after,
+			static function ( $handle ) {
+				return 0 === strpos( $handle, 'wp-block-' ) && 0 !== strpos( $handle, 'wp-block-library' );
+			}
+		);
+
+		if ( $core ) {
+			$styles->queue = array_merge( array_slice( $styles->queue, 0, $at ), array_values( $core ), array_values( array_diff( $after, $core ) ) );
+		}
+	}
+
 
 	/**
 	 * Prints the rendered modals. Classic themes render content after the
