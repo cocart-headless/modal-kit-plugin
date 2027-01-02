@@ -153,6 +153,8 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 * Fix: On a phone, the template picker is one column: the categories and filters are rows that scroll sideways, the templates take the full width, and with Modal Kit Pro the preview sits above the buttons. The desktop columns left only a strip of each template on the screen.
 * Fix: Screen readers announce the choices for accent color, fonts, layout options and video shape once, as choices. They were also marked as toggle buttons.
 * Fix: The one-time note about Pro on the modal list says how many modals are live. It said three, however many there were.
+* Fix: Modal Kit's blocks no longer offer “Transform to” Columns, Details or Group, which only wrapped them. Grouping them from the options menu still works.
+* Fix: Accessibility panel: the note under Reset to defaults no longer touches the button.
 * Improved: The block inserter has a Modal Kit category for Modal Kit's blocks, and Pro's. It comes first when you edit a modal.
 
 = 1.0.4 - 2026-12-21 =
