@@ -120,6 +120,8 @@ final class Editor {
 			'fonts'           => Styles::available_fonts(),
 			'canManageStyles' => current_user_can( 'manage_options' ),
 			'stylesUrl'       => Admin\SettingsPage::url( 'styles' ),
+			// Whether the Group menu item works for blocks with no transform to Group.
+			'groupsAnyBlock'  => is_wp_version_compatible( '7.2' ),
 		);
 	}
 
