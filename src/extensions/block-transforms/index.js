@@ -35,10 +35,7 @@ export function isExcluded( blocks ) {
 export function excludeOwnBlocks( settings, name ) {
 	// Before WordPress 7.2 the Group menu item uses this transform too, and
 	// would do nothing without it.
-	if (
-		name === 'core/group' &&
-		! window.modalKitEditor?.groupsAnyBlock
-	) {
+	if ( name === 'core/group' && ! window.modalKitEditor?.groupsAnyBlock ) {
 		return settings;
 	}
 
