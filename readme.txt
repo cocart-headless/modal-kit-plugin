@@ -154,7 +154,6 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 * New: Five new styles with their own look: Alpine, Bee-eater, Koi, Moonlake and Premiere.
 * New: Settings → Styles has a search field, to find a style by name.
 * Improved: Display rules are in five sections, so each is short. Saved rules are unchanged.
-* Improved: Modal Kit's blocks no longer offer “Transform to” Columns, Details or Group, which only wrapped them. Grouping them from the options menu still works.
 * Improved: Settings page rebuilt, with search, a save bar, a live preview and clearer layout icons. Every setting is kept.
 * Improved: Loading states that keep the page steady while numbers load.
 * Improved: Settings → Display: the layout sizes are easier to read, and the preview stays in view while you scroll.
@@ -181,6 +180,8 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 * Fix: On a phone, the template picker is one column: the categories and filters are rows that scroll sideways, the templates take the full width, and with Modal Kit Pro the preview sits above the buttons. The desktop columns left only a strip of each template on the screen.
 * Fix: Screen readers announce the choices for accent color, fonts, layout options and video shape once, as choices. They were also marked as toggle buttons.
 * Fix: The one-time note about Pro on the modal list says how many modals are live. It said three, however many there were.
+* Fix: Modal Kit's blocks no longer offer “Transform to” Columns, Details or Group, which only wrapped them. Grouping them from the options menu still works.
+* Fix: Accessibility panel: the note under Reset to defaults no longer touches the button.
 * Improved: The block inserter has a Modal Kit category for Modal Kit's blocks, and Pro's. It comes first when you edit a modal.
 
 = 1.0.4 - 2026-12-25 =
