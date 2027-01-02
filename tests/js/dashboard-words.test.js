@@ -2,7 +2,8 @@
  * The words and positions of Needs a look, Coming up and Where they're seen
  * (admin/dashboard/words.js).
  */
-import { describe, expect, it } from 'vitest';
+import { getSettings, setSettings } from '@wordpress/date';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import {
 	barLabel,
@@ -17,7 +18,27 @@ import {
 	startsLabel,
 } from '../../src/admin/dashboard/words';
 
-const NOW = Date.parse( '2026-12-03T12:00:00' ) / 1000;
+const at = ( iso ) => Date.parse( iso ) / 1000;
+const NOW = at( '2026-12-03T12:00:00Z' );
+
+/**
+ * Sets the site's time zone.
+ *
+ * @param {number} offset Hours from UTC.
+ */
+const siteZone = ( offset ) =>
+	setSettings( {
+		...getSettings(),
+		timezone: {
+			offset,
+			offsetFormatted: String( offset ),
+			string: '',
+			abbr: '',
+		},
+	} );
+
+beforeEach( () => siteZone( 0 ) );
+afterEach( () => siteZone( 0 ) );
 
 describe( 'checkedLabel', () => {
 	it.each( [
@@ -26,7 +47,7 @@ describe( 'checkedLabel', () => {
 		[ NOW - 60, 'Checked 1 minute ago' ],
 		[ NOW - 6 * 60, 'Checked 6 minutes ago' ],
 		[ NOW - 3 * 3600, 'Checked 3 hours ago' ],
-		[ Date.parse( '2026-11-29T09:00:00' ) / 1000, 'Checked Nov 29' ],
+		[ at( '2026-11-29T09:00:00Z' ), 'Checked Nov 29' ],
 	] )( '%i', ( checked, words ) => {
 		expect( checkedLabel( checked, NOW ) ).toBe( words );
 	} );
@@ -34,12 +55,12 @@ describe( 'checkedLabel', () => {
 
 describe( 'sinceLabel', () => {
 	it( 'says the time for today and the date before', () => {
-		const morning = Date.parse( '2026-12-03T09:12:00' ) / 1000;
-		const earlier = Date.parse( '2026-11-19T09:12:00' ) / 1000;
+		const morning = at( '2026-12-03T09:12:00Z' );
+		const earlier = at( '2026-11-19T09:12:00Z' );
 
-		expect(
-			sinceLabel( { since: morning, severity: 'error' }, NOW )
-		).toMatch( /^since 0?9:12/ );
+		expect( sinceLabel( { since: morning, severity: 'error' }, NOW ) ).toBe(
+			'since 09:12'
+		);
 		expect( sinceLabel( { since: earlier, severity: 'error' }, NOW ) ).toBe(
 			'since Nov 19'
 		);
@@ -49,17 +70,48 @@ describe( 'sinceLabel', () => {
 	} );
 } );
 
+describe( 'the site’s time zone', () => {
+	const late = at( '2026-12-02T23:30:00Z' );
+
+	it( 'is the one times and dates are in', () => {
+		const problem = { since: late, severity: 'error' };
+
+		expect( sinceLabel( problem, NOW ) ).toBe( 'since Dec 2' );
+		expect( checkedLabel( late, NOW + 86400 ) ).toBe( 'Checked Dec 2' );
+
+		// Already December 3 there.
+		siteZone( 9 );
+		expect( sinceLabel( problem, NOW ) ).toBe( 'since 08:30' );
+		expect( checkedLabel( late, NOW + 86400 ) ).toBe( 'Checked Dec 3' );
+	} );
+
+	it( 'decides what today is', () => {
+		const item = { starts: '2026-12-04 00:30' };
+
+		expect( startsLabel( item, NOW ) ).toBe(
+			'Goes live tomorrow at 00:30'
+		);
+		siteZone( 13 );
+		expect( startsLabel( item, at( '2026-12-03T11:15:00Z' ) ) ).toBe(
+			'Goes live today at 00:30'
+		);
+	} );
+} );
+
 describe( 'startsLabel', () => {
-	it( 'counts whole days, at least one', () => {
+	it( 'counts days on the calendar', () => {
+		expect( startsLabel( { starts: '2026-12-20 00:00' }, NOW ) ).toBe(
+			'Goes live Dec 20 at 00:00 · 17 days'
+		);
 		expect(
 			startsLabel(
-				{ starts: '2026-12-20 00:00', at: NOW + 16.5 * 86400 },
-				NOW
+				{ starts: '2026-12-30 15:00' },
+				at( '2026-12-26T12:00:00Z' )
 			)
-		).toBe( 'Goes live Dec 20 at 00:00 · 17 days' );
-		expect(
-			startsLabel( { starts: '2026-12-03 18:00', at: NOW + 3600 }, NOW )
-		).toBe( 'Goes live Dec 3 at 18:00 · 1 day' );
+		).toBe( 'Goes live Dec 30 at 15:00 · 4 days' );
+		expect( startsLabel( { starts: '2026-12-03 18:00' }, NOW ) ).toBe(
+			'Goes live today at 18:00'
+		);
 	} );
 } );
 

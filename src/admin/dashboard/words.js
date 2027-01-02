@@ -3,6 +3,7 @@
  * they're seen panels show, kept apart from the panels so they can be
  * tested on their own.
  */
+import { date as siteDate } from '@wordpress/date';
 import { __, _n, sprintf } from '@wordpress/i18n';
 
 import { daysBetween, locale, percent, shortDay } from './format';
@@ -15,17 +16,24 @@ const DAY = 24 * HOUR;
 export const DAYS = 30;
 
 /**
- * A timestamp as a short date in this browser's time zone, e.g. Dec 3.
+ * A timestamp in the site's time zone (Settings → General), which every time
+ * on the Dashboard is in.
+ *
+ * @param {string} format PHP date format.
+ * @param {number} time   Seconds.
+ * @return {string} Date or time.
+ */
+const inSiteZone = ( format, time ) =>
+	siteDate( format, new Date( time * 1000 ) );
+
+/**
+ * A timestamp as a short date in the site's time zone, e.g. Dec 3.
  *
  * @param {number} time Seconds.
  * @return {string} Date.
  */
 export function dayOf( time ) {
-	const date = new Date( time * 1000 );
-
-	return shortDay(
-		`${ date.getFullYear() }-${ date.getMonth() + 1 }-${ date.getDate() }`
-	);
+	return shortDay( inSiteZone( 'Y-m-d', time ) );
 }
 
 /**
@@ -91,14 +99,9 @@ export function checkedLabel( checked, now ) {
  * @return {string} e.g. "since 09:12" or "found Dec 1".
  */
 export function sinceLabel( problem, now ) {
-	const found = new Date( problem.since * 1000 );
-	const today = new Date( now * 1000 );
 	const when =
-		found.toDateString() === today.toDateString()
-			? new Intl.DateTimeFormat( locale(), {
-					hour: 'numeric',
-					minute: '2-digit',
-				} ).format( found )
+		inSiteZone( 'Y-m-d', problem.since ) === inSiteZone( 'Y-m-d', now )
+			? inSiteZone( 'H:i', problem.since )
 			: dayOf( problem.since );
 
 	return problem.severity === 'error'
@@ -109,20 +112,34 @@ export function sinceLabel( problem, now ) {
 }
 
 /**
- * "Goes live Dec 20 at 00:00 · 17 days", for a modal starting soon.
+ * "Goes live Dec 20 at 00:00 · 17 days", for a modal starting soon: today,
+ * tomorrow, or the date and how many days away it is on the calendar.
  *
- * @param {Object} item Upcoming item ({ starts: 'Y-m-d H:i', at }).
+ * @param {Object} item Upcoming item ({ starts: 'Y-m-d H:i' } in the site's time zone).
  * @param {number} now  Now (seconds).
  * @return {string} Words.
  */
 export function startsLabel( item, now ) {
-	const days = Math.max( 1, Math.ceil( ( item.at - now ) / DAY ) );
+	const day = item.starts.slice( 0, 10 );
+	const time = item.starts.slice( 11, 16 );
+	// daysBetween() counts both ends.
+	const days = daysBetween( inSiteZone( 'Y-m-d', now ), day ) - 1;
+
+	if ( days < 1 ) {
+		/* translators: %s: time, e.g. 18:00. */
+		return sprintf( __( 'Goes live today at %s', 'modal-kit' ), time );
+	}
+
+	if ( days === 1 ) {
+		/* translators: %s: time, e.g. 18:00. */
+		return sprintf( __( 'Goes live tomorrow at %s', 'modal-kit' ), time );
+	}
 
 	return sprintf(
 		/* translators: 1: date, e.g. Dec 20, 2: time, e.g. 00:00, 3: e.g. "17 days". */
 		__( 'Goes live %1$s at %2$s · %3$s', 'modal-kit' ),
-		shortDay( item.starts.slice( 0, 10 ) ),
-		item.starts.slice( 11, 16 ),
+		shortDay( day ),
+		time,
 		sprintf(
 			/* translators: %d: number of days. */
 			_n( '%d day', '%d days', days, 'modal-kit' ),

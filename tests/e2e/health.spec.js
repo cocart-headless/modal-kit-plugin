@@ -154,6 +154,116 @@ test.describe( 'Needs a look and Coming up', () => {
 		).toHaveCount( 0 );
 	} );
 
+	test( 'times are in the site’s time zone', async ( {
+		admin,
+		page,
+		requestUtils,
+	} ) => {
+		// A day ahead of most browsers.
+		const zone = 'Pacific/Kiritimati';
+		const before = await requestUtils.rest( { path: '/wp/v2/settings' } );
+		const inZone = ( time, options ) =>
+			new Intl.DateTimeFormat( 'en-CA', {
+				timeZone: zone,
+				...options,
+			} ).format( time );
+		await requestUtils.rest( {
+			path: '/wp/v2/settings',
+			method: 'POST',
+			data: { timezone: zone },
+		} );
+
+		try {
+			for ( const title of [ 'Autumn sale', 'Welcome offer' ] ) {
+				await createModal( requestUtils, {
+					slug: title.toLowerCase().replace( ' ', '-' ),
+					title,
+					meta: ON_LOAD,
+				} );
+			}
+			const start = inDays( 2.1 );
+			await createModal( requestUtils, {
+				slug: 'gift-guide',
+				title: 'Gift guide',
+				meta: { rules: { schedule: { start, end: '' } } },
+			} );
+			await checkNow( requestUtils );
+			await admin.visitAdminPage( ...DASHBOARD );
+
+			const panel = page.locator( '#modal-kit-panel-needs-look' );
+			const day = ( time ) =>
+				Date.parse(
+					inZone( time, {
+						year: 'numeric',
+						month: '2-digit',
+						day: '2-digit',
+					} )
+				);
+			const days =
+				( day( new Date( start ) ) - day( Date.now() ) ) / 86400000;
+			await expect(
+				panel.locator( '.modal-kit-health__upcoming' )
+			).toContainText( `· ${ days } days` );
+
+			// Found in this hour there, or in the next if it has just turned.
+			const hours = [ -60000, 0 ].map( ( ago ) =>
+				inZone( Date.now() + ago, {
+					hour: '2-digit',
+					hourCycle: 'h23',
+				} )
+			);
+			await expect(
+				panel.locator( '.modal-kit-health__problem' ).first()
+			).toContainText( new RegExp( `found (${ hours.join( '|' ) }):` ) );
+		} finally {
+			await requestUtils.rest( {
+				path: '/wp/v2/settings',
+				method: 'POST',
+				data: { timezone: before.timezone || 'UTC' },
+			} );
+		}
+	} );
+
+	test( 'Coming up shows whole names on a phone', async ( {
+		admin,
+		page,
+		requestUtils,
+	} ) => {
+		for ( const title of [
+			'The monthly letter for members',
+			'Donaudampfschifffahrtsgesellschaft',
+		] ) {
+			await createModal( requestUtils, {
+				slug: title.slice( 0, 5 ).trim().toLowerCase(),
+				title,
+				meta: ON_LOAD,
+			} );
+		}
+		await checkNow( requestUtils );
+		await page.setViewportSize( { width: 390, height: 844 } );
+		await admin.visitAdminPage( ...DASHBOARD );
+
+		const names = page.locator( '.modal-kit-timeline__name' );
+		await expect( names ).toHaveCount( 2 );
+		for ( const name of await names.all() ) {
+			await name.scrollIntoViewIfNeeded();
+			const cut = await name.evaluate( ( el ) => ( {
+				x: el.scrollWidth - el.clientWidth,
+				y: el.scrollHeight - el.clientHeight,
+			} ) );
+			expect( cut.x ).toBeLessThanOrEqual( 1 );
+			expect( cut.y ).toBeLessThanOrEqual( 1 );
+			expect(
+				( await name.boundingBox() ).height
+			).toBeGreaterThanOrEqual( 44 );
+		}
+		if ( process.env.SHOTS ) {
+			await page
+				.locator( '#modal-kit-panel-coming-up' )
+				.screenshot( { path: `${ process.env.SHOTS }/coming-up.png` } );
+		}
+	} );
+
 	test( 'Coming up shows the schedule and its overlap', async ( {
 		admin,
 		page,

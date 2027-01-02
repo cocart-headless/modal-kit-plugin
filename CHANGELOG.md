@@ -41,6 +41,8 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 ### Fixed
 
 - A bar that scrolls with the page no longer moves what you are reading when it closes in Firefox, or when its height changes (#43).
+- Dashboard, Needs a look: every time is in the site's time zone (#31), and “Goes live” counts days on the calendar, with “today” and “tomorrow” (#30).
+- Dashboard, Coming up: long modal names show in full on phones (#29).
 - Accessibility panel: the note under Reset to defaults no longer touches the button.
 - The template picker opens faster. Previews are drawn as you scroll to them, not all at once.
 - Importing a style no longer says Georgia and system fonts are missing.
