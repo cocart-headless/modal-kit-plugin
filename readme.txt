@@ -152,6 +152,9 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 * Fix: In Firefox, a modal that covers the page and opens while the page is scrolling to a link no longer stops the scroll part way.
 * Fix: On a phone, the template picker is one column: the categories and filters are rows that scroll sideways, the templates take the full width, and with Modal Kit Pro the preview sits above the buttons. The desktop columns left only a strip of each template on the screen.
 * Fix: Screen readers announce the choices for accent color, fonts, layout options and video shape once, as choices. They were also marked as toggle buttons.
+* Fix: The template picker opens faster. Previews are drawn as you scroll to them, not all at once.
+* Fix: Importing a style no longer says Georgia and system fonts are missing.
+* Fix: Importing a style now says when a font is in your Font Library but turned off.
 * Fix: The one-time note about Pro on the modal list says how many modals are live. It said three, however many there were.
 * Fix: Modal Kit's blocks no longer offer “Transform to” Columns, Details or Group, which only wrapped them. Grouping them from the options menu still works.
 * Fix: Accessibility panel: the note under Reset to defaults no longer touches the button.
