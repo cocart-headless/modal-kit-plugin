@@ -1,6 +1,6 @@
 /**
  * Editor bundle for the modal post type: pattern picker, button actions,
- * the Modal sidebar panels (Triggers, Display rules, Accessibility) and the
+ * the Modal sidebar panels (Triggers, display rules, Accessibility) and the
  * editor guide.
  */
 import { registerPlugin } from '@wordpress/plugins';
@@ -12,6 +12,7 @@ import RulesPanel from './panels/rules';
 import AccessibilityPanel from './panels/accessibility';
 import VideoPanel from './panels/video';
 import '../extensions/button-action';
+import '../extensions/block-transforms';
 import './upsell';
 import './panels/style.scss';
 

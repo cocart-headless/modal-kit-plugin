@@ -150,6 +150,8 @@ final class Editor {
 			'fonts'           => Styles::available_fonts(),
 			'canManageStyles' => Admin\SettingsPage::can_manage(),
 			'stylesUrl'       => Admin\SettingsPage::url( 'styles' ),
+			// Whether the Group menu item works for blocks with no transform to Group.
+			'groupsAnyBlock'  => is_wp_version_compatible( '7.2' ),
 			// The editor guide.
 			'guides'          => (bool) Settings::value( 'dashboard_settings', 'guides' ),
 			'autoOpenLimit'   => (int) Settings::value( 'general', 'autoOpenLimit' ),
