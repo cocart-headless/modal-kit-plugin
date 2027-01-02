@@ -73,7 +73,13 @@ export default function VideoPanel() {
 							key={ ratio }
 							role="radio"
 							aria-checked={ video.aspectRatio === ratio }
-							isPressed={ video.aspectRatio === ratio }
+							// The pressed look without aria-pressed,
+							// which a radio doesn't take.
+							className={
+								video.aspectRatio === ratio
+									? 'is-pressed'
+									: undefined
+							}
 							onClick={ () => set( { aspectRatio: ratio } ) }
 							__next40pxDefaultSize
 						>

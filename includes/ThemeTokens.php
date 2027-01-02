@@ -55,7 +55,57 @@ final class ThemeTokens {
 			$declarations[] = '--modal-kit-' . $name . ':' . $value;
 		}
 
-		return ':root{' . implode( ';', $declarations ) . '}';
+		return ':root{' . implode( ';', $declarations ) . '}' . self::editorial_button();
+	}
+
+	/**
+	 * Swaps the colors of filled buttons in the Editorial style, when the
+	 * theme's own can't be told from the panel. The panel is the theme's text
+	 * color, and many themes use that color for their buttons too. Colors set
+	 * on a button, its own style, and buttons on a background of their own stay.
+	 *
+	 * @return string CSS, or '' when the theme's buttons stand out.
+	 */
+	private static function editorial_button() {
+		$ink    = self::resolved_color( 'text' );
+		$button = self::button_color();
+
+		if ( ! Styles::rgb( $ink ) || ! Styles::rgb( $button ) ) {
+			return '';
+		}
+
+		$paper = self::resolved_color( 'background' );
+		$solid = self::solid( $ink, $paper );
+		$panel = $solid ? $solid : $ink;
+		$solid = self::solid( $button, $panel );
+
+		// What WCAG asks of a control against what's around it.
+		if ( Styles::contrast( $solid ? $solid : $button, $panel ) >= 3 ) {
+			return '';
+		}
+
+		$link = '.modal-kit__panel.is-style-editorial:not(#mk-id) .wp-element-button:not(.has-background,.has-text-color,.has-background *,.wp-block-cover *,[class*="is-style-"]:not(.is-style-fill)>*)';
+
+		return $link . '{background-color:var(--mk-ink);color:var(--mk-surface)}'
+			. $link . ':is(:hover,:focus-visible){background-color:color-mix(in srgb,var(--mk-ink) 85%,var(--mk-surface))}';
+	}
+
+	/**
+	 * The background of the theme's filled buttons.
+	 *
+	 * @return string CSS color, or ''.
+	 */
+	private static function button_color() {
+		$resolve = array( 'transforms' => array( 'resolve-variables' ) );
+		$block   = wp_get_global_styles( array( 'color', 'background' ), $resolve + array( 'block_name' => 'core/button' ) );
+
+		if ( is_string( $block ) && '' !== $block ) {
+			return $block;
+		}
+
+		$element = wp_get_global_styles( array( 'elements', 'button', 'color', 'background' ), $resolve );
+
+		return is_string( $element ) ? $element : '';
 	}
 
 	/**
@@ -73,6 +123,20 @@ final class ThemeTokens {
 			'z'       => (string) (int) Settings::value( 'display', 'zIndex' ),
 		);
 
+		// Some themes set see-through text, such as 75% black. The Editorial
+		// style and the Full screen layout use the text color as their
+		// background, which must be solid or the page shows through.
+		$surface = self::solid( self::resolved_color( 'background' ), '#fff' );
+		$ink     = self::solid( self::resolved_color( 'text' ), $surface ? $surface : self::resolved_color( 'background' ) );
+
+		if ( $surface ) {
+			$tokens['surface'] = $surface;
+		}
+
+		if ( $ink ) {
+			$tokens['ink-solid'] = $ink;
+		}
+
 		// The theme's primary color, for the "Theme primary" accent of the
 		// fixed styles, with the text that reads on it.
 		$primary = self::primary();
@@ -83,8 +147,9 @@ final class ThemeTokens {
 		}
 
 		/**
-		 * Filters the Native style’s tokens (surface, ink, radius, space,
-		 * shadow, primary, on-primary).
+		 * Filters the Native style’s tokens (surface, ink, ink-solid, radius,
+		 * space, shadow, primary, on-primary). "ink-solid" is only there when
+		 * the theme's text color is see-through.
 		 *
 		 * @param array<string, string> $tokens CSS values.
 		 */
@@ -108,6 +173,56 @@ final class ThemeTokens {
 		$value = wp_get_global_styles( $path );
 
 		return is_string( $value ) ? self::to_css( $value ) : '';
+	}
+
+	/**
+	 * A global style color with its preset replaced by the color itself.
+	 *
+	 * @param string $name background or text.
+	 * @return string
+	 */
+	private static function resolved_color( $name ) {
+		$value = wp_get_global_styles( array( 'color', $name ), array( 'transforms' => array( 'resolve-variables' ) ) );
+
+		return is_string( $value ) ? $value : '';
+	}
+
+	/**
+	 * The solid color a see-through one appears as on a background.
+	 *
+	 * @param string $color CSS color.
+	 * @param string $under Color behind it. White when it can't be read.
+	 * @return string Hex color, or '' when the color is already solid or can't be read.
+	 */
+	public static function solid( $color, $under ) {
+		$color = trim( $color );
+		$top   = Styles::rgb( $color );
+		$alpha = 1.0;
+
+		if ( ! $top ) {
+			return '';
+		}
+
+		if ( preg_match( '/^#(?:[0-9a-f]{3}([0-9a-f])|[0-9a-f]{6}([0-9a-f]{2}))$/i', $color, $match ) ) {
+			$alpha = isset( $match[2] ) ? hexdec( $match[2] ) / 255 : hexdec( $match[1] ) / 15;
+		} elseif ( preg_match( '/^rgba?\((?:[^,\/]+,){3}\s*([\d.]+)(%?)\s*\)$|^rgba?\([^,\/]+\/\s*([\d.]+)(%?)\s*\)$/i', $color, $match ) ) {
+			$slash = isset( $match[3] );
+			$alpha = (float) $match[ $slash ? 3 : 1 ] / ( '%' === $match[ $slash ? 4 : 2 ] ? 100 : 1 );
+		}
+
+		if ( $alpha >= 1 ) {
+			return '';
+		}
+
+		$below = Styles::rgb( $under );
+		$below = $below ? $below : array( 255, 255, 255 );
+		$hex   = '#';
+
+		foreach ( $top as $i => $channel ) {
+			$hex .= sprintf( '%02x', (int) round( $channel * $alpha + $below[ $i ] * ( 1 - $alpha ) ) );
+		}
+
+		return $hex;
 	}
 
 	/**

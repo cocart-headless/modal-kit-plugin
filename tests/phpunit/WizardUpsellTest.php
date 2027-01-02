@@ -5,6 +5,7 @@
  * @package ModalKit
  */
 
+use ModalKit\PostType;
 use ModalKit\Settings;
 use ModalKit\Upsell;
 use ModalKit\Wizard;
@@ -88,5 +89,44 @@ class WizardUpsellTest extends WP_UnitTestCase {
 
 		$this->assertArrayHasKey( 'go_pro', $links );
 		$this->assertCount( 2, $links );
+	}
+
+	/**
+	 * The note on the modal list waits for three live modals, and counts them.
+	 */
+	public function test_milestone_notice_counts_live_modals() {
+		$user_id = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		if ( is_multisite() ) {
+			grant_super_admin( $user_id );
+		}
+		wp_set_current_user( $user_id );
+		set_current_screen( 'edit-' . PostType::NAME );
+
+		$add    = static function ( $count, $status ) {
+			self::factory()->post->create_many(
+				$count,
+				array(
+					'post_type'   => PostType::NAME,
+					'post_status' => $status,
+				)
+			);
+		};
+		$notice = static function () {
+			ob_start();
+			( new Upsell() )->milestone_notice();
+			return ob_get_clean();
+		};
+
+		$add( 2, 'publish' );
+		$add( 4, 'draft' );
+		$this->assertSame( '', $notice() );
+
+		$add( 1, 'publish' );
+		$this->assertStringContainsString( '>3 modals live. Nice.', $notice() );
+
+		$add( 4, 'publish' );
+		$this->assertStringContainsString( '>7 modals live. Nice.', $notice() );
+
+		set_current_screen( 'front' );
 	}
 }

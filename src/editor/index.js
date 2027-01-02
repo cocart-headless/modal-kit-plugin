@@ -10,6 +10,7 @@ import RulesPanel from './panels/rules';
 import AccessibilityPanel from './panels/accessibility';
 import VideoPanel from './panels/video';
 import '../extensions/button-action';
+import '../extensions/block-transforms';
 import './upsell';
 import './panels/style.scss';
 

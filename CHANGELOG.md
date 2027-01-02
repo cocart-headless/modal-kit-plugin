@@ -2,7 +2,7 @@
 
 All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.0.5 - Unreleased
 
 ### Fixed
 
@@ -11,6 +11,24 @@ All notable changes to Modal Kit. Versions follow [Semantic Versioning](https://
 - With Modal Kit Pro, a modal in an A/B test keeps its layout: a split modal keeps its two halves, a full-screen modal its centered column, and a bar its row.
 - A modal with the Inline panel layout that opens by itself no longer scrolls the page down to it. Only a link or a button to the modal does.
 - With Modal Kit Pro, the template picker's preview stays in view as you scroll. Choosing a template far down the list showed an empty panel.
+- Outline buttons keep your theme's outline style when they come before any filled button in the modal. On pages without a button of their own, they showed WordPress's default instead: a thicker border and less padding.
+- Editorial style: filled buttons stand out from the panel on themes whose buttons are the same color as their text, such as Twenty Twenty-Five. Only the button's label could be seen.
+- In the editor, an image in a split modal fills its half, as it does on your site.
+- The Editorial style and the Full screen layout are solid on themes whose text color is see-through, such as Ipsum, the default theme in WordPress 7.2.
+- Fixed styles: blocks in an A/B test's variant get the style's spacing and muted text color, as they do in any other modal.
+- In Firefox, a modal that covers the page and opens while the page is scrolling to a link no longer stops the scroll part way.
+- On a phone, the template picker is one column: the categories and filters are rows that scroll sideways, the templates take the full width, and with Modal Kit Pro the preview sits above the buttons. The desktop columns left only a strip of each template on the screen.
+- Screen readers announce the choices for accent color, fonts, layout options and video shape once, as choices. They were also marked as toggle buttons.
+- The template picker opens faster. Previews are drawn as you scroll to them, not all at once.
+- Importing a style no longer says Georgia and system fonts are missing.
+- Importing a style now says when a font is in your Font Library but turned off.
+- The one-time note about Pro on the modal list says how many modals are live. It said three, however many there were.
+- Modal Kit's blocks no longer offer “Transform to” Columns, Details or Group, which only wrapped them. Grouping them from the block's options menu still works.
+- Accessibility panel: the note under Reset to defaults no longer touches the button.
+
+### Changed
+
+- The block inserter has a Modal Kit category for Modal Kit's blocks, and Pro's. It comes first when you edit a modal.
 
 ## 1.0.4 - 2026-12-25
 

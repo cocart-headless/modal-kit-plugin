@@ -243,4 +243,30 @@ class StylesTest extends WP_UnitTestCase {
 		$this->assertSame( '#17151f', Styles::text_on( '#FFCC00' ) );
 		$this->assertEqualsWithDelta( 21, Styles::contrast( '#000', '#fff' ), 0.01 );
 	}
+
+	public function test_fonts_devices_have_are_not_missing() {
+		foreach ( array( 'Georgia, "Times New Roman", serif', 'system-ui, -apple-system, sans-serif', 'ui-monospace, Menlo, monospace' ) as $stack ) {
+			$this->assertSame( array(), Styles::missing_fonts( array( 'font' => array( 'head' => $stack ) ) ), $stack );
+		}
+	}
+
+	public function test_a_font_turned_off_in_the_font_library_is_missing() {
+		self::factory()->post->create(
+			array(
+				'post_type'   => 'wp_font_family',
+				'post_status' => 'publish',
+				'post_title'  => 'Lora',
+			)
+		);
+
+		$this->assertSame(
+			array(
+				array(
+					'font'     => 'Lora',
+					'fallback' => 'serif',
+				),
+			),
+			Styles::missing_fonts( array( 'font' => array( 'head' => 'Lora, serif' ) ) )
+		);
+	}
 }

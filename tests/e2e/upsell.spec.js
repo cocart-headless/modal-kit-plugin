@@ -205,7 +205,7 @@ test.describe( 'Upgrade prompts', () => {
 
 		await admin.visitAdminPage( 'edit.php', 'post_type=mk_modal' );
 		const notice = page.locator( '.modal-kit-milestone' );
-		await expect( notice ).toContainText( 'Three modals live. Nice.' );
+		await expect( notice ).toContainText( '3 modals live. Nice.' );
 		// Wait for the dismissal to be saved (a read, then this write),
 		// not a fixed time: the full suite can be slow.
 		const saved = page.waitForResponse(

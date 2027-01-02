@@ -427,19 +427,22 @@ for ( const [ viewport, size ] of Object.entries( VIEWPORTS ) ) {
 							() =>
 								[
 									...document.querySelectorAll(
-										'.modal-kit-picker__preview iframe'
+										'.modal-kit-picker__preview:not(.modal-kit-picker__sketch)'
 									),
 								]
-									.filter( ( frame ) => {
+									.filter( ( preview ) => {
 										const box =
-											frame.getBoundingClientRect();
+											preview.getBoundingClientRect();
 										return (
 											box.bottom > 0 &&
 											box.top < window.innerHeight
 										);
 									} )
-									.every( ( frame ) => {
-										const doc = frame.contentDocument;
+									.every( ( preview ) => {
+										const doc =
+											preview.querySelector(
+												'iframe'
+											)?.contentDocument;
 
 										// With the page behind it (its own
 										// frame) loaded too.

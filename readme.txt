@@ -138,6 +138,28 @@ Settings → Tools → Reset "already seen" for my browser, or add `?modal=previ
 
 == Changelog ==
 
+= 1.0.5 - Unreleased =
+* Fix: A video file played in the video lightbox fits its player. A file larger than the player ran off the screen.
+* Fix: A Cover beside the text of a split modal fills its half of the modal, whatever its minimum height. A tall one made the modal scroll past its text.
+* Fix: With Modal Kit Pro, a modal in an A/B test keeps its layout: a split modal keeps its two halves, a full-screen modal its centered column, and a bar its row.
+* Fix: A modal with the Inline panel layout that opens by itself no longer scrolls the page down to it. Only a link or a button to the modal does.
+* Fix: With Modal Kit Pro, the template picker's preview stays in view as you scroll. Choosing a template far down the list showed an empty panel.
+* Fix: Outline buttons keep your theme's outline style when they come before any filled button in the modal. On pages without a button of their own, they showed WordPress's default instead: a thicker border and less padding.
+* Fix: Editorial style: filled buttons stand out from the panel on themes whose buttons are the same color as their text, such as Twenty Twenty-Five. Only the button's label could be seen.
+* Fix: In the editor, an image in a split modal fills its half, as it does on your site.
+* Fix: The Editorial style and the Full screen layout are solid on themes whose text color is see-through, such as Ipsum, the default theme in WordPress 7.2.
+* Fix: Fixed styles: blocks in an A/B test's variant get the style's spacing and muted text color, as they do in any other modal.
+* Fix: In Firefox, a modal that covers the page and opens while the page is scrolling to a link no longer stops the scroll part way.
+* Fix: On a phone, the template picker is one column: the categories and filters are rows that scroll sideways, the templates take the full width, and with Modal Kit Pro the preview sits above the buttons. The desktop columns left only a strip of each template on the screen.
+* Fix: Screen readers announce the choices for accent color, fonts, layout options and video shape once, as choices. They were also marked as toggle buttons.
+* Fix: The template picker opens faster. Previews are drawn as you scroll to them, not all at once.
+* Fix: Importing a style no longer says Georgia and system fonts are missing.
+* Fix: Importing a style now says when a font is in your Font Library but turned off.
+* Fix: The one-time note about Pro on the modal list says how many modals are live. It said three, however many there were.
+* Fix: Modal Kit's blocks no longer offer “Transform to” Columns, Details or Group, which only wrapped them. Grouping them from the options menu still works.
+* Fix: Accessibility panel: the note under Reset to defaults no longer touches the button.
+* Improved: The block inserter has a Modal Kit category for Modal Kit's blocks, and Pro's. It comes first when you edit a modal.
+
 = 1.0.4 - 2026-12-21 =
 * Fix: A style's custom accent, its button color, takes any theme color, as the overlay does. Colors a theme writes as a variable, a name or a mix were ignored.
 * Fix: Settings → Styles: a selected style's checkbox shows its tick.

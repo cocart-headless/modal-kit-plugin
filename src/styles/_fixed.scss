@@ -21,6 +21,11 @@
 // classes (which use !important) outrank any selector.
 $beat-theme: ":not(#mk-id)";
 
+// An A/B variant (Pro) wraps the panel's blocks without a box of its own, so
+// the rules for the panel's own blocks reach the variant's too. `:where` keeps
+// their weight.
+$variant: ":where(.modal-kit__variant)";
+
 // The shared scale: every fixed style uses the same sizes and spacing.
 :where(.mk-style) {
 	--mk-text-display: 44px;
@@ -103,6 +108,7 @@ $beat-theme: ":not(#mk-id)";
 $inner-stacks: ":is(.wp-block-group, .wp-block-column, .wp-block-cover__inner-container, .modal-kit__step):is(.is-layout-flow, .is-layout-constrained)";
 
 .mk-style > .modal-kit__panel,
+.mk-style > .modal-kit__panel > #{$variant},
 .mk-style > .modal-kit__panel #{$inner-stacks} {
 
 	&:not(.mk-own-gap) {
@@ -204,7 +210,8 @@ $inner-stacks: ":is(.wp-block-group, .wp-block-column, .wp-block-cover__inner-co
 	}
 }
 
-.mk-style > .modal-kit__panel:not(.has-text-color) > p:not(.has-text-color, .modal-kit-eyebrow, [style*="text-transform:uppercase"], [style*="text-transform: uppercase"]) {
+.mk-style > .modal-kit__panel:not(.has-text-color) > p:not(.has-text-color, .modal-kit-eyebrow, [style*="text-transform:uppercase"], [style*="text-transform: uppercase"]),
+.mk-style > .modal-kit__panel:not(.has-text-color) > #{$variant} > p:not(.has-text-color, .modal-kit-eyebrow, [style*="text-transform:uppercase"], [style*="text-transform: uppercase"]) {
 	color: var(--mk-muted);
 }
 
@@ -230,6 +237,7 @@ $stacked-blocks: "h1, h2, h3, h4, h5, h6, p, .wp-block-list, .wp-block-quote, .w
 
 // The stack gap again, for the blocks themes give their own margins.
 .mk-style#{$beat-theme} > .modal-kit__panel:not(.mk-own-gap),
+.mk-style#{$beat-theme} > .modal-kit__panel > #{$variant}:not(.mk-own-gap),
 .mk-style#{$beat-theme} > .modal-kit__panel #{$inner-stacks}:not(.mk-own-gap) {
 
 	> :where(#{$stacked-blocks}) {

@@ -3,7 +3,11 @@
  * overrides.
  */
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
-const { deleteAllModals, newBlankModal } = require( './utils/modals' );
+const {
+	createModal,
+	deleteAllModals,
+	newBlankModal,
+} = require( './utils/modals' );
 
 /**
  * Opens the "Modal" tab of the settings sidebar and expands a panel.
@@ -316,5 +320,53 @@ test.describe( 'Modal sidebar panels', () => {
 		await expect(
 			editor.canvas.locator( '.modal-kit.is-editor-preview' )
 		).toHaveAttribute( 'style', /--modal-kit-overlay-color:\s*#1a2b3c/i );
+	} );
+
+	test( 'choices in the modal editor are radios, not toggle buttons', async ( {
+		admin,
+		editor,
+		page,
+		requestUtils,
+	} ) => {
+		const modal = await createModal( requestUtils, {
+			slug: 'choices',
+			attributes: { modalLayout: 'video', className: 'is-style-night' },
+			inner: `<!-- wp:video -->
+<figure class="wp-block-video"></figure>
+<!-- /wp:video -->`,
+		} );
+		await admin.editPost( modal.id );
+		await editor.openDocumentSettingsSidebar();
+		const sidebar = page.getByRole( 'region', { name: 'Editor settings' } );
+		const choices = async ( name ) => {
+			const group = sidebar.getByRole( 'radiogroup', { name } );
+			await expect( group ).toBeVisible();
+			await expect(
+				group.getByRole( 'radio', { checked: true } )
+			).toHaveCount( 1 );
+			await expect( group.locator( '[aria-pressed]' ) ).toHaveCount( 0 );
+			await expect( group.locator( '.is-pressed' ) ).toHaveCount( 1 );
+		};
+
+		// The modal's own settings: the video's shape.
+		await sidebar.getByRole( 'tab', { name: 'Modal' } ).click();
+		const video = sidebar.getByRole( 'button', {
+			name: 'Video',
+			exact: true,
+		} );
+		if ( ( await video.getAttribute( 'aria-expanded' ) ) === 'false' ) {
+			await video.click();
+		}
+		await choices( 'Aspect ratio' );
+
+		await editor.selectBlocks(
+			editor.canvas.locator( '.modal-kit.is-editor-preview' )
+		);
+		await sidebar.getByRole( 'tab', { name: 'Settings' } ).click();
+		await choices( 'Layout' );
+
+		await sidebar.getByRole( 'tab', { name: 'Styles' } ).click();
+		await choices( 'Accent' );
+		await choices( 'Fonts' );
 	} );
 } );

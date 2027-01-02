@@ -386,7 +386,41 @@ function ProCard( { sample, isSelected, onSelect } ) {
 	);
 }
 
+/**
+ * Whether an element has been on the screen, or close to it. Previews wait
+ * for this: drawing every template at once freezes the editor for seconds.
+ *
+ * @return {Array} Ref for the element, and whether it has been seen.
+ */
+function useSeen() {
+	const ref = useRef();
+	const [ seen, setSeen ] = useState( false );
+
+	useEffect( () => {
+		if ( seen ) {
+			return;
+		}
+
+		const observer = new window.IntersectionObserver(
+			( entries ) => {
+				if ( entries.some( ( entry ) => entry.isIntersecting ) ) {
+					setSeen( true );
+				}
+			},
+			// Browsers without scrollMargin draw a preview once it shows.
+			{ scrollMargin: '200px' }
+		);
+		observer.observe( ref.current );
+
+		return () => observer.disconnect();
+	}, [ seen ] );
+
+	return [ ref, seen ];
+}
+
 function StarterCard( { starter, isSelected, onSelect, onUse } ) {
+	const [ preview, seen ] = useSeen();
+
 	return (
 		<div className="modal-kit-picker__card-wrap" role="listitem">
 			<button
@@ -396,11 +430,17 @@ function StarterCard( { starter, isSelected, onSelect, onUse } ) {
 				onClick={ onSelect }
 				onDoubleClick={ onUse }
 			>
-				<span className="modal-kit-picker__preview" aria-hidden="true">
-					<BlockPreview
-						blocks={ starter.blocks }
-						viewportWidth={ 1200 }
-					/>
+				<span
+					ref={ preview }
+					className="modal-kit-picker__preview"
+					aria-hidden="true"
+				>
+					{ seen && (
+						<BlockPreview
+							blocks={ starter.blocks }
+							viewportWidth={ 1200 }
+						/>
+					) }
 				</span>
 				<span className="modal-kit-picker__title">
 					{ starter.title }
